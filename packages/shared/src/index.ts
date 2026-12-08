@@ -9,5 +9,6 @@ export * from './alerts';
 export * from './solana';
 export * from './pay';
 export * from './swap';
+export * from './signin';
 export * from './scan';
 export type * from './api';
