@@ -50,11 +50,14 @@ export function SwapSheet({
   side,
   token,
   onClose,
+  initialAmount,
 }: {
   visible: boolean
   side: 'buy' | 'sell'
   token: SwapToken
   onClose: () => void
+  /** Pre-filled amount of the token being spent. Give the sheet a new key when this changes. */
+  initialAmount?: string
 }) {
   const wallet = useMobileWallet()
   const { account } = wallet
@@ -62,7 +65,7 @@ export function SwapSheet({
   const queryClient = useQueryClient()
   const onMainnet = cluster.id === MAINNET
 
-  const [amountText, setAmountText] = useState('')
+  const [amountText, setAmountText] = useState(initialAmount ?? '')
   const [slippageBps, setSlippageBps] = useState<number>(SWAP_CONFIG.defaultSlippageBps)
   const [phase, setPhase] = useState<Phase>({ kind: 'form' })
   const [confirmRisky, setConfirmRisky] = useState(false)
@@ -116,11 +119,11 @@ export function SwapSheet({
   useEffect(() => {
     if (!visible) return
     return () => {
-      setAmountText('')
+      setAmountText(initialAmount ?? '')
       setPhase({ kind: 'form' })
       setConfirmRisky(false)
     }
-  }, [visible])
+  }, [visible, initialAmount])
 
   const busy = phase.kind === 'building' || phase.kind === 'signing' || phase.kind === 'confirming'
   const closeIfIdle = () => {
