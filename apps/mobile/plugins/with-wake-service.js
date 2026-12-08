@@ -4,7 +4,9 @@
 // Watching tokens for dumps runs for hours, so we redeclare it as `specialUse` (no time limit) and add
 // the permissions Android 13/14 ask for: posting notifications, the special-use foreground service,
 // and full-screen intents (the alarm that rings over the lock screen).
-const { AndroidConfig, withAndroidManifest } = require('expo/config-plugins')
+const fs = require('fs')
+const path = require('path')
+const { AndroidConfig, withAndroidManifest, withDangerousMod } = require('expo/config-plugins')
 
 const SERVICE = 'app.notifee.core.ForegroundService'
 const PERMISSIONS = [
@@ -16,7 +18,22 @@ const PERMISSIONS = [
   'android.permission.VIBRATE',
 ]
 
+/** The alarm sound must live in res/raw for a notification channel to use it ("sonar_alarm"). */
+function withAlarmSound(config) {
+  return withDangerousMod(config, [
+    'android',
+    async (cfg) => {
+      const from = path.join(cfg.modRequest.projectRoot, 'assets', 'sounds', 'alarm.wav')
+      const rawDir = path.join(cfg.modRequest.platformProjectRoot, 'app', 'src', 'main', 'res', 'raw')
+      fs.mkdirSync(rawDir, { recursive: true })
+      fs.copyFileSync(from, path.join(rawDir, 'sonar_alarm.wav'))
+      return cfg
+    },
+  ])
+}
+
 module.exports = function withWakeService(config) {
+  config = withAlarmSound(config)
   return withAndroidManifest(config, (cfg) => {
     const manifest = cfg.modResults
     manifest.manifest.$['xmlns:tools'] = 'http://schemas.android.com/tools'

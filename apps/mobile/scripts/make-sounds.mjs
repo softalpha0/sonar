@@ -77,6 +77,19 @@ const thud = () => {
   })
 }
 
+/**
+ * Wake alarm: two-tone beeps (880 / 1175 Hz), 1.6 s, made to loop. Loud and unlike a normal
+ * notification. Copied into the Android app as res/raw/sonar_alarm.wav by plugins/with-wake-service.js.
+ */
+const alarm = () =>
+  render(1_600, (t) => {
+    const beat = Math.floor(t / 0.2)
+    const inBeep = t % 0.2 < 0.16
+    if (!inBeep) return 0
+    const f = beat % 2 ? 1_175 : 880
+    return (Math.sin(2 * Math.PI * f * t) + 0.3 * Math.sin(2 * Math.PI * 2 * f * t)) * 0.7
+  })
+
 /** Must match CLICK_PITCHES in src/features/feel/data-access/feel-sound.ts */
 const CLICK_PITCHES = [0.5, 0.71, 1, 1.41, 2]
 
@@ -84,4 +97,5 @@ mkdirSync(outDir, { recursive: true })
 CLICK_PITCHES.forEach((p, i) => writeFileSync(join(outDir, `click-${i}.wav`), wav(click(p))))
 writeFileSync(join(outDir, 'ping.wav'), wav(ping()))
 writeFileSync(join(outDir, 'thud.wav'), wav(thud()))
-console.log(`Wrote ${CLICK_PITCHES.length + 2} sounds to ${outDir}`)
+writeFileSync(join(outDir, 'alarm.wav'), wav(alarm()))
+console.log(`Wrote ${CLICK_PITCHES.length + 3} sounds to ${outDir}`)
