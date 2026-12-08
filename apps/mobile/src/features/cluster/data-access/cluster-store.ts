@@ -35,7 +35,17 @@ interface StoredClusterState {
   clusters?: StoredCluster[]
 }
 
-const DEFAULT_CLUSTER_ID = 'solana:devnet' as SolanaClusterId
+// Sonar: Jupiter swaps only exist on mainnet, so the app starts there unless .env says otherwise.
+// EXPO_PUBLIC_CLUSTER uses Solana's names (mainnet-beta, devnet, testnet).
+const ENV_CLUSTER: Record<string, SolanaClusterId> = {
+  'mainnet-beta': 'solana:mainnet' as SolanaClusterId,
+  mainnet: 'solana:mainnet' as SolanaClusterId,
+  devnet: 'solana:devnet' as SolanaClusterId,
+  testnet: 'solana:testnet' as SolanaClusterId,
+}
+const DEFAULT_CLUSTER_ID =
+  ENV_CLUSTER[process.env.EXPO_PUBLIC_CLUSTER ?? 'mainnet-beta'] ?? ENV_CLUSTER['mainnet-beta']!
+const MAINNET_RPC_URL = process.env.EXPO_PUBLIC_SOLANA_RPC_URL || 'https://api.mainnet-beta.solana.com'
 
 export const DEFAULT_CLUSTERS = [
   {
@@ -56,7 +66,7 @@ export const DEFAULT_CLUSTERS = [
   {
     id: 'solana:mainnet' as SolanaClusterId,
     label: 'Mainnet',
-    url: '',
+    url: MAINNET_RPC_URL,
   },
 ] as const satisfies readonly Omit<AppCluster, 'isEnabled'>[]
 
@@ -137,7 +147,8 @@ function normalizeState(value: unknown) {
     const storedCluster = stored.clusters?.find((item) => item.id === cluster.id)
     return createAppCluster({
       ...cluster,
-      url: storedCluster?.url ?? cluster.url,
+      // `||`: an empty saved URL falls back to the default instead of disabling the cluster.
+      url: storedCluster?.url || cluster.url,
     })
   })
   const fallbackCluster = findFallbackCluster(clusters, stored.clusterId)
