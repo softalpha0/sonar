@@ -114,3 +114,23 @@ export interface SolNgnResponse extends CoinGeckoStamp {
 export interface UsdcNgnResponse extends CoinGeckoStamp {
   ngn: number;
 }
+
+/** Token search by name, symbol or address: one pool per token, deepest first. */
+export interface SearchResponse extends CoinGeckoStamp {
+  query: string;
+  pools: HotPool[];
+}
+
+export interface TokenListing {
+  mint: string;
+  name: string | null;
+  symbol: string | null;
+  imageUrl: string | null;
+  decimals: number | null;
+  priceUsd: number | null;
+}
+
+/** Name, symbol and price for several mints in one call (wallet holdings quick-pick). */
+export interface TokensResponse extends CoinGeckoStamp {
+  tokens: TokenListing[];
+}

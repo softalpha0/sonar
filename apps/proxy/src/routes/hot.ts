@@ -14,7 +14,7 @@ export const HOT_MIN_VOLUME_H1_USD = 5_000;
 const HOT_LIMIT = 10;
 const HOT_MAX_PAGES = 2;
 
-function toHotPool(p: CgResource<CgPoolAttributes>): HotPool {
+export function toHotPool(p: CgResource<CgPoolAttributes>): HotPool {
   return {
     address: p.attributes.address,
     name: p.attributes.name ?? null,
@@ -32,13 +32,19 @@ function toHotPool(p: CgResource<CgPoolAttributes>): HotPool {
  * of the first time each token appears.
  */
 export function pickHotPools(pools: HotPool[]): HotPool[] {
-  const alive = pools.filter(
-    (p) =>
-      (p.reserveUsd ?? 0) >= HOT_MIN_RESERVE_USD && (p.volumeH1Usd ?? 0) >= HOT_MIN_VOLUME_H1_USD,
+  return onePoolPerToken(
+    pools.filter(
+      (p) =>
+        (p.reserveUsd ?? 0) >= HOT_MIN_RESERVE_USD && (p.volumeH1Usd ?? 0) >= HOT_MIN_VOLUME_H1_USD,
+    ),
   );
+}
+
+/** Keep the deepest pool per token, in the order each token first appears. */
+export function onePoolPerToken(pools: HotPool[]): HotPool[] {
   const order: string[] = [];
   const best = new Map<string, HotPool>();
-  for (const p of alive) {
+  for (const p of pools) {
     const key = p.mint ?? p.address;
     const prev = best.get(key);
     if (!prev) order.push(key);

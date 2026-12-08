@@ -32,6 +32,7 @@ export const TTL = {
   liquidity: 15_000,
   ohlcv: 60_000,
   hot: 60_000,
+  search: 60_000,
   report: 30_000,
   fxToday: 60_000,
   fxHistory: 24 * 60 * 60_000,

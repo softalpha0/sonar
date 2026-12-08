@@ -7,8 +7,10 @@ import { alertRoutes } from './routes/alerts';
 import { fxRoutes } from './routes/fx';
 import { hotRoutes } from './routes/hot';
 import { poolRoutes } from './routes/pool';
+import { searchRoutes } from './routes/search';
 import { swapRoutes } from './routes/swap';
 import { tokenRoutes } from './routes/token';
+import { tokensRoutes } from './routes/tokens';
 
 export const app = new Hono<{ Bindings: Env }>();
 
@@ -33,6 +35,8 @@ app.get('/health', (c) =>
 app.route('/token', tokenRoutes);
 app.route('/pool', poolRoutes);
 app.route('/hot', hotRoutes);
+app.route('/search', searchRoutes);
+app.route('/tokens', tokensRoutes);
 app.route('/fx', fxRoutes);
 app.route('/swap', swapRoutes);
 app.route('/', alertRoutes);

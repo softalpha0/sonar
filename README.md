@@ -82,23 +82,25 @@ flowchart LR
 
 ### Proxy routes
 
-| Route                                               | What it returns                                                                    | Cache       |
-| --------------------------------------------------- | ---------------------------------------------------------------------------------- | ----------- |
-| `GET /health`                                       | Liveness, and whether the key and KV are configured (never the key itself)         | none        |
-| `GET /token/:mint`                                  | Name, price, 24 h change, main pool, safety fields                                 | 30 s        |
-| `GET /token/:mint/holders`                          | Top 10 holders and their combined share                                            | 5 min       |
-| `GET /token/:mint/report`                           | Scan-before-you-buy report: 7 checks in plain sentences + verdict                  | 30 s        |
-| `GET /pool/:address/trades?after=<ms>&token=<mint>` | New trades since a time, oldest first                                              | 3 s         |
-| `GET /pool/:address/liquidity`                      | `reserve_in_usd`                                                                   | 15 s        |
-| `GET /pool/:address/ohlcv?timeframe=minute\|second` | Last 60 candles for the sparkline                                                  | 60 s        |
-| `GET /hot`                                          | Top 10 trending Solana pools in the last hour, honeypots excluded                  | 60 s        |
-| `GET /fx/sol-ngn?date=DD-MM-YYYY`                   | SOL in naira today and on a past date                                              | 60 s / 24 h |
-| `GET /fx/usdc-ngn`                                  | USDC in naira (for Pay)                                                            | 60 s        |
-| `GET /swap/quote`                                   | Jupiter quote, fixed allowed params (`ExactIn` or `ExactOut`)                      | none        |
-| `POST /swap/tx`                                     | Jupiter swap transaction for the user to sign (optional `destinationTokenAccount`) | none        |
-| `GET/POST /alerts`, `DELETE /alerts/:id`            | The signed-in wallet's threshold alerts                                            | none        |
-| `PUT /push-token`                                   | Stores the phone's Expo push token for that wallet                                 | none        |
-| cron, every minute                                  | Checks every alert against CoinGecko, sends a push with a Swap action              | —           |
+| Route                                               | What it returns                                                                                   | Cache       |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ----------- |
+| `GET /health`                                       | Liveness, and whether the key and KV are configured (never the key itself)                        | none        |
+| `GET /token/:mint`                                  | Name, price, 24 h change, main pool, safety fields                                                | 30 s        |
+| `GET /token/:mint/holders`                          | Top 10 holders and their combined share                                                           | 5 min       |
+| `GET /token/:mint/report`                           | Scan-before-you-buy report: 7 checks in plain sentences + verdict                                 | 30 s        |
+| `GET /pool/:address/trades?after=<ms>&token=<mint>` | New trades since a time, oldest first                                                             | 3 s         |
+| `GET /pool/:address/liquidity`                      | `reserve_in_usd`                                                                                  | 15 s        |
+| `GET /pool/:address/ohlcv?timeframe=minute\|second` | Last 60 candles for the sparkline                                                                 | 60 s        |
+| `GET /hot`                                          | Top 10 trending Solana pools in the last hour: honeypots, dead pools and duplicate tokens removed | 60 s        |
+| `GET /search?q=<name, symbol or address>`           | Find Solana tokens, one pool per token                                                            | 60 s        |
+| `GET /tokens?mints=<a,b,...>`                       | Name, symbol, logo and price for up to 50 mints in one call (wallet holdings)                     | 30 s        |
+| `GET /fx/sol-ngn?date=DD-MM-YYYY`                   | SOL in naira today and on a past date                                                             | 60 s / 24 h |
+| `GET /fx/usdc-ngn`                                  | USDC in naira (for Pay)                                                                           | 60 s        |
+| `GET /swap/quote`                                   | Jupiter quote, fixed allowed params (`ExactIn` or `ExactOut`)                                     | none        |
+| `POST /swap/tx`                                     | Jupiter swap transaction for the user to sign (optional `destinationTokenAccount`)                | none        |
+| `GET/POST /alerts`, `DELETE /alerts/:id`            | The signed-in wallet's threshold alerts                                                           | none        |
+| `PUT /push-token`                                   | Stores the phone's Expo push token for that wallet                                                | none        |
+| cron, every minute                                  | Checks every alert against CoinGecko, sends a push with a Swap action                             | —           |
 
 Alert routes need a wallet sign-in: the app signs `Sign in to Sonar · {ISO date} · {nonce}` with Mobile Wallet Adapter and sends the wallet, the message and the signature as headers. The proxy checks the ed25519 signature and that the message is less than 30 days old. No passwords, no session database.
 
@@ -106,20 +108,22 @@ Alert routes need a wallet sign-in: the app signs `Sign in to Sonar · {ISO date
 
 Every number Sonar shows comes from the CoinGecko Pro API, through the proxy. Endpoint names and response shapes were checked against the CoinGecko docs.
 
-| Sonar feature                                                    | CoinGecko endpoint                                                              | Proxy route                           |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------- |
-| Token header (price, 24 h change)                                | `/onchain/simple/networks/solana/token_price/{addresses}`                       | `/token/:mint`                        |
-| Safety (mint/freeze authority, honeypot, GT score, top-10 share) | `/onchain/networks/solana/tokens/{address}/info`                                | `/token/:mint`, `/token/:mint/report` |
-| Top holders                                                      | `/onchain/networks/solana/tokens/{address}/top_holders`                         | `/token/:mint/holders`                |
-| Main pool (highest `reserve_in_usd`)                             | `/onchain/networks/solana/tokens/{address}/pools`                               | `/token/:mint`, `/token/:mint/report` |
-| Live trades for Feel, sell pressure for the report               | `/onchain/networks/solana/pools/{pool}/trades`                                  | `/pool/:address/trades`               |
-| Liquidity for dump detection                                     | `/onchain/networks/solana/pools/{pool}`                                         | `/pool/:address/liquidity`            |
-| Sparkline                                                        | `/onchain/networks/solana/pools/{pool}/ohlcv/{minute\|second}`                  | `/pool/:address/ohlcv`                |
-| "Hot now" list                                                   | `/onchain/pools/megafilter?networks=solana&checks=no_honeypot&sort=h1_trending` | `/hot`                                |
-| SOL in naira today                                               | `/simple/price?ids=solana&vs_currencies=ngn,usd`                                | `/fx/sol-ngn`                         |
-| SOL in naira on a past date                                      | `/coins/solana/history?date=YYYY-MM-DD`                                         | `/fx/sol-ngn?date=`                   |
-| USDC in naira                                                    | `/simple/price?ids=usd-coin&vs_currencies=ngn`                                  | `/fx/usdc-ngn`                        |
-| Threshold alerts (cron)                                          | `token_price` (batched, with `total_reserve_in_usd`) + `tokens/{address}/info`  | scheduled                             |
+| Sonar feature                                                    | CoinGecko endpoint                                                                                                                            | Proxy route                           |
+| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| Token header (price, 24 h change)                                | `/onchain/simple/networks/solana/token_price/{addresses}`                                                                                     | `/token/:mint`                        |
+| Safety (mint/freeze authority, honeypot, GT score, top-10 share) | `/onchain/networks/solana/tokens/{address}/info`                                                                                              | `/token/:mint`, `/token/:mint/report` |
+| Top holders                                                      | `/onchain/networks/solana/tokens/{address}/top_holders`                                                                                       | `/token/:mint/holders`                |
+| Main pool (highest `reserve_in_usd`)                             | `/onchain/networks/solana/tokens/{address}/pools`                                                                                             | `/token/:mint`, `/token/:mint/report` |
+| Live trades for Feel, sell pressure for the report               | `/onchain/networks/solana/pools/{pool}/trades`                                                                                                | `/pool/:address/trades`               |
+| Liquidity for dump detection                                     | `/onchain/networks/solana/pools/{pool}`                                                                                                       | `/pool/:address/liquidity`            |
+| Sparkline                                                        | `/onchain/networks/solana/pools/{pool}/ohlcv/{minute\|second}`                                                                                | `/pool/:address/ohlcv`                |
+| "Hot now" list                                                   | `/onchain/pools/megafilter?networks=solana&checks=no_honeypot&include_unknown_honeypot_tokens=true&reserve_in_usd_min=50000&sort=h1_trending` | `/hot`                                |
+| Token search on Feel                                             | `/onchain/search/pools?network=solana`                                                                                                        | `/search`                             |
+| Names and prices of wallet holdings                              | `/onchain/networks/solana/tokens/multi/{addresses}`                                                                                           | `/tokens`                             |
+| SOL in naira today                                               | `/simple/price?ids=solana&vs_currencies=ngn,usd`                                                                                              | `/fx/sol-ngn`                         |
+| SOL in naira on a past date                                      | `/coins/solana/history?date=YYYY-MM-DD`                                                                                                       | `/fx/sol-ngn?date=`                   |
+| USDC in naira                                                    | `/simple/price?ids=usd-coin&vs_currencies=ngn`                                                                                                | `/fx/usdc-ngn`                        |
+| Threshold alerts (cron)                                          | `token_price` (batched, with `total_reserve_in_usd`) + `tokens/{address}/info`                                                                | scheduled                             |
 
 Status: all routes are written and covered by tests with mocked CoinGecko responses. They have not been run against the live API yet (the proxy is not deployed). This table will say so once they are.
 
@@ -228,8 +232,9 @@ sonar/
 - **8 Dec 2026** — `packages/shared`: the Sonar engine (AGENTS.md section 6) with 72 passing tests.
 - **8 Dec 2026** — `apps/proxy`: every route from AGENTS.md section 5.3, alerts in KV, cron, Expo push. 33 passing tests. `wrangler deploy --dry-run` bundles it (87 KB); not deployed.
 - **8 Dec 2026** — Proxy tested live with `wrangler dev` and a real key: `/health`, `/token/:mint`, `/token/:mint/report`, `/pool/:address/trades`, `/pool/:address/liquidity` and `/fx/sol-ngn` all return live CoinGecko data.
-- **8 Dec 2026** — Fixed `/hot` returning no pools. Megafilter's `no_honeypot` check dropped every token whose honeypot status is "unknown" (most Solana tokens); now sends `include_unknown_honeypot_tokens=true`. `/hot` also drops pools under $50k reserve or $5k volume in the last hour (reserve filtered by CoinGecko, 1-hour volume in the Worker), keeps one pool per token (the deepest), and reads page 2 if fewer than 10 are left. The `include_unknown_honeypot_tokens` fix is verified live; the filtering and dedupe are covered by unit tests, not yet checked live.
+- **8 Dec 2026** — Fixed `/hot` returning no pools. Megafilter's `no_honeypot` check dropped every token whose honeypot status is "unknown" (most Solana tokens); now sends `include_unknown_honeypot_tokens=true`. `/hot` also drops pools under $50k reserve or $5k volume in the last hour (reserve filtered by CoinGecko, 1-hour volume in the Worker), keeps one pool per token (the deepest), and reads page 2 if fewer than 10 are left. Verified live.
 - **8 Dec 2026** — Proxy deployed to Cloudflare at https://sonar-proxy.softalpha.workers.dev with the `ALERTS` KV namespace, the CoinGecko key as a Worker secret, and the every-minute alerts cron. Verified live: `/health`, `/token/:mint` ($WIF), and `/hot` (10 distinct tokens, all above the reserve and 1-hour volume floors).
+- **8 Dec 2026** — Proxy: added `/search` (find a token by name for Feel) and `/tokens` (names and prices for a wallet's holdings in one call). Verified live.
 
 ### Overnight session, 8 Dec 2026 (unattended)
 
