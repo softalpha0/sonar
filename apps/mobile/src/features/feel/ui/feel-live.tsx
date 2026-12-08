@@ -1,0 +1,202 @@
+import Ionicons from '@expo/vector-icons/Ionicons'
+import {
+  buildSafetyReport,
+  formatPct,
+  formatUsd,
+  volumeSplit,
+  type Candle,
+  type TokenResponse,
+  type Trade,
+} from '@sonar/shared'
+import { Chip } from 'heroui-native/chip'
+import type { ComponentProps } from 'react'
+import { Image, Pressable, Text, View } from 'react-native'
+
+import type { FeelEngineState } from '@/features/feel/data-access/use-feel-engine'
+import { setMuted, useMuted } from '@/features/sonar/settings'
+import { FeelRing } from './feel-ring'
+import { Sparkline } from './sparkline'
+
+const HEAT_WORDS: [number, string][] = [
+  [0.8, 'On fire'],
+  [0.6, 'Hot'],
+  [0.4, 'Warm'],
+  [0.15, 'Calm'],
+  [0, 'Cool'],
+]
+
+function heatWord(heat: number): string {
+  return HEAT_WORDS.find(([min]) => heat >= min)![1]
+}
+
+/** What you see while feeling a token. */
+export function FeelLive({
+  token,
+  engine,
+  candles,
+  onChange,
+}: {
+  token: TokenResponse
+  engine: FeelEngineState
+  candles: Candle[]
+  onChange: () => void
+}) {
+  const muted = useMuted()
+  const heat = engine.heat
+  const symbol = token.symbol ?? token.name ?? 'Token'
+  const liquidity = engine.liquidityUsd ?? token.mainPool?.reserveUsd ?? null
+
+  return (
+    <View className="gap-5">
+      <View className="flex-row items-center gap-3">
+        {token.imageUrl ? <Image source={{ uri: token.imageUrl }} className="h-10 w-10 rounded-full" /> : null}
+        <View className="flex-1">
+          <Text className="text-xl font-bold text-white" numberOfLines={1}>
+            {symbol}
+          </Text>
+          <Text className="text-sm text-neutral-400" numberOfLines={1}>
+            {token.priceUsd != null ? formatUsd(token.priceUsd) : 'No price'}
+            {token.priceChange24hPct != null ? `  ${formatPct(token.priceChange24hPct, 1)} 24h` : ''}
+          </Text>
+        </View>
+        <IconButton
+          icon={muted ? 'volume-mute' : 'volume-high'}
+          label={muted ? 'Sound and vibration off' : 'Sound and vibration on'}
+          onPress={() => setMuted(!muted)}
+        />
+        <IconButton icon="swap-horizontal" label="Change token" onPress={onChange} />
+      </View>
+
+      <SafetyChip token={token} trades={engine.trades} />
+
+      <FeelRing
+        buyShare={heat?.buyShare ?? 0.5}
+        clickRate={heat?.clickRate ?? 1}
+        heat={heat?.heat ?? 0}
+        label={engine.status === 'loading' ? '…' : engine.quiet ? 'Quiet' : heatWord(heat?.heat ?? 0)}
+        quiet={engine.quiet || engine.status !== 'live'}
+        sublabel={engine.quiet || !heat ? undefined : `${heat.clickRate.toFixed(1)} clicks/s`}
+      />
+
+      {engine.status === 'error' ? (
+        <Text className="text-center text-sm text-red-400">{engine.error}</Text>
+      ) : engine.status === 'live' && engine.quiet ? (
+        <Text className="text-center text-sm text-neutral-400">No trades in the last minute. This token is quiet.</Text>
+      ) : null}
+      {muted ? <Text className="text-center text-sm text-amber-400">Muted: no sound or vibration.</Text> : null}
+
+      <View className="flex-row gap-3">
+        <Stat label="Buys, 10 s" value={`${heat?.buyCount ?? 0}`} detail={formatUsd(heat?.buyUsd ?? 0)} tone="buy" />
+        <Stat
+          label="Sells, 10 s"
+          value={`${heat?.sellCount ?? 0}`}
+          detail={formatUsd(heat?.sellUsd ?? 0)}
+          tone="sell"
+        />
+        <Stat label="Liquidity" value={liquidity != null ? formatUsd(liquidity) : '—'} />
+      </View>
+
+      <View className="gap-2 rounded-2xl bg-neutral-900 p-4">
+        <Text className="text-xs text-neutral-400">Price, last hour</Text>
+        <Sparkline candles={candles} width={300} />
+      </View>
+
+      <RecentTrades trades={engine.recent.slice(0, 5)} />
+
+      <Text className="text-center text-xs text-neutral-500">
+        Trades play about {Math.round(engine.delayMs / 1000)} s behind the chain, at their real spacing.
+      </Text>
+    </View>
+  )
+}
+
+function SafetyChip({ token, trades }: { token: TokenResponse; trades: Trade[] }) {
+  // Measured at the token data's own time (refreshed every 30 s): render stays pure.
+  const nowMs = Date.parse(token.asOf)
+  const split = trades.length ? volumeSplit(trades, nowMs) : null
+  const report = buildSafetyReport({
+    liquidityUsd: token.mainPool?.reserveUsd ?? null,
+    poolCreatedAtMs: token.mainPool?.createdAt ? Date.parse(token.mainPool.createdAt) : null,
+    mintAuthority: token.safety.mintAuthority,
+    freezeAuthority: token.safety.freezeAuthority,
+    top10Pct: token.safety.top10Pct,
+    buyVolumeUsd: split?.buyVolumeUsd ?? null,
+    sellVolumeUsd: split?.sellVolumeUsd ?? null,
+    isHoneypot: token.safety.isHoneypot,
+    gtScore: token.safety.gtScore,
+    nowMs,
+  })
+  const color = report.verdict === 'risky' ? 'danger' : report.verdict === 'careful' ? 'warning' : 'success'
+  const flagged = report.checks.filter((c) => c.status !== 'pass').length
+  return (
+    <View className="flex-row items-center gap-2">
+      <Chip color={color} size="sm" variant="soft">
+        {`Safety: ${report.verdictLabel}`}
+      </Chip>
+      <Text className="flex-1 text-xs text-neutral-400" numberOfLines={1}>
+        {flagged ? `${flagged} of ${report.checks.length} checks need a look. ` : 'All checks pass. '}
+        {report.disclaimer}
+      </Text>
+    </View>
+  )
+}
+
+function Stat({
+  label,
+  value,
+  detail,
+  tone,
+}: {
+  label: string
+  value: string
+  detail?: string
+  tone?: 'buy' | 'sell'
+}) {
+  const color = tone === 'buy' ? 'text-green-500' : tone === 'sell' ? 'text-red-500' : 'text-white'
+  return (
+    <View className="flex-1 rounded-2xl bg-neutral-900 p-3">
+      <Text className="text-xs text-neutral-400">{label}</Text>
+      <Text className={`text-xl font-bold ${color}`}>{value}</Text>
+      {detail ? <Text className="text-xs text-neutral-400">{detail}</Text> : null}
+    </View>
+  )
+}
+
+function RecentTrades({ trades }: { trades: Trade[] }) {
+  if (trades.length === 0) return null
+  return (
+    <View className="overflow-hidden rounded-2xl bg-neutral-900">
+      {trades.map((t) => (
+        <View key={t.id} className="flex-row justify-between border-b border-neutral-800 px-4 py-2">
+          <Text className={t.kind === 'buy' ? 'text-green-500' : 'text-red-500'}>
+            {t.kind === 'buy' ? 'Buy' : 'Sell'}
+          </Text>
+          <Text className="text-white">{formatUsd(t.volumeUsd)}</Text>
+          <Text className="text-neutral-400">{new Date(t.timestamp).toLocaleTimeString()}</Text>
+        </View>
+      ))}
+    </View>
+  )
+}
+
+function IconButton({
+  icon,
+  label,
+  onPress,
+}: {
+  icon: ComponentProps<typeof Ionicons>['name']
+  label: string
+  onPress: () => void
+}) {
+  return (
+    <Pressable
+      accessibilityLabel={label}
+      accessibilityRole="button"
+      className="h-12 w-12 items-center justify-center rounded-full bg-neutral-900 active:bg-neutral-800"
+      hitSlop={6}
+      onPress={onPress}
+    >
+      <Ionicons color="#FAFAFA" name={icon} size={22} />
+    </Pressable>
+  )
+}
