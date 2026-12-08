@@ -236,6 +236,10 @@ sonar/
 - **8 Dec 2026** — Proxy deployed to Cloudflare at https://sonar-proxy.softalpha.workers.dev with the `ALERTS` KV namespace, the CoinGecko key as a Worker secret, and the every-minute alerts cron. Verified live: `/health`, `/token/:mint` ($WIF), and `/hot` (10 distinct tokens, all above the reserve and 1-hour volume floors).
 - **8 Dec 2026** — Proxy: added `/search` (find a token by name for Feel) and `/tokens` (names and prices for a wallet's holdings in one call). Verified live.
 - **8 Dec 2026** — Feel (Phase 2) written: token picker (search, paste, wallet holdings from Solana RPC for Token and Token-2022, Hot list), trade polling every 4 s with dedupe, playback at the measured feed delay, heat from the shared engine, clicks at 1–12 per second with pitch following the buy share, ping on big buys, thud on big sells, matching vibration, pulsing ring, buy/sell counters, liquidity, safety chip, sparkline, global mute. `npm run check` passes and the Android bundle builds; **not yet tested on a phone**.
+- **8 Dec 2026** — Swap sheet (Phase 3) written: Buy/Sell on Feel open a Jupiter quote (amount, minimum received, price impact, route, 0.5/1/3% slippage), Confirm builds the transaction on the proxy, the wallet signs and sends it through Mobile Wallet Adapter, then the app waits for confirmation and links to Solscan. Price impact over 1% warns, over 5% asks twice. Proxy quote verified live (0.01 SOL to $WIF via Raydium); **no swap sent yet**, that needs the phone and a funded wallet.
+- **8 Dec 2026** — Fixed the template starting on devnet with Mainnet disabled (no RPC URL), which would have blocked every swap. The app now starts on the network in `EXPO_PUBLIC_CLUSTER` and introduces itself to wallets as "Sonar".
+
+**Next:** first build on the phone (Task 6): connect + sign with Fake Wallet, Feel on $WIF, open the swap sheet. Then a real small mainnet swap for `evidence/`.
 
 ### Overnight session, 8 Dec 2026 (unattended)
 
