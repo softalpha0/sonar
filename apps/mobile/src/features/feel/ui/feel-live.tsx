@@ -8,12 +8,14 @@ import {
   type TokenResponse,
   type Trade,
 } from '@sonar/shared'
+import { Button } from 'heroui-native/button'
 import { Chip } from 'heroui-native/chip'
-import type { ComponentProps } from 'react'
+import { useState, type ComponentProps } from 'react'
 import { Image, Pressable, Text, View } from 'react-native'
 
 import type { FeelEngineState } from '@/features/feel/data-access/use-feel-engine'
 import { setMuted, useMuted } from '@/features/sonar/settings'
+import { SwapSheet } from '@/features/swap/swap-sheet'
 import { FeelRing } from './feel-ring'
 import { Sparkline } from './sparkline'
 
@@ -42,6 +44,7 @@ export function FeelLive({
   onChange: () => void
 }) {
   const muted = useMuted()
+  const [swapSide, setSwapSide] = useState<'buy' | 'sell' | null>(null)
   const heat = engine.heat
   const symbol = token.symbol ?? token.name ?? 'Token'
   const liquidity = engine.liquidityUsd ?? token.mainPool?.reserveUsd ?? null
@@ -96,6 +99,15 @@ export function FeelLive({
         <Stat label="Liquidity" value={liquidity != null ? formatUsd(liquidity) : '—'} />
       </View>
 
+      <View className="flex-row gap-3">
+        <Button className="flex-1 bg-green-600" size="lg" onPress={() => setSwapSide('buy')}>
+          <Button.Label>Buy</Button.Label>
+        </Button>
+        <Button className="flex-1 bg-red-600" size="lg" onPress={() => setSwapSide('sell')}>
+          <Button.Label>Sell</Button.Label>
+        </Button>
+      </View>
+
       <View className="gap-2 rounded-2xl bg-neutral-900 p-4">
         <Text className="text-xs text-neutral-400">Price, last hour</Text>
         <Sparkline candles={candles} width={300} />
@@ -106,6 +118,13 @@ export function FeelLive({
       <Text className="text-center text-xs text-neutral-500">
         Trades play about {Math.round(engine.delayMs / 1000)} s behind the chain, at their real spacing.
       </Text>
+
+      <SwapSheet
+        onClose={() => setSwapSide(null)}
+        side={swapSide ?? 'buy'}
+        token={{ mint: token.mint, symbol, decimals: token.decimals }}
+        visible={swapSide !== null}
+      />
     </View>
   )
 }
