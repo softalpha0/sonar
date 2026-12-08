@@ -4,6 +4,7 @@ import type {
   JupiterSwapTx,
   LiquidityResponse,
   OhlcvResponse,
+  ReportResponse,
   SearchResponse,
   TokenResponse,
   TokensResponse,
@@ -76,6 +77,7 @@ export const proxy = {
   hot: () => proxyFetch<HotResponse>('/hot'),
   search: (query: string) => proxyFetch<SearchResponse>(`/search${q({ q: query })}`),
   token: (mint: string) => proxyFetch<TokenResponse>(`/token/${mint}`),
+  report: (mint: string) => proxyFetch<ReportResponse>(`/token/${mint}/report`),
   tokens: (mints: string[]) => proxyFetch<TokensResponse>(`/tokens${q({ mints: mints.join(',') })}`),
   trades: (pool: string, token: string, after?: number) =>
     proxyFetch<TradesResponse>(`/pool/${pool}/trades${q({ token, after })}`),
