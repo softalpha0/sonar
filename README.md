@@ -42,11 +42,88 @@ _Steps land here once the APK is released._
 
 ## How it works
 
-_Architecture, flow and state diagrams land here._
+The phone never talks to CoinGecko directly. It calls our own proxy, a small Cloudflare Worker that holds the CoinGecko key as a secret and only answers a fixed list of routes. The maths that turns trades into clicks, alarms and safety verdicts lives in `packages/shared` as plain TypeScript, so the app and the proxy use the same code and it is unit tested.
+
+```mermaid
+flowchart LR
+  subgraph Phone["Android app (apps/mobile, Expo)"]
+    UI[Feel / See / Wake screens]
+    Engine[Sonar engine<br/>packages/shared]
+    Audio[Audio + haptics]
+    Cam[Camera + ML Kit OCR]
+    FGS[Foreground service]
+    MWA[Mobile Wallet Adapter]
+  end
+
+  subgraph Proxy["apps/proxy (Cloudflare Worker, Hono)"]
+    Routes[Allow-listed routes]
+    Cache[In-memory cache 3 s – 24 h]
+    Cron[Cron every minute:<br/>threshold alerts]
+  end
+
+  CG[(CoinGecko Pro API)]
+  JUP[(Jupiter Swap API)]
+  RPC[(Solana RPC)]
+  Wallet[(Wallet app:<br/>Seeker wallet / Phantom / Fake Wallet)]
+  Expo[(Expo Push API)]
+
+  UI --> Engine
+  Engine --> Audio
+  Engine --> FGS
+  UI --> Cam
+  UI -->|HTTPS, no key| Routes
+  Routes --> Cache --> CG
+  Routes --> JUP
+  Cron --> CG
+  Cron --> Expo
+  UI --> RPC
+  UI --> MWA --> Wallet
+```
+
+### Proxy routes
+
+| Route                                               | What it returns                                                                    | Cache       |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------- | ----------- |
+| `GET /health`                                       | Liveness, and whether the key and KV are configured (never the key itself)         | none        |
+| `GET /token/:mint`                                  | Name, price, 24 h change, main pool, safety fields                                 | 30 s        |
+| `GET /token/:mint/holders`                          | Top 10 holders and their combined share                                            | 5 min       |
+| `GET /token/:mint/report`                           | Scan-before-you-buy report: 7 checks in plain sentences + verdict                  | 30 s        |
+| `GET /pool/:address/trades?after=<ms>&token=<mint>` | New trades since a time, oldest first                                              | 3 s         |
+| `GET /pool/:address/liquidity`                      | `reserve_in_usd`                                                                   | 15 s        |
+| `GET /pool/:address/ohlcv?timeframe=minute\|second` | Last 60 candles for the sparkline                                                  | 60 s        |
+| `GET /hot`                                          | Top 10 trending Solana pools in the last hour, honeypots excluded                  | 60 s        |
+| `GET /fx/sol-ngn?date=DD-MM-YYYY`                   | SOL in naira today and on a past date                                              | 60 s / 24 h |
+| `GET /fx/usdc-ngn`                                  | USDC in naira (for Pay)                                                            | 60 s        |
+| `GET /swap/quote`                                   | Jupiter quote, fixed allowed params (`ExactIn` or `ExactOut`)                      | none        |
+| `POST /swap/tx`                                     | Jupiter swap transaction for the user to sign (optional `destinationTokenAccount`) | none        |
+| `GET/POST /alerts`, `DELETE /alerts/:id`            | The signed-in wallet's threshold alerts                                            | none        |
+| `PUT /push-token`                                   | Stores the phone's Expo push token for that wallet                                 | none        |
+| cron, every minute                                  | Checks every alert against CoinGecko, sends a push with a Swap action              | —           |
+
+Alert routes need a wallet sign-in: the app signs `Sign in to Sonar · {ISO date} · {nonce}` with Mobile Wallet Adapter and sends the wallet, the message and the signature as headers. The proxy checks the ed25519 signature and that the message is less than 30 days old. No passwords, no session database.
 
 ## How CoinGecko API is used
 
-_Endpoint table lands here as each proxy route is wired._
+Every number Sonar shows comes from the CoinGecko Pro API, through the proxy. Endpoint names and response shapes were checked against the CoinGecko docs.
+
+| Sonar feature                                                    | CoinGecko endpoint                                                              | Proxy route                           |
+| ---------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------- |
+| Token header (price, 24 h change)                                | `/onchain/simple/networks/solana/token_price/{addresses}`                       | `/token/:mint`                        |
+| Safety (mint/freeze authority, honeypot, GT score, top-10 share) | `/onchain/networks/solana/tokens/{address}/info`                                | `/token/:mint`, `/token/:mint/report` |
+| Top holders                                                      | `/onchain/networks/solana/tokens/{address}/top_holders`                         | `/token/:mint/holders`                |
+| Main pool (highest `reserve_in_usd`)                             | `/onchain/networks/solana/tokens/{address}/pools`                               | `/token/:mint`, `/token/:mint/report` |
+| Live trades for Feel, sell pressure for the report               | `/onchain/networks/solana/pools/{pool}/trades`                                  | `/pool/:address/trades`               |
+| Liquidity for dump detection                                     | `/onchain/networks/solana/pools/{pool}`                                         | `/pool/:address/liquidity`            |
+| Sparkline                                                        | `/onchain/networks/solana/pools/{pool}/ohlcv/{minute\|second}`                  | `/pool/:address/ohlcv`                |
+| "Hot now" list                                                   | `/onchain/pools/megafilter?networks=solana&checks=no_honeypot&sort=h1_trending` | `/hot`                                |
+| SOL in naira today                                               | `/simple/price?ids=solana&vs_currencies=ngn,usd`                                | `/fx/sol-ngn`                         |
+| SOL in naira on a past date                                      | `/coins/solana/history?date=YYYY-MM-DD`                                         | `/fx/sol-ngn?date=`                   |
+| USDC in naira                                                    | `/simple/price?ids=usd-coin&vs_currencies=ngn`                                  | `/fx/usdc-ngn`                        |
+| Threshold alerts (cron)                                          | `token_price` (batched, with `total_reserve_in_usd`) + `tokens/{address}/info`  | scheduled                             |
+
+Status: all routes are written and covered by tests with mocked CoinGecko responses. They have not been run against the live API yet (the proxy is not deployed). This table will say so once they are.
+
+Every screen that shows CoinGecko data will carry the line "Data by CoinGecko API", linked to https://www.coingecko.com/en/api.
 
 ## How Solana Mobile is used
 
@@ -74,7 +151,40 @@ _Mainnet swap signatures land here (see `evidence/`)._
 
 ## Run it yourself
 
-_Fresh-folder steps for Windows and macOS/Linux land here._
+You need Node 22 LTS (or newer) and Git. The Android app also needs Android Studio / the Android SDK and a phone or emulator with a Mobile Wallet Adapter wallet (the Fake Wallet app works).
+
+```bash
+git clone https://github.com/softalpha0/sonar.git
+cd sonar
+npm install
+npm run check          # lint + typecheck + all tests
+```
+
+### Proxy (Cloudflare Worker)
+
+```bash
+cd apps/proxy
+# Local dev: put your key in apps/proxy/.dev.vars (git-ignored), one line:
+#   COINGECKO_API_KEY=your_key_here
+npx wrangler dev                      # http://localhost:8787/health
+
+# Deploy (needs a free Cloudflare account):
+npx wrangler login
+npx wrangler kv namespace create ALERTS   # paste the id into wrangler.toml
+npx wrangler secret put COINGECKO_API_KEY
+npx wrangler deploy
+```
+
+On Windows PowerShell the same commands work; use `cd apps\proxy`.
+
+### Android app
+
+```bash
+cd apps/mobile
+npm run android        # builds a dev build and installs it (Expo Go does not support MWA)
+```
+
+Copy `.env.example` to `apps/mobile/.env` and set `EXPO_PUBLIC_PROXY_URL` to your proxy URL. `EXPO_PUBLIC_*` values end up inside the APK, so never put a secret there.
 
 ## Testing
 
@@ -82,6 +192,10 @@ _Fresh-folder steps for Windows and macOS/Linux land here._
 npm install
 npm run check   # lint + typecheck + tests
 ```
+
+- `packages/shared`: 72 tests. Heat and click rate, ping/thud cues, trade de-duplication, dump detection (big sell, liquidity pull, price crash, sensitivity, debounce), naira parsing from real-looking OCR text (price tags, fuel pump, menu boards), SOL then-vs-now maths, the 7-check safety report and verdicts, threshold alerts and debounce, Solana Pay URLs, base units, base58, QR/link parsing.
+- `apps/proxy`: 33 tests with `fetch` mocked to return responses shaped like the CoinGecko docs. They check every route, that the key is sent only as a header and never echoed back, caching, 404/429/503 handling, Jupiter param allow-listing, wallet signature checks on alerts, and the cron (push with Swap action, 30 min debounce).
+- CI runs lint, format check, typecheck and tests on every push.
 
 ## Project layout
 
@@ -99,12 +213,54 @@ sonar/
 
 ## Known limitations
 
-_Listed honestly as they come up._
+- The proxy is not deployed yet and has only been tested against mocked CoinGecko responses.
+- The Android app is the unmodified template so far (renamed). None of the Sonar screens exist yet.
+- Live trades are polled every few seconds. CoinGecko does offer a WebSocket trades channel (`OnchainTrade`), but relaying it from a Worker needs a Durable Object, so polling comes first.
+- The proxy cache is per Worker instance (in memory), because the Cloudflare Cache API does nothing on `*.workers.dev` URLs.
+- Sell pressure in the report is computed from the latest 300 trades in the main pool. On a very busy token that can cover less than the full hour.
+- "Top 10 holders" uses CoinGecko's figure, which can include pool and burn accounts, so it can look worse than it is.
+- Sign-in proofs are valid for 30 days and are not single-use.
 
 ## Build log
 
 - **8 Dec 2026** — Monorepo set up: npm workspaces, TypeScript strict, ESLint, Prettier, Vitest, CI.
 - **8 Dec 2026** — Mobile app scaffolded with `npx solana-mobile@latest create mobile --template expo-kit-wallet` (Expo SDK 58, React Native 0.88, @solana/kit, MWA). Renamed to Sonar (`com.softalpha.sonar`, dark theme). Not built yet: needs a device.
+- **8 Dec 2026** — `packages/shared`: the Sonar engine (AGENTS.md section 6) with 72 passing tests.
+- **8 Dec 2026** — `apps/proxy`: every route from AGENTS.md section 5.3, alerts in KV, cron, Expo push. 33 passing tests. `wrangler deploy --dry-run` bundles it (87 KB); not deployed.
+
+### Overnight session, 8 Dec 2026 (unattended)
+
+**Done and pushed:** monorepo + CI (step 1), mobile scaffold (step 2), shared engine (step 3), proxy (step 4). All four steps worked; nothing was skipped. Every push to GitHub succeeded.
+
+**Tested:** `npm run check` passes locally: ESLint (root + the template's `expo lint`), Prettier, TypeScript strict in all three workspaces, 105 Vitest tests. Not tested: anything on a phone, anything against the live CoinGecko or Jupiter APIs.
+
+**Decisions made without asking:**
+
+1. Default branch renamed from `master` to `main`.
+2. `apps/mobile` is an npm workspace, so the app can import `@sonar/shared` directly. Expo SDK 58 supports npm workspaces without extra Metro config. The template keeps its own ESLint/Prettier style (no semicolons, 120 columns); the rest of the repo uses Prettier with semicolons, 100 columns.
+3. Removed the template's own `README.md` and `og-image.png` from `apps/mobile` (one README rule). The template's Apache-2.0 `LICENSE` stays in `apps/mobile`.
+4. Android package id `com.softalpha.sonar`, app name "Sonar", URL scheme `sonar`, dark UI. Change in `apps/mobile/app.json` if you prefer another id; do it before the first release build.
+5. TypeScript 6.0 everywhere (the template needs it; typescript-eslint supports up to 6.0). ESLint 9.
+6. CoinGecko's `/coins/{id}/history` now documents `date` as `YYYY-MM-DD` (AGENTS.md says `DD-MM-YYYY`). The proxy accepts either from the app and sends `YYYY-MM-DD` upstream.
+7. The token info endpoint already returns the top-10 holder share, so `/token/:mint` and the report use it and only fall back to `top_holders` when it is missing.
+8. CoinGecko has a WebSocket `OnchainTrade` channel (Basic plan and up). Feel will poll `/pool/:address/trades` every 3–5 s for now; the WebSocket stays as a later upgrade (needs a Durable Object).
+9. Trades are de-duplicated by CoinGecko's trade id (which includes the log index) instead of the tx hash, so two swaps in one transaction are both counted.
+10. Jupiter: Swap API v1 at `https://api.jup.ag/swap/v1` (quote → swap). `lite-api.jup.ag` is deprecated. The key is optional: keyless works but is limited to about 0.5 requests per second. Jupiter now recommends v2 (`/order` + `/build`); v1 is kept because it supports `ExactOut` + `destinationTokenAccount` for Pay. The base URL is a variable in `wrangler.toml`.
+11. Alerts are tied to a wallet by a signed sign-in message (ed25519, checked in the Worker), not by a session store. Added `GET /alerts` (the app needs to list them) and `PUT /push-token` (where the app sends its Expo push token) to the routes in AGENTS.md.
+12. In-memory cache instead of the Cache API (which does not work on `workers.dev`).
+13. Dump sensitivity: Medium = the brief's numbers (3% sell, 30% liquidity, 25% price in 5 min). Low = 5% / 40% / 35%. High = 2% / 20% / 15%.
+14. Safety report "Watch" levels (the brief only defines Danger): liquidity under $50k, pool under 7 days, top-10 over 30%, sells over 55% of last-hour volume, GeckoTerminal score under 30. Missing data is a Watch with a "we couldn't check" sentence, never a crash.
+15. Naira parsing also accepts `#` (common on Nigerian keyboards) and the word "naira" as currency markers, and `m` for millions.
+
+**What you need to do in the morning:**
+
+1. `git pull` and run `npm install` from `C:\dev\sonar`, then `npm run check` to see everything pass on your side.
+2. npm 11 blocked two install scripts (`esbuild`, `workerd`). Tests and the Wrangler dry run worked without them. If `npx wrangler dev` complains, run `npm install-scripts approve esbuild workerd` and `npm install` again.
+3. Proxy key: create `apps\proxy\.dev.vars` with one line `COINGECKO_API_KEY=your_key`, then `cd apps\proxy` and `npx wrangler dev`. Try `http://localhost:8787/health` and `http://localhost:8787/token/EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm`. If a field comes back empty, tell me: the shapes were matched to the docs, not to a live response.
+4. Deploy the proxy: `npx wrangler login`, `npx wrangler kv namespace create ALERTS` (paste the id into `apps/proxy/wrangler.toml`), `npx wrangler secret put COINGECKO_API_KEY`, `npx wrangler deploy`. Put the URL at the top of this README and in `apps/mobile/.env` as `EXPO_PUBLIC_PROXY_URL`.
+5. Connect your phone (USB debugging on), then `npx -y solana-mobile@latest doctor` and `npx -y solana-mobile@latest device install fakewallet`.
+6. `cd apps\mobile` and `npm run android` for the first dev build (slow the first time, and Gradle needs a few GB free). Check that connect + sign message works with the Fake Wallet: that closes Phase 0.
+7. Optional: a free Jupiter API key from portal.jup.ag, set with `npx wrangler secret put JUPITER_API_KEY`.
 
 ## Credits
 
