@@ -39,7 +39,11 @@ export async function proxyFetch<T>(path: string, init: RequestInit = {}): Promi
   try {
     res = await fetch(`${PROXY_URL}${path}`, {
       ...init,
-      headers: { accept: 'application/json', ...(init.body ? { 'content-type': 'application/json' } : {}) },
+      headers: {
+        accept: 'application/json',
+        ...(init.body ? { 'content-type': 'application/json' } : {}),
+        ...(init.headers as Record<string, string> | undefined),
+      },
       signal: controller.signal,
     })
   } catch {

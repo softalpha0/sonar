@@ -15,7 +15,9 @@
       ],
       "package": "com.softalpha.sonar",
       "predictiveBackGestureEnabled": false,
-      "permissions": ["android.permission.VIBRATE"]
+      "permissions": [
+        "android.permission.VIBRATE"
+      ]
     },
     "experiments": {
       "reactCompiler": true,
@@ -62,7 +64,8 @@
           "recordAudioAndroid": false
         }
       ],
-      "./plugins/with-wake-service"
+      "./plugins/with-wake-service",
+      "expo-secure-store"
     ],
     "scheme": "sonar",
     "slug": "sonar",
