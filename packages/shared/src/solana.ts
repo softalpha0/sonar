@@ -30,3 +30,54 @@ export function fromBaseUnits(units: string, decimals: number): string {
   const frac = padded.slice(padded.length - decimals).replace(/0+$/, '');
   return frac ? `${whole}.${frac}` : whole;
 }
+
+const B58_ALPHABET = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+const B58_MAP: Record<string, number> = Object.fromEntries(
+  [...B58_ALPHABET].map((ch, i) => [ch, i]),
+);
+
+/** Base58 (Bitcoin alphabet, as used by Solana) → bytes. Throws on invalid characters. */
+export function base58Decode(input: string): Uint8Array {
+  const bytes: number[] = [0];
+  for (const ch of input) {
+    const value = B58_MAP[ch];
+    if (value === undefined) throw new Error(`Invalid base58 character: ${ch}`);
+    let carry = value;
+    for (let i = 0; i < bytes.length; i++) {
+      carry += bytes[i]! * 58;
+      bytes[i] = carry & 0xff;
+      carry >>= 8;
+    }
+    while (carry > 0) {
+      bytes.push(carry & 0xff);
+      carry >>= 8;
+    }
+  }
+  let leadingZeros = 0;
+  while (leadingZeros < input.length && input[leadingZeros] === '1') leadingZeros++;
+  const body = bytes.reverse();
+  // Strip the single placeholder zero if the input had no value bits.
+  while (body.length > 0 && body[0] === 0) body.shift();
+  return Uint8Array.from([...new Array<number>(leadingZeros).fill(0), ...body]);
+}
+
+/** Bytes → base58. */
+export function base58Encode(bytes: Uint8Array): string {
+  const digits: number[] = [];
+  for (const byte of bytes) {
+    let carry = byte;
+    for (let i = 0; i < digits.length; i++) {
+      carry += digits[i]! << 8;
+      digits[i] = carry % 58;
+      carry = (carry / 58) | 0;
+    }
+    while (carry > 0) {
+      digits.push(carry % 58);
+      carry = (carry / 58) | 0;
+    }
+  }
+  let out = '';
+  for (let i = 0; i < bytes.length && bytes[i] === 0; i++) out += '1';
+  for (let i = digits.length - 1; i >= 0; i--) out += B58_ALPHABET[digits[i]!];
+  return out;
+}

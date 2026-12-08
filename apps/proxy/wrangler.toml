@@ -1,0 +1,29 @@
+# Sonar proxy: Cloudflare Worker (Hono).
+# Secrets are NOT in this file. Set them with:
+#   npx wrangler secret put COINGECKO_API_KEY
+#   npx wrangler secret put JUPITER_API_KEY   (optional)
+# For local dev, put them in apps/proxy/.dev.vars (git-ignored).
+
+name = "sonar-proxy"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Threshold alerts + Expo push tokens.
+# Create the namespace once with `npx wrangler kv namespace create ALERTS`
+# and paste the id it prints below.
+[[kv_namespaces]]
+binding = "ALERTS"
+id = "replace_with_kv_namespace_id"
+
+# Check stored threshold alerts every minute.
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+COINGECKO_BASE_URL = "https://pro-api.coingecko.com/api/v3"
+JUPITER_BASE_URL = "https://api.jup.ag/swap/v1"
+RATE_LIMIT_PER_MIN = "120"
+
+[observability]
+enabled = true
