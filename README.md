@@ -6,7 +6,7 @@ Your phone pings back what the market is doing.
 
 - **Demo video:** _coming soon_
 - **APK download:** _coming soon (GitHub Release)_
-- **Proxy URL:** _not deployed yet_
+- **Proxy URL:** https://sonar-proxy.softalpha.workers.dev (try [`/health`](https://sonar-proxy.softalpha.workers.dev/health) or [`/hot`](https://sonar-proxy.softalpha.workers.dev/hot))
 
 ## Contents
 
@@ -229,6 +229,7 @@ sonar/
 - **8 Dec 2026** — `apps/proxy`: every route from AGENTS.md section 5.3, alerts in KV, cron, Expo push. 33 passing tests. `wrangler deploy --dry-run` bundles it (87 KB); not deployed.
 - **8 Dec 2026** — Proxy tested live with `wrangler dev` and a real key: `/health`, `/token/:mint`, `/token/:mint/report`, `/pool/:address/trades`, `/pool/:address/liquidity` and `/fx/sol-ngn` all return live CoinGecko data.
 - **8 Dec 2026** — Fixed `/hot` returning no pools. Megafilter's `no_honeypot` check dropped every token whose honeypot status is "unknown" (most Solana tokens); now sends `include_unknown_honeypot_tokens=true`. `/hot` also drops pools under $50k reserve or $5k volume in the last hour (reserve filtered by CoinGecko, 1-hour volume in the Worker), keeps one pool per token (the deepest), and reads page 2 if fewer than 10 are left. The `include_unknown_honeypot_tokens` fix is verified live; the filtering and dedupe are covered by unit tests, not yet checked live.
+- **8 Dec 2026** — Proxy deployed to Cloudflare at https://sonar-proxy.softalpha.workers.dev with the `ALERTS` KV namespace, the CoinGecko key as a Worker secret, and the every-minute alerts cron. Verified live: `/health`, `/token/:mint` ($WIF), and `/hot` (10 distinct tokens, all above the reserve and 1-hour volume floors).
 
 ### Overnight session, 8 Dec 2026 (unattended)
 

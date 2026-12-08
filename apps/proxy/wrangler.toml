@@ -8,13 +8,14 @@ name = "sonar-proxy"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
 workers_dev = true
+# No public preview URL per version: only the main workers.dev URL is live.
+preview_urls = false
 
 # Threshold alerts + Expo push tokens.
-# Create the namespace once with `npx wrangler kv namespace create ALERTS`
-# and paste the id it prints below.
+# Created with `npx wrangler kv namespace create ALERTS` on 8 Dec 2026.
 [[kv_namespaces]]
 binding = "ALERTS"
-id = "replace_with_kv_namespace_id"
+id = "9b8a4ec5141645eca6dbf2960869a6ca"
 
 # Check stored threshold alerts every minute.
 [triggers]
