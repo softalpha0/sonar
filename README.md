@@ -190,6 +190,23 @@ npm run android        # builds a dev build and installs it (Expo Go does not su
 
 Copy `.env.example` to `apps/mobile/.env` and set `EXPO_PUBLIC_PROXY_URL` to your proxy URL. `EXPO_PUBLIC_*` values end up inside the APK, so never put a secret there.
 
+**Building on Windows** needs two extra steps, because React Native's generated C++ files have paths longer than Windows' 260-character limit:
+
+1. Turn on long paths (PowerShell as Administrator), then restart:
+   `New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name LongPathsEnabled -Value 1 -PropertyType DWORD -Force`
+2. Install CMake 3.31.6 into the Android SDK (Gradle does not download it on its own): Android Studio → SDK Manager → SDK Tools → CMake 3.31.6, or with the command-line tools: `sdkmanager "cmake;3.31.6"`. The app is set to use it by `apps/mobile/plugins/with-cmake-version.js`.
+
+A first build downloads the Android NDK and other tools and needs about 12 GB of free disk space. To build only for a real phone (faster):
+
+```bash
+cd apps/mobile
+npx expo prebuild --platform android
+cd android && ./gradlew app:assembleDebug -PreactNativeArchitectures=arm64-v8a
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb reverse tcp:8081 tcp:8081
+cd .. && npx expo start --dev-client
+```
+
 ## Testing
 
 ```bash
@@ -217,8 +234,8 @@ sonar/
 
 ## Known limitations
 
-- The proxy is not deployed yet and has only been tested against mocked CoinGecko responses.
-- The Android app is the unmodified template so far (renamed). None of the Sonar screens exist yet.
+- Feel, the swap sheet, See and Wake run in the app but have not all been tested on a phone yet (see the build log).
+- Threshold alert pushes need an EAS project id and Firebase in the build; until then alerts are saved but no push arrives.
 - Live trades are polled every few seconds. CoinGecko does offer a WebSocket trades channel (`OnchainTrade`), but relaying it from a Worker needs a Durable Object, so polling comes first.
 - The proxy cache is per Worker instance (in memory), because the Cloudflare Cache API does nothing on `*.workers.dev` URLs.
 - Sell pressure in the report is computed from the latest 300 trades in the main pool. On a very busy token that can cover less than the full hour.
@@ -241,8 +258,9 @@ sonar/
 - **8 Dec 2026** — See → Token mode (Phase 5a) written: live QR scanning (token address, Solana Pay token link, or a Solscan / GeckoTerminal / Birdeye / Dexscreener / Jupiter link) or paste, then a Report screen with the verdict, the seven checks as sentences, liquidity, pool age, a top-10 holder bar, and Buy / Feel it first / Watch. `/token/:mint/report` now includes decimals (verified live). Bundle builds; not yet tested on a phone.
 - **8 Dec 2026** — Wake (Phase 4) written. **Alarms:** a foreground service (Notifee, `specialUse` type so Android 14 does not stop it after 3 minutes) checks each watched token's trades every 15 s and liquidity every 30 s with the shared dump detector, at Low / Medium / High sensitivity, at most one alarm per token per 10 minutes. An alarm is a full-screen notification that rings our own alarm sound through Do Not Disturb and opens the Alarm screen over the lock screen, with Exit now (opens a sell) and Snooze. **Replay a real dump** plays 210 real CoinGecko trades recorded from jim / SOL on 8 Dec 2026 (price −26% in 2 minutes, stayed down) at 3x speed through the same detector; it is labelled "Replay · recorded data" everywhere, and a test checks every shipped replay really triggers the detector. Test alarm is labelled as a test. **Alerts:** sign in once (the wallet signs a message, no transaction), then create or delete price above / below, liquidity below and top-10 holders above alerts on the proxy; tapping the push opens the token's Report with the alert and Buy / Sell. Push needs an EAS project id and Firebase in the build (not set up yet); without them the app says so instead of failing. Bundle builds; **not yet tested on a phone**.
 - **8 Dec 2026** — See → Price mode (Phase 5b) written: a Token / Price switch on See; take a photo of a naira price, read it on the phone with Google ML Kit (a small local Expo module, Latin script only, no network, no key), pick from the amounts found or type one, compare with 1 month / 6 months / 1 year / 3 years ago using CoinGecko's SOL/NGN today and on that date, and buy that much SOL with USDC through the swap sheet. Live check of the numbers: ₦82,221 per SOL today, ₦191,489 on 8 Dec 2025. Bundle builds; **the OCR module is not compiled yet**, that happens in the first Android build.
+- **9 Dec 2026** — First build on a phone (Samsung Galaxy A04s, Android 14). The first two Windows builds failed: a C++ file path of 328 characters (Windows allows 260), then a missing CMake. Fixed by turning on Windows long paths and building the app's C++ with CMake 3.31.6, whose ninja supports long paths. Notifee and the on-device OCR module both compile. The app installs, starts on Mainnet and shows the Connect Wallet screen; Fake Wallet is installed.
 
-**Next:** first build on the phone (Task 6): connect + sign with Fake Wallet, Feel on $WIF, open the swap sheet. Then a real small mainnet swap for `evidence/`.
+**Next:** on the phone: connect + sign with Fake Wallet, Feel on $WIF, See, Wake Replay. Then a real small mainnet swap for `evidence/`.
 
 ### Overnight session, 8 Dec 2026 (unattended)
 
