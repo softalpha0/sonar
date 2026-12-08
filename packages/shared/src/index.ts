@@ -8,5 +8,6 @@ export * from './safety';
 export * from './alerts';
 export * from './solana';
 export * from './pay';
+export * from './swap';
 export * from './scan';
 export type * from './api';
