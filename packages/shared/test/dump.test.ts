@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { canFireAlarm, detectDumps, dropInWindow, DUMP_SENSITIVITY } from '../src/dump';
+import {
+  canFireAlarm,
+  detectDumps,
+  dropInWindow,
+  DUMP_SENSITIVITY,
+  priceSamplesFromTrades,
+} from '../src/dump';
 import type { Sample, Trade } from '../src/types';
 
 const NOW = Date.parse('2026-12-07T03:12:00Z');
@@ -128,5 +134,45 @@ describe('canFireAlarm', () => {
     expect(canFireAlarm(null, NOW)).toBe(true);
     expect(canFireAlarm(NOW - 9 * MIN, NOW)).toBe(false);
     expect(canFireAlarm(NOW - 10 * MIN, NOW)).toBe(true);
+  });
+});
+
+describe('priceSamplesFromTrades', () => {
+  const t = (timestamp: number, volumeUsd: number, priceUsd?: number) => ({
+    id: `x${timestamp}`,
+    txHash: `h${timestamp}`,
+    kind: 'sell' as const,
+    volumeUsd,
+    timestamp,
+    priceUsd,
+  });
+
+  it('ignores dust trades whose price is meaningless', () => {
+    // Real case (QRL, 8 Dec 2026): $0.00 trades priced at 8e-8 next to a real price of 2.5e-5.
+    const samples = priceSamplesFromTrades([
+      t(3, 57, 2.25e-5),
+      t(1, 0, 8.4e-8),
+      t(2, 0.004, 0.385),
+    ]);
+    expect(samples).toEqual([{ t: 3, value: 2.25e-5 }]);
+  });
+
+  it('skips trades without a price and sorts by time', () => {
+    expect(priceSamplesFromTrades([t(5, 10, 2), t(4, 10), t(1, 10, 3)])).toEqual([
+      { t: 1, value: 3 },
+      { t: 5, value: 2 },
+    ]);
+  });
+
+  it('does not see a crash in the dust case', () => {
+    const trades = [t(0, 50, 2.5e-5), t(60_000, 0, 8.4e-8), t(120_000, 40, 2.4e-5)];
+    const events = detectDumps({
+      trades,
+      liquidity: [],
+      price: priceSamplesFromTrades(trades),
+      liquidityUsd: 33_000,
+      nowMs: 120_000,
+    });
+    expect(events.filter((e) => e.kind === 'priceCrash')).toHaveLength(0);
   });
 });

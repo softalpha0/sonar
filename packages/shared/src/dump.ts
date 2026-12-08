@@ -148,3 +148,14 @@ export function canFireAlarm(
 ): boolean {
   return lastFiredAt == null || nowMs - lastFiredAt >= config.debounceMs;
 }
+
+/**
+ * Price samples for dump detection, taken from trades. Dust trades (a few cents or $0) carry
+ * meaningless prices and would fake a -100% "crash", so trades under `minUsd` are ignored.
+ */
+export function priceSamplesFromTrades(trades: readonly Trade[], minUsd = 1): Sample[] {
+  return trades
+    .filter((t) => t.volumeUsd >= minUsd && t.priceUsd != null && t.priceUsd > 0)
+    .map((t) => ({ t: t.timestamp, value: t.priceUsd! }))
+    .sort((a, b) => a.t - b.t);
+}
