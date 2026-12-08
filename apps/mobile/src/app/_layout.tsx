@@ -40,6 +40,15 @@ function AppTabs() {
         }}
       />
       <Tabs.Screen
+        name="see"
+        options={{
+          tabBarIcon: ({ color, focused, size }) => (
+            <Ionicons color={color as string} name={focused ? 'scan' : 'scan-outline'} size={size} />
+          ),
+          title: 'See',
+        }}
+      />
+      <Tabs.Screen
         name="(wallet)"
         options={{
           tabBarIcon: ({ color, focused, size }) => (
