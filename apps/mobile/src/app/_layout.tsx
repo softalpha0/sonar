@@ -4,6 +4,7 @@ import Ionicons from '@expo/vector-icons/Ionicons'
 import { Tabs } from 'expo-router/js-tabs'
 import { AppProviders } from '@/features/core/data-access/app-providers'
 import { useTheme } from '@/features/shell/data-access/use-theme'
+import { AlertResponseGate } from '@/features/wake/alert-response-gate'
 import { WakeAlarmGate } from '@/features/wake/wake-alarm-gate'
 
 export default function Layout() {
@@ -11,6 +12,7 @@ export default function Layout() {
     <AppProviders>
       <AppTabs />
       <WakeAlarmGate />
+      <AlertResponseGate />
     </AppProviders>
   )
 }

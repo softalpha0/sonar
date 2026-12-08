@@ -25,7 +25,8 @@ const CHECK_ICON: Record<CheckStatus, { name: 'checkmark-circle' | 'alert-circle
 }
 
 /** Scan-before-you-buy report for one token: verdict, plain-language checks, and what to do next. */
-export function ReportFeature({ mint }: { mint: string }) {
+/** alert: text of the threshold alert push that opened this screen (shows a banner and a Sell button). */
+export function ReportFeature({ mint, alert }: { mint: string; alert?: string }) {
   const report = useQuery({
     queryKey: ['report', mint],
     queryFn: () => proxy.report(mint),
@@ -52,18 +53,18 @@ export function ReportFeature({ mint }: { mint: string }) {
           </Button>
         </View>
       ) : report.data ? (
-        <ReportBody data={report.data} />
+        <ReportBody alert={alert} data={report.data} />
       ) : null}
       <CoinGeckoAttribution />
     </ShellUiPage>
   )
 }
 
-function ReportBody({ data }: { data: ReportResponse }) {
+function ReportBody({ data, alert }: { data: ReportResponse; alert?: string }) {
   const router = useRouter()
   useWatchlist() // re-render when the watchlist changes
   const watched = isWatched(data.mint)
-  const [buying, setBuying] = useState(false)
+  const [swapSide, setSwapSide] = useState<'buy' | 'sell' | null>(null)
   const [watchNote, setWatchNote] = useState<string | null>(null)
   const symbol = data.symbol ?? data.name ?? 'Token'
   const style = VERDICT_STYLE[data.report.verdictColor]
@@ -86,6 +87,12 @@ function ReportBody({ data }: { data: ReportResponse }) {
 
   return (
     <View className="gap-5">
+      {alert ? (
+        <View className="rounded-2xl border border-amber-500 bg-amber-950 p-4">
+          <Text className="text-xs font-semibold uppercase tracking-wider text-amber-300">Your alert</Text>
+          <Text className="text-base text-white">{alert}</Text>
+        </View>
+      ) : null}
       <View className="flex-row items-center gap-3">
         {data.imageUrl && data.imageUrl !== 'missing.png' ? (
           <Image source={{ uri: data.imageUrl }} className="h-12 w-12 rounded-full" />
@@ -129,9 +136,26 @@ function ReportBody({ data }: { data: ReportResponse }) {
       </View>
 
       <View className="gap-3">
-        <Button size="lg" onPress={() => setBuying(true)} isDisabled={!pool}>
-          <Button.Label>Buy {symbol}</Button.Label>
-        </Button>
+        {alert ? (
+          <View className="flex-row gap-3">
+            <Button className="flex-1" size="lg" onPress={() => setSwapSide('buy')} isDisabled={!pool}>
+              <Button.Label>Buy {symbol}</Button.Label>
+            </Button>
+            <Button
+              className="flex-1"
+              size="lg"
+              variant="outline"
+              onPress={() => setSwapSide('sell')}
+              isDisabled={!pool}
+            >
+              <Button.Label>Sell {symbol}</Button.Label>
+            </Button>
+          </View>
+        ) : (
+          <Button size="lg" onPress={() => setSwapSide('buy')} isDisabled={!pool}>
+            <Button.Label>Buy {symbol}</Button.Label>
+          </Button>
+        )}
         <View className="flex-row gap-3">
           <Button
             className="flex-1"
@@ -149,10 +173,10 @@ function ReportBody({ data }: { data: ReportResponse }) {
       </View>
 
       <SwapSheet
-        onClose={() => setBuying(false)}
-        side="buy"
+        onClose={() => setSwapSide(null)}
+        side={swapSide ?? 'buy'}
         token={{ mint: data.mint, symbol, decimals: data.decimals }}
-        visible={buying}
+        visible={swapSide !== null}
       />
     </View>
   )

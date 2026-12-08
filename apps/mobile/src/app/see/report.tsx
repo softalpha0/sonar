@@ -6,7 +6,7 @@ import { ReportFeature } from '@/features/see/report-feature'
 import { ShellUiPage } from '@/features/shell/ui/shell-ui-page'
 
 export default function Report() {
-  const { mint } = useLocalSearchParams<{ mint?: string }>()
+  const { mint, alert } = useLocalSearchParams<{ mint?: string; alert?: string }>()
   if (!mint || !isSolanaAddress(mint)) {
     return (
       <ShellUiPage>
@@ -14,5 +14,5 @@ export default function Report() {
       </ShellUiPage>
     )
   }
-  return <ReportFeature key={mint} mint={mint} />
+  return <ReportFeature alert={alert} key={mint} mint={mint} />
 }

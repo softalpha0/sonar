@@ -15,9 +15,7 @@
       ],
       "package": "com.softalpha.sonar",
       "predictiveBackGestureEnabled": false,
-      "permissions": [
-        "android.permission.VIBRATE"
-      ]
+      "permissions": ["android.permission.VIBRATE"]
     },
     "experiments": {
       "reactCompiler": true,
@@ -65,6 +63,12 @@
         }
       ],
       "./plugins/with-wake-service",
+      [
+        "expo-notifications",
+        {
+          "color": "#0EA5E9"
+        }
+      ],
       "expo-secure-store"
     ],
     "scheme": "sonar",
