@@ -235,6 +235,7 @@ sonar/
 - **8 Dec 2026** — Fixed `/hot` returning no pools. Megafilter's `no_honeypot` check dropped every token whose honeypot status is "unknown" (most Solana tokens); now sends `include_unknown_honeypot_tokens=true`. `/hot` also drops pools under $50k reserve or $5k volume in the last hour (reserve filtered by CoinGecko, 1-hour volume in the Worker), keeps one pool per token (the deepest), and reads page 2 if fewer than 10 are left. Verified live.
 - **8 Dec 2026** — Proxy deployed to Cloudflare at https://sonar-proxy.softalpha.workers.dev with the `ALERTS` KV namespace, the CoinGecko key as a Worker secret, and the every-minute alerts cron. Verified live: `/health`, `/token/:mint` ($WIF), and `/hot` (10 distinct tokens, all above the reserve and 1-hour volume floors).
 - **8 Dec 2026** — Proxy: added `/search` (find a token by name for Feel) and `/tokens` (names and prices for a wallet's holdings in one call). Verified live.
+- **8 Dec 2026** — Feel (Phase 2) written: token picker (search, paste, wallet holdings from Solana RPC for Token and Token-2022, Hot list), trade polling every 4 s with dedupe, playback at the measured feed delay, heat from the shared engine, clicks at 1–12 per second with pitch following the buy share, ping on big buys, thud on big sells, matching vibration, pulsing ring, buy/sell counters, liquidity, safety chip, sparkline, global mute. `npm run check` passes and the Android bundle builds; **not yet tested on a phone**.
 
 ### Overnight session, 8 Dec 2026 (unattended)
 
@@ -271,5 +272,8 @@ sonar/
 7. Optional: a free Jupiter API key from portal.jup.ag, set with `npx wrangler secret put JUPITER_API_KEY`.
 
 ## Credits
+
+- Feel sounds (clicks, ping, thud) are synthesised by our own script, [`apps/mobile/scripts/make-sounds.mjs`](apps/mobile/scripts/make-sounds.mjs): no third-party audio.
+- App scaffolded from the Solana Mobile Expo Kit Wallet template (Apache-2.0, see `apps/mobile/LICENSE`).
 
 [Data by CoinGecko API](https://www.coingecko.com/en/api)
