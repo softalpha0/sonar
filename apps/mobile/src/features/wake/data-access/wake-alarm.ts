@@ -28,6 +28,12 @@ export interface ActiveAlarm {
   at: number
   /** True when this came from "Replay a real dump" (recorded data), never from live trades. */
   replay: boolean
+  /** Overrides "{symbol} is dumping", e.g. for the Test alarm, which must not claim a dump. */
+  title?: string
+}
+
+export function alarmTitle(alarm: ActiveAlarm): string {
+  return alarm.title ?? `${alarm.replay ? 'Replay · ' : ''}${alarm.symbol} is dumping`
 }
 
 const storage = createMMKV({ id: 'sonar-wake' })
@@ -70,7 +76,7 @@ export async function ensureChannels() {
 export async function fireAlarm(alarm: ActiveAlarm) {
   $activeAlarm.set(alarm)
   await ensureChannels()
-  const title = `${alarm.replay ? 'Replay · ' : ''}${alarm.symbol} is dumping`
+  const title = alarmTitle(alarm)
   await notifee.displayNotification({
     id: ALARM_NOTIFICATION_ID,
     title,
@@ -81,6 +87,7 @@ export async function fireAlarm(alarm: ActiveAlarm) {
       message: alarm.message,
       at: String(alarm.at),
       replay: alarm.replay ? '1' : '0',
+      ...(alarm.title ? { title: alarm.title } : {}),
     },
     android: {
       channelId: ALARM_CHANNEL,
@@ -116,6 +123,7 @@ function alarmFromData(data: Record<string, unknown> | undefined): ActiveAlarm |
     message: String(data.message ?? ''),
     at: Number(data.at) || Date.now(),
     replay: data.replay === '1',
+    title: typeof data.title === 'string' ? data.title : undefined,
   }
 }
 

@@ -23,7 +23,7 @@ export function AlarmScreen() {
   const token = useQuery({
     queryKey: ['token', alarm?.mint],
     queryFn: () => proxy.token(alarm!.mint),
-    enabled: Boolean(alarm),
+    enabled: Boolean(alarm?.mint),
   })
 
   // Keep buzzing until handled (respects the global mute, like every Sonar vibration).
@@ -61,21 +61,25 @@ export function AlarmScreen() {
           </View>
         ) : null}
         <Ionicons color="#FFFFFF" name="warning" size={72} />
-        <Text className="text-center text-4xl font-bold text-white">{alarm.symbol} is dumping</Text>
+        <Text className="text-center text-4xl font-bold text-white">{alarm.title ?? `${alarm.symbol} is dumping`}</Text>
         <Text className="text-center text-xl text-white">{alarm.message}</Text>
         <Text className="text-sm text-red-100">{new Date(alarm.at).toLocaleTimeString()}</Text>
       </View>
 
       <View className="gap-4">
-        <Button className="bg-white" size="lg" onPress={() => setSelling(true)}>
-          <Button.Label className="text-red-700">Exit now</Button.Label>
-        </Button>
+        {alarm.mint ? (
+          <Button className="bg-white" size="lg" onPress={() => setSelling(true)}>
+            <Button.Label className="text-red-700">Exit now</Button.Label>
+          </Button>
+        ) : null}
         <Button className="border-white" size="lg" variant="outline" onPress={() => void snooze()}>
           <Button.Label className="text-white">Snooze 10 min</Button.Label>
         </Button>
-        <Text className="text-center text-xs text-red-100">
-          Exit now opens a sell for {alarm.symbol}. You still confirm it in your wallet. This is data, not advice.
-        </Text>
+        {alarm.mint ? (
+          <Text className="text-center text-xs text-red-100">
+            Exit now opens a sell for {alarm.symbol}. You still confirm it in your wallet. This is data, not advice.
+          </Text>
+        ) : null}
       </View>
 
       <SwapSheet
