@@ -1,0 +1,11 @@
+node_modules
+dist
+build
+coverage
+.wrangler
+.expo
+package-lock.json
+apps/mobile/android
+apps/mobile/ios
+AGENTS.md
+CLAUDE.md
