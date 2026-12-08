@@ -118,3 +118,51 @@ export function mergeTrades(
   const trades = [...known, ...added].sort((a, b) => a.timestamp - b.timestamp).slice(-maxKeep);
   return { trades, added };
 }
+
+/** How far behind real time the trade feed runs, and when a token counts as quiet. */
+export const FEED_CONFIG = {
+  /** Used until we have measured the feed. */
+  defaultDelayMs: 20_000,
+  minDelayMs: 4_000,
+  maxDelayMs: 120_000,
+  /** Number of recent delay samples kept. */
+  samples: 7,
+  /** No trades for this long → "this token is quiet", clicks stop. */
+  quietAfterMs: 60_000,
+} as const;
+
+export type FeedConfig = typeof FEED_CONFIG;
+
+/**
+ * One delay sample per poll that brought new trades: the time we received them minus
+ * the newest new trade's own timestamp. That is the feed latency plus the poll gap.
+ */
+export function delaySample(receivedAtMs: number, added: readonly Trade[]): number | null {
+  if (added.length === 0) return null;
+  const newest = Math.max(...added.map((t) => t.timestamp));
+  return Math.max(0, receivedAtMs - newest);
+}
+
+/**
+ * Playback delay: the median of recent samples, clamped. Trades are replayed this far
+ * behind real time so they keep their real spacing instead of arriving in bursts.
+ */
+export function feedDelayMs(samples: readonly number[], config: FeedConfig = FEED_CONFIG): number {
+  const recent = samples.slice(-config.samples);
+  if (recent.length === 0) return config.defaultDelayMs;
+  const sorted = [...recent].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  const median = sorted.length % 2 ? sorted[mid]! : (sorted[mid - 1]! + sorted[mid]!) / 2;
+  return clamp(median, config.minDelayMs, config.maxDelayMs);
+}
+
+/** True when the newest trade at or before `nowMs` is older than the quiet threshold (or there is none). */
+export function isQuiet(
+  trades: readonly Trade[],
+  nowMs: number,
+  config: FeedConfig = FEED_CONFIG,
+): boolean {
+  let newest = -Infinity;
+  for (const t of trades) if (t.timestamp <= nowMs && t.timestamp > newest) newest = t.timestamp;
+  return nowMs - newest > config.quietAfterMs;
+}
