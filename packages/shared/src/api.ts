@@ -97,6 +97,7 @@ export interface ReportResponse extends CoinGeckoStamp {
   name: string | null;
   symbol: string | null;
   imageUrl: string | null;
+  decimals: number | null;
   priceUsd: number | null;
   mainPool: PoolSummary | null;
   top10Pct: number | null;

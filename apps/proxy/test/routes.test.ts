@@ -124,6 +124,7 @@ describe('GET /token/:mint/report', () => {
     expect(status).toBe(200);
     expect(body.lastHour).toEqual({ buyVolumeUsd: 3666.25, sellVolumeUsd: 2016.5, tradeCount: 5 });
     expect(body.report.verdict).toBe('looksOk');
+    expect(body.decimals).toBe(6);
     expect(body.report.checks).toHaveLength(7);
     expect(body.report.disclaimer).toBe('This is data, not advice.');
     const tradesCall = calls.find((c) => c.url.pathname.endsWith('/trades'))!;

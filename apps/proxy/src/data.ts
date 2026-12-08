@@ -194,6 +194,7 @@ export async function loadReport(
     name: a?.name ?? null,
     symbol: a?.symbol ?? null,
     imageUrl: a?.image_url ?? null,
+    decimals: a?.decimals ?? null,
     priceUsd: mainPool?.priceUsd ?? null,
     mainPool,
     top10Pct,
