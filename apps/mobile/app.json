@@ -69,7 +69,8 @@
           "color": "#0EA5E9"
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      "./plugins/with-cmake-version"
     ],
     "scheme": "sonar",
     "slug": "sonar",
