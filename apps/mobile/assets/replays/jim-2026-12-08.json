@@ -1,0 +1,1704 @@
+{
+  "label": "Replay",
+  "description": "Real trades from jim / SOL on 8 Dec 2026, recorded from CoinGecko: 3 minutes before the crash to 90 seconds after.",
+  "source": "CoinGecko onchain trades via the Sonar proxy",
+  "recordedAt": "2026-12-08T19:58:47.093Z",
+  "pool": "k4APcjJyJp8s7FCBxifaf4kGhHT9R3SGZTjiDga4EAj",
+  "mint": "seih88PkJUA1mi1KbqJpzKujmaDPsmomBDW5iqr4udn",
+  "symbol": "jim",
+  "liquidityUsd": 37519.6593,
+  "crashAt": 1796759792000,
+  "crash": {
+    "drop": 0.25652214913711424,
+    "peakAt": 1796759566000,
+    "peakUsd": 0.0001432085713442647,
+    "lowUsd": 0.00010647240084817817
+  },
+  "trades": [
+    {
+      "id": "solana_479116837_55MB357pEYLBShDzj7szkhN92SxWnZnK1a2Fn8MsgPMcH899Y45yBvfUQGjiFyCZmsVSoR7xUHMfdYaSUuT4Sz1h_10_1796759617",
+      "txHash": "55MB357pEYLBShDzj7szkhN92SxWnZnK1a2Fn8MsgPMcH899Y45yBvfUQGjiFyCZmsVSoR7xUHMfdYaSUuT4Sz1h",
+      "kind": "buy",
+      "volumeUsd": 18.679949981392074,
+      "timestamp": 1796759612000,
+      "priceUsd": 0.0001339554921165728
+    },
+    {
+      "id": "solana_479116837_4336UfYQYu7BkNmx9F3vuX3bwutGmvSX4jroiTvpcHiUWCxjjFv4W5ScfFYX4fUVdjmSvXLpGcqRCaEux4DftD6Q_10_1796759617",
+      "txHash": "4336UfYQYu7BkNmx9F3vuX3bwutGmvSX4jroiTvpcHiUWCxjjFv4W5ScfFYX4fUVdjmSvXLpGcqRCaEux4DftD6Q",
+      "kind": "buy",
+      "volumeUsd": 17.739752873325525,
+      "timestamp": 1796759612000,
+      "priceUsd": 0.00013420234838586954
+    },
+    {
+      "id": "solana_479116837_3SLCjFDjwGJYqBdizicttVxgHxdD6XbVd7jAKid3ojJpGFqZJUrSvHf1m4NdpUofzD6UJCBPCoJfPYBKnJWAbxeo_10_1796759617",
+      "txHash": "3SLCjFDjwGJYqBdizicttVxgHxdD6XbVd7jAKid3ojJpGFqZJUrSvHf1m4NdpUofzD6UJCBPCoJfPYBKnJWAbxeo",
+      "kind": "buy",
+      "volumeUsd": 23.258144011837906,
+      "timestamp": 1796759612000,
+      "priceUsd": 0.0001336712968452421
+    },
+    {
+      "id": "solana_479116846_42BhDQLi8GkFY5i4TRzswfJffgb486FdYArUqr9AokYYfVufVQDgA5vDmbKvsFBhoV6AcGioVTNVzr73DAGKexSM_10_1796759619",
+      "txHash": "42BhDQLi8GkFY5i4TRzswfJffgb486FdYArUqr9AokYYfVufVQDgA5vDmbKvsFBhoV6AcGioVTNVzr73DAGKexSM",
+      "kind": "buy",
+      "volumeUsd": 29.838922162133976,
+      "timestamp": 1796759614000,
+      "priceUsd": 0.00013520603706463388
+    },
+    {
+      "id": "solana_479116843_2YReZFR92xqyb7N7gV2zQiBhCZQoLRv9G4HAsmR9NMiS96Hd3shbfGm5BA34P99WWycqwbZc8VFZjzMAxAHUa7oi_11_1796759620",
+      "txHash": "2YReZFR92xqyb7N7gV2zQiBhCZQoLRv9G4HAsmR9NMiS96Hd3shbfGm5BA34P99WWycqwbZc8VFZjzMAxAHUa7oi",
+      "kind": "buy",
+      "volumeUsd": 50.145329181529426,
+      "timestamp": 1796759614000,
+      "priceUsd": 0.00013464423587673807
+    },
+    {
+      "id": "solana_479116851_5TCzXviSa6PjxzgkwEh5R2y5mPZwvySgCkmNVEcpF1Uy7BDSsg3yAJHiitKa5R3eeADxqRx6eW2cSgsjZuCeHbMF_50_1796759619",
+      "txHash": "5TCzXviSa6PjxzgkwEh5R2y5mPZwvySgCkmNVEcpF1Uy7BDSsg3yAJHiitKa5R3eeADxqRx6eW2cSgsjZuCeHbMF",
+      "kind": "buy",
+      "volumeUsd": 1.563361981603042,
+      "timestamp": 1796759615000,
+      "priceUsd": 0.00013542151822048501
+    },
+    {
+      "id": "solana_479116857_2sxLPZMBMDxyvWTwveg93S5snyEdsxUwxL5FFoX6K9YQ8VQMvfey5btjTmFwYjj3rbN2JubhuUb14JsQzSAD775s_15_1796759630",
+      "txHash": "2sxLPZMBMDxyvWTwveg93S5snyEdsxUwxL5FFoX6K9YQ8VQMvfey5btjTmFwYjj3rbN2JubhuUb14JsQzSAD775s",
+      "kind": "buy",
+      "volumeUsd": 0.0006026016153662278,
+      "timestamp": 1796759617000,
+      "priceUsd": 0.0001353862475185196
+    },
+    {
+      "id": "solana_479116860_5KfffesWN8bfMqbwJAGmoBmwgxNrdjeFKxTvbMcuYAY33SV4VTSuh9hfQvtTSrgGyoeRnxsek8bkC75ZYRVsJ82F_10_1796759629",
+      "txHash": "5KfffesWN8bfMqbwJAGmoBmwgxNrdjeFKxTvbMcuYAY33SV4VTSuh9hfQvtTSrgGyoeRnxsek8bkC75ZYRVsJ82F",
+      "kind": "buy",
+      "volumeUsd": 29.828779960628275,
+      "timestamp": 1796759618000,
+      "priceUsd": 0.00013558764604892126
+    },
+    {
+      "id": "solana_479116868_2pVqT1f1azG5irXqGCZESfa8hQZ5YBtvRutSJbmXJKe4k8u6miPDtx6GfTHJN94uQSfNZ2n4LpCRyP7Z36JBFLSA_40_1796759626",
+      "txHash": "2pVqT1f1azG5irXqGCZESfa8hQZ5YBtvRutSJbmXJKe4k8u6miPDtx6GfTHJN94uQSfNZ2n4LpCRyP7Z36JBFLSA",
+      "kind": "buy",
+      "volumeUsd": 61.507566448576455,
+      "timestamp": 1796759619000,
+      "priceUsd": 0.00013620878410025642
+    },
+    {
+      "id": "solana_479116872_2oE6DkUZtfxB6FJPzfsjoEqen9Trt1ozK2VEMAvEkGm8v2BDUyndmeW8HAitFg7XmFH9ZUPQjLc9mGfZhWBJDvr8_15_1796759623",
+      "txHash": "2oE6DkUZtfxB6FJPzfsjoEqen9Trt1ozK2VEMAvEkGm8v2BDUyndmeW8HAitFg7XmFH9ZUPQjLc9mGfZhWBJDvr8",
+      "kind": "buy",
+      "volumeUsd": 2.6961255691000883,
+      "timestamp": 1796759620000,
+      "priceUsd": 0.00013665166771183084
+    },
+    {
+      "id": "solana_479116892_uKJfrKecWngsLfBug8zNLqos4UKwmwaE2gAWCqXLqs7JgdzVCYrKuwBA2uobiTku9yZMucKaxKnV6zjTunm6mvk_25_1796759628",
+      "txHash": "uKJfrKecWngsLfBug8zNLqos4UKwmwaE2gAWCqXLqs7JgdzVCYrKuwBA2uobiTku9yZMucKaxKnV6zjTunm6mvk",
+      "kind": "buy",
+      "volumeUsd": 15.273639395180913,
+      "timestamp": 1796759624000,
+      "priceUsd": 0.0001365492186488725
+    },
+    {
+      "id": "solana_479116891_4JegMBPWdXNqDhkVNicaEb4LDcfdwVkyCwaaiZjgW1XcQJy8RwFdpZa9mgdWpDN5varGXorFYasUR1Jt9RhnBkjU_31_1796759627",
+      "txHash": "4JegMBPWdXNqDhkVNicaEb4LDcfdwVkyCwaaiZjgW1XcQJy8RwFdpZa9mgdWpDN5varGXorFYasUR1Jt9RhnBkjU",
+      "kind": "sell",
+      "volumeUsd": 7.22580998916895,
+      "timestamp": 1796759624000,
+      "priceUsd": 0.00013099416629533812
+    },
+    {
+      "id": "solana_479116905_2ChTe1ZvA5yuo8v6FnvFF2fnt5rjhH9WybHfHPo3b7cTB6dgGd9V4P6SPyNj2jaXWNLauE7z5Ts56rML4aKRPc68_11_1796759630",
+      "txHash": "2ChTe1ZvA5yuo8v6FnvFF2fnt5rjhH9WybHfHPo3b7cTB6dgGd9V4P6SPyNj2jaXWNLauE7z5Ts56rML4aKRPc68",
+      "kind": "sell",
+      "volumeUsd": 1.4860786800614818,
+      "timestamp": 1796759627000,
+      "priceUsd": 0.00013110037317705514
+    },
+    {
+      "id": "solana_479116916_2YaCh71FkHZDvoHVh7ruWdUPerukDrSAjVJah913FnzoihaZq21iVwC56aaQJfaubXjsnUoDMywZiY8LFCxDcTqd_31_1796759632",
+      "txHash": "2YaCh71FkHZDvoHVh7ruWdUPerukDrSAjVJah913FnzoihaZq21iVwC56aaQJfaubXjsnUoDMywZiY8LFCxDcTqd",
+      "kind": "sell",
+      "volumeUsd": 0.9049862098114861,
+      "timestamp": 1796759629000,
+      "priceUsd": 0.00013118382139118428
+    },
+    {
+      "id": "solana_479116917_3JurjYpBB3i1ZsyVxZ36xCwp9LUCsPLRi1pTRAdgiSAu5EXjpBoQTJ3UMkrumgDq66z4LJragP9m9h5qxaCy2rg6_50_1796759631",
+      "txHash": "3JurjYpBB3i1ZsyVxZ36xCwp9LUCsPLRi1pTRAdgiSAu5EXjpBoQTJ3UMkrumgDq66z4LJragP9m9h5qxaCy2rg6",
+      "kind": "buy",
+      "volumeUsd": 5.418508164775077,
+      "timestamp": 1796759630000,
+      "priceUsd": 0.00013665779371353583
+    },
+    {
+      "id": "solana_479116940_2AoG27ab7NJi2PWPrxw3FATM3JUZ7pcAe87RU2rwcoP7VqWxxNPLvHDEkEcS6fSq4Zv2SU3eupEPmkWo8Lpeows3_15_1796759638",
+      "txHash": "2AoG27ab7NJi2PWPrxw3FATM3JUZ7pcAe87RU2rwcoP7VqWxxNPLvHDEkEcS6fSq4Zv2SU3eupEPmkWo8Lpeows3",
+      "kind": "buy",
+      "volumeUsd": 98.24241544817393,
+      "timestamp": 1796759635000,
+      "priceUsd": 0.00013748486027104407
+    },
+    {
+      "id": "solana_479116958_2nsTjcN9L1mnNjA1gXojeuRuHymarVAcbRnJy1PN8ZefTTsYquqZ8BdCaijto6FN72Q9bC3Hevr3jjdX9ECTU2XW_113_1796759641",
+      "txHash": "2nsTjcN9L1mnNjA1gXojeuRuHymarVAcbRnJy1PN8ZefTTsYquqZ8BdCaijto6FN72Q9bC3Hevr3jjdX9ECTU2XW",
+      "kind": "buy",
+      "volumeUsd": 98.18839243348987,
+      "timestamp": 1796759639000,
+      "priceUsd": 0.00013875755354586226
+    },
+    {
+      "id": "solana_479116968_3r2eUuprLRN6VjZDiCL66XDGXW1C8D1gjFP48nUig9rXPcM9nQ2XfBWhLtJ8WR9Cr7Y4xhpG3z6XhCdAJxzsh7up_9_1796759650",
+      "txHash": "3r2eUuprLRN6VjZDiCL66XDGXW1C8D1gjFP48nUig9rXPcM9nQ2XfBWhLtJ8WR9Cr7Y4xhpG3z6XhCdAJxzsh7up",
+      "kind": "buy",
+      "volumeUsd": 99.17803300617008,
+      "timestamp": 1796759641000,
+      "priceUsd": 0.0001401214917794477
+    },
+    {
+      "id": "solana_479116974_4eVUipk6sXgRKkgAciVMnifSCPhHaJcyEYedWPbriCCiVnJd79zJ1XEEe2ZpCkbjo6HeRinBcRG1Wixmw7baV7Jg_15_1796759649",
+      "txHash": "4eVUipk6sXgRKkgAciVMnifSCPhHaJcyEYedWPbriCCiVnJd79zJ1XEEe2ZpCkbjo6HeRinBcRG1Wixmw7baV7Jg",
+      "kind": "buy",
+      "volumeUsd": 2.9035794511230595,
+      "timestamp": 1796759642000,
+      "priceUsd": 0.0001408362707950346
+    },
+    {
+      "id": "solana_479116986_27rfAVccqgHaAJpKZ9VWzGLTKVtX5QUMFgBAjFLzsMP7WSTHSn2eHjJMbw1A4upVdkiVKsvLjcJMAqbPeDpPDTKo_19_1796759649",
+      "txHash": "27rfAVccqgHaAJpKZ9VWzGLTKVtX5QUMFgBAjFLzsMP7WSTHSn2eHjJMbw1A4upVdkiVKsvLjcJMAqbPeDpPDTKo",
+      "kind": "buy",
+      "volumeUsd": 18.365870833943145,
+      "timestamp": 1796759645000,
+      "priceUsd": 0.00014098312252097081
+    },
+    {
+      "id": "solana_479117014_4hKjrQZdcEbWTtz7U3nAGWZhZKKYDcZpqypxh38ffAhGGf9jRoqRaVytWWNGyeouijFUzHVyhMyBkeyQiLSHQ6kT_15_1796759672",
+      "txHash": "4hKjrQZdcEbWTtz7U3nAGWZhZKKYDcZpqypxh38ffAhGGf9jRoqRaVytWWNGyeouijFUzHVyhMyBkeyQiLSHQ6kT",
+      "kind": "buy",
+      "volumeUsd": 49.15014732609372,
+      "timestamp": 1796759650000,
+      "priceUsd": 0.00014159000839527648
+    },
+    {
+      "id": "solana_479117018_66ZMudESNFZoPxz2Qn4pfaCpXnw57KDh43RwB8pCYtiLVoEjqGkmXQBvh5uyewx1mce85LEcuNARhq1S4beakf4W_11_1796759668",
+      "txHash": "66ZMudESNFZoPxz2Qn4pfaCpXnw57KDh43RwB8pCYtiLVoEjqGkmXQBvh5uyewx1mce85LEcuNARhq1S4beakf4W",
+      "kind": "sell",
+      "volumeUsd": 27.648896755550183,
+      "timestamp": 1796759651000,
+      "priceUsd": 0.00013598957857904282
+    },
+    {
+      "id": "solana_479117018_3nuQqYpBqzz4fu6m5agQXfPKQUFkHpE2iMM6gBXuqGJnHBhF3W7w2WgSuvsLB6Rm6ZNN4UV14rE4ScguUBXEk5UG_11_1796759669",
+      "txHash": "3nuQqYpBqzz4fu6m5agQXfPKQUFkHpE2iMM6gBXuqGJnHBhF3W7w2WgSuvsLB6Rm6ZNN4UV14rE4ScguUBXEk5UG",
+      "kind": "sell",
+      "volumeUsd": 4.103411315925233,
+      "timestamp": 1796759651000,
+      "priceUsd": 0.0001357716219160597
+    },
+    {
+      "id": "solana_479117047_2DpRCfMRZtW49LGh6WYtTUWBrorQxZX96UjEXLJUgy7pnkW4PRG112L9SXi1KUu3FdVqG1jE7BeSb9nk5Cdf8ViQ_10_1796759671",
+      "txHash": "2DpRCfMRZtW49LGh6WYtTUWBrorQxZX96UjEXLJUgy7pnkW4PRG112L9SXi1KUu3FdVqG1jE7BeSb9nk5Cdf8ViQ",
+      "kind": "sell",
+      "volumeUsd": 34.01871411120849,
+      "timestamp": 1796759657000,
+      "priceUsd": 0.00013551252260910008
+    },
+    {
+      "id": "solana_479117045_LNtPGD1aHyuVfzKGhpDdwAvFFcAHXiScUDWPi59VhYaUkV9mwgf8mi6predUSsxdit6RG8DCNHbiEuYa8EY6Xfa_13_1796759672",
+      "txHash": "LNtPGD1aHyuVfzKGhpDdwAvFFcAHXiScUDWPi59VhYaUkV9mwgf8mi6predUSsxdit6RG8DCNHbiEuYa8EY6Xfa",
+      "kind": "buy",
+      "volumeUsd": 4.908041175466815,
+      "timestamp": 1796759657000,
+      "priceUsd": 0.00014144809654150745
+    },
+    {
+      "id": "solana_479117059_f3qBqQCSNU8b6CFNAtqwkNfMqQQ7JrBuvyJqxiQij7dN2gXveYSNNr7nsiA2t1K3XgFqQKCu6aogCQcxtVtARrw_40_1796759673",
+      "txHash": "f3qBqQCSNU8b6CFNAtqwkNfMqQQ7JrBuvyJqxiQij7dN2gXveYSNNr7nsiA2t1K3XgFqQKCu6aogCQcxtVtARrw",
+      "kind": "sell",
+      "volumeUsd": 4.002291915087147,
+      "timestamp": 1796759660000,
+      "priceUsd": 0.00013507006783075874
+    },
+    {
+      "id": "solana_479117058_5uqxyvHQTwaFbs9oM9xKHC7EYmkyumGmYiTeR3bUdp5TmRCKqdAvgR8N5yR6hEyGC9kEVG2bV3C8D6H6NZrDDv4e_30_1796759673",
+      "txHash": "5uqxyvHQTwaFbs9oM9xKHC7EYmkyumGmYiTeR3bUdp5TmRCKqdAvgR8N5yR6hEyGC9kEVG2bV3C8D6H6NZrDDv4e",
+      "kind": "sell",
+      "volumeUsd": 13.35269152329268,
+      "timestamp": 1796759660000,
+      "priceUsd": 0.00013518871096739743
+    },
+    {
+      "id": "solana_479117070_2Cjcrp1SyiC1CrcHZFArmpghXXyJPXyhZFqsoeTVrY1fudewXz8DVL5m7hqRgX4nmjnWHZcPX4JZW2SziRodHgVv_50_1796759669",
+      "txHash": "2Cjcrp1SyiC1CrcHZFArmpghXXyJPXyhZFqsoeTVrY1fudewXz8DVL5m7hqRgX4nmjnWHZcPX4JZW2SziRodHgVv",
+      "kind": "buy",
+      "volumeUsd": 13.756901399242588,
+      "timestamp": 1796759662000,
+      "priceUsd": 0.00014091530604624166
+    },
+    {
+      "id": "solana_479117069_5rBgHuxbujjFWXdjuuewNKXKVp8mQJ2sy8ZfowX9Wkvb68mLer3pLyQhoEsXbaofwemjV4gQES7s8bUWZCjiz5Xs_14_1796759672",
+      "txHash": "5rBgHuxbujjFWXdjuuewNKXKVp8mQJ2sy8ZfowX9Wkvb68mLer3pLyQhoEsXbaofwemjV4gQES7s8bUWZCjiz5Xs",
+      "kind": "buy",
+      "volumeUsd": 4.9087274702073875,
+      "timestamp": 1796759662000,
+      "priceUsd": 0.00014078673728881174
+    },
+    {
+      "id": "solana_479117108_foHsTrQ84L51715FfYLFqmrU6P4s8nDun4wjfCa4Ge7XUrFXhKTEu3NsnGGAHZupwvP5zx5WnKrKwbeAPsWejwG_38_1796759674",
+      "txHash": "foHsTrQ84L51715FfYLFqmrU6P4s8nDun4wjfCa4Ge7XUrFXhKTEu3NsnGGAHZupwvP5zx5WnKrKwbeAPsWejwG",
+      "kind": "buy",
+      "volumeUsd": 24.905734619448427,
+      "timestamp": 1796759670000,
+      "priceUsd": 0.00014126496960924938
+    },
+    {
+      "id": "solana_479117110_2kp6hc6dPKhtVqf9HMc4YEreeHMCM6dCauKHZY9CB21yFPZZnZfmJA7RK7ppgeVsb5RX15DxDJPxCLsE9iNTYCfE_11_1796759674",
+      "txHash": "2kp6hc6dPKhtVqf9HMc4YEreeHMCM6dCauKHZY9CB21yFPZZnZfmJA7RK7ppgeVsb5RX15DxDJPxCLsE9iNTYCfE",
+      "kind": "sell",
+      "volumeUsd": 7.164168784557716,
+      "timestamp": 1796759671000,
+      "priceUsd": 0.00013565308537020413
+    },
+    {
+      "id": "solana_479117121_uqgrGtwHUYnqez14nmcLU7hYnRfK1C8CatuVnyHmmytfxomPPuxqhSJtZ2aDxWBqtH8kc2Bh7s48id17NvRzHzU_11_1796759679",
+      "txHash": "uqgrGtwHUYnqez14nmcLU7hYnRfK1C8CatuVnyHmmytfxomPPuxqhSJtZ2aDxWBqtH8kc2Bh7s48id17NvRzHzU",
+      "kind": "sell",
+      "volumeUsd": 10.331742669610204,
+      "timestamp": 1796759673000,
+      "priceUsd": 0.00013553474350994454
+    },
+    {
+      "id": "solana_479117125_3aXr6Mj9CjRu2dvutAJHp4aNRu3KJW2rNE3y3mto1KJ9AX97EgrqQ58i2DqEuqpM8dD4DAqTr1AEEXkHh3A2Wy7J_10_1796759678",
+      "txHash": "3aXr6Mj9CjRu2dvutAJHp4aNRu3KJW2rNE3y3mto1KJ9AX97EgrqQ58i2DqEuqpM8dD4DAqTr1AEEXkHh3A2Wy7J",
+      "kind": "sell",
+      "volumeUsd": 27.3229865633461,
+      "timestamp": 1796759674000,
+      "priceUsd": 0.00013527921769301336
+    },
+    {
+      "id": "solana_479117134_2eowQiJfqZGAiS8ijx5V7RyLtUWBL9RyD2BqzYuvSRwWNqmfrDMKViA3CJ1TwGZ89JCBXDb2WXKxyUSLVDcSmCUF_11_1796759679",
+      "txHash": "2eowQiJfqZGAiS8ijx5V7RyLtUWBL9RyD2BqzYuvSRwWNqmfrDMKViA3CJ1TwGZ89JCBXDb2WXKxyUSLVDcSmCUF",
+      "kind": "sell",
+      "volumeUsd": 0.927662848566956,
+      "timestamp": 1796759676000,
+      "priceUsd": 0.00013409338796568047
+    },
+    {
+      "id": "solana_479117133_twmCJwYB3pHWVFVzjD9qzKgBC2MRVzUokBPsRucf7xTh3fhXU2MYhTJCqk91SFMcYXRcFbGKstHSyBJkrubGnTY_50_1796759679",
+      "txHash": "twmCJwYB3pHWVFVzjD9qzKgBC2MRVzUokBPsRucf7xTh3fhXU2MYhTJCqk91SFMcYXRcFbGKstHSyBJkrubGnTY",
+      "kind": "buy",
+      "volumeUsd": 3.081048582005141,
+      "timestamp": 1796759676000,
+      "priceUsd": 0.00013974860338616607
+    },
+    {
+      "id": "solana_479117132_kcJj2A1P7Zxu9abuz34jptogafUffHEPihYQv7nVmh4hbEQnPb6wcLUv5S2UR5hWu88qWCMedrDZSaeKjMGccas_10_1796759680",
+      "txHash": "kcJj2A1P7Zxu9abuz34jptogafUffHEPihYQv7nVmh4hbEQnPb6wcLUv5S2UR5hWu88qWCMedrDZSaeKjMGccas",
+      "kind": "sell",
+      "volumeUsd": 70.27526811009476,
+      "timestamp": 1796759676000,
+      "priceUsd": 0.0001345393078426249
+    },
+    {
+      "id": "solana_479117148_5BSGTKJFohwYmLJ6MwpDNdNtsnigkJMHgTQ5mSW8KuMjj6aMPYnFWN4FnVrHdSUq1nPXMUoMsZRTJP4PGGzME5BH_15_1796759684",
+      "txHash": "5BSGTKJFohwYmLJ6MwpDNdNtsnigkJMHgTQ5mSW8KuMjj6aMPYnFWN4FnVrHdSUq1nPXMUoMsZRTJP4PGGzME5BH",
+      "kind": "buy",
+      "volumeUsd": 99.61462611222566,
+      "timestamp": 1796759679000,
+      "priceUsd": 0.0001404400496989619
+    },
+    {
+      "id": "solana_479117197_42sYoE6eA12Zt2qV7qy5ajk4BNzDKkXoq1gNfmWV72HWza75wNAqBH6iU1FjvJ5NAQKvYa9GVLE2urvFzY29HYkF_9_1796759697",
+      "txHash": "42sYoE6eA12Zt2qV7qy5ajk4BNzDKkXoq1gNfmWV72HWza75wNAqBH6iU1FjvJ5NAQKvYa9GVLE2urvFzY29HYkF",
+      "kind": "buy",
+      "volumeUsd": 14.249407725073652,
+      "timestamp": 1796759689000,
+      "priceUsd": 0.00014131801585998399
+    },
+    {
+      "id": "solana_479117200_4GkLFn6bbHLTwpkQ39rhBMiohYRrDrWS2otezmV4Lp2hx4krbM8sEed8i14KaoV4x7dDmcNzUHBLbQeqhftJAwaS_19_1796759698",
+      "txHash": "4GkLFn6bbHLTwpkQ39rhBMiohYRrDrWS2otezmV4Lp2hx4krbM8sEed8i14KaoV4x7dDmcNzUHBLbQeqhftJAwaS",
+      "kind": "buy",
+      "volumeUsd": 1.9037125759247429,
+      "timestamp": 1796759690000,
+      "priceUsd": 0.00014140209346013704
+    },
+    {
+      "id": "solana_479117204_2bXy6hP4UMRYBUzm3mAFkdFApHbp78GjTKMzVuBhKpE5eWHetzpni3anQHnhbKKKNfQgqxhyo9Tv1BhT9yZFuwsX_17_1796759697",
+      "txHash": "2bXy6hP4UMRYBUzm3mAFkdFApHbp78GjTKMzVuBhKpE5eWHetzpni3anQHnhbKKKNfQgqxhyo9Tv1BhT9yZFuwsX",
+      "kind": "buy",
+      "volumeUsd": 1.9039892093147142,
+      "timestamp": 1796759691000,
+      "priceUsd": 0.00014145760477681158
+    },
+    {
+      "id": "solana_479117226_3qpjDwtqZvwyi7fp6GSkuo7CR7JcdTDDeCFvPDrT79QcQzZGGzTgd8dDEikTt96M8SZG5Pf73HCA2TbWTY1v2r9T_10_1796759698",
+      "txHash": "3qpjDwtqZvwyi7fp6GSkuo7CR7JcdTDDeCFvPDrT79QcQzZGGzTgd8dDEikTt96M8SZG5Pf73HCA2TbWTY1v2r9T",
+      "kind": "sell",
+      "volumeUsd": 28.326450238730654,
+      "timestamp": 1796759696000,
+      "priceUsd": 0.00013546129256342593
+    },
+    {
+      "id": "solana_479117231_5JV3BbSTWzn9ErZCLFdcQfnmvU7PfQgMsG7FvTNz4TB2dYc1247oJk59imnJ51XbLB1b7VxKLfc4Zfba4LpnGuNj_11_1796759701",
+      "txHash": "5JV3BbSTWzn9ErZCLFdcQfnmvU7PfQgMsG7FvTNz4TB2dYc1247oJk59imnJ51XbLB1b7VxKLfc4Zfba4LpnGuNj",
+      "kind": "sell",
+      "volumeUsd": 3.39942213487834,
+      "timestamp": 1796759697000,
+      "priceUsd": 0.00013524384492967156
+    },
+    {
+      "id": "solana_479117243_2ekEphE4fpf4B8amNWmUSNSSVHCHZ9D88S2iqrNy7CUay54yQDXjAoUp1eNVXVsYY8gko9ZtAWmw4ZXk6e93WAV8_46_1796759702",
+      "txHash": "2ekEphE4fpf4B8amNWmUSNSSVHCHZ9D88S2iqrNy7CUay54yQDXjAoUp1eNVXVsYY8gko9ZtAWmw4ZXk6e93WAV8",
+      "kind": "buy",
+      "volumeUsd": 1.7805938220873456,
+      "timestamp": 1796759699000,
+      "priceUsd": 0.00014095063778913282
+    },
+    {
+      "id": "solana_479117255_HbDD86GwRb5T7GPzGjcfdhfnUu7rNmRc9Vs7cLeoL54oqPp7R8R8qHqkgzkBLVdyZkiDR934mJ6F55iyDymaiQY_40_1796759704",
+      "txHash": "HbDD86GwRb5T7GPzGjcfdhfnUu7rNmRc9Vs7cLeoL54oqPp7R8R8qHqkgzkBLVdyZkiDR934mJ6F55iyDymaiQY",
+      "kind": "buy",
+      "volumeUsd": 2.3969375041250203,
+      "timestamp": 1796759702000,
+      "priceUsd": 0.00014097924166564906
+    },
+    {
+      "id": "solana_479117267_3juA77wbSS4ySMXkDifNt5xtB72ftG9TPp2HaSNn7fsPcb3zXXofc3S14PL8vYYAuDQk5ZV6ajzQZ457XvJsKwRj_24_1796759707",
+      "txHash": "3juA77wbSS4ySMXkDifNt5xtB72ftG9TPp2HaSNn7fsPcb3zXXofc3S14PL8vYYAuDQk5ZV6ajzQZ457XvJsKwRj",
+      "kind": "buy",
+      "volumeUsd": 9.97024026787089,
+      "timestamp": 1796759704000,
+      "priceUsd": 0.00014103707081671653
+    },
+    {
+      "id": "solana_479117272_3nW2ZHdzKwQJeN5PfAPWhy6eijnnYzpQPSDLZdBfBWwgp8DbpSLrjvN7ANSYHJWTeipDsFQgDoFE9Nryhzf8qJ8V_111_1796759708",
+      "txHash": "3nW2ZHdzKwQJeN5PfAPWhy6eijnnYzpQPSDLZdBfBWwgp8DbpSLrjvN7ANSYHJWTeipDsFQgDoFE9Nryhzf8qJ8V",
+      "kind": "buy",
+      "volumeUsd": 14.243660735756936,
+      "timestamp": 1796759705000,
+      "priceUsd": 0.0001411653621525844
+    },
+    {
+      "id": "solana_479117287_3ZUB9LbZ2ZauZPS4hCqGm2x2X1rXBmUoK7VGQZnVoejbd3RqbtFCUzWn15sdwm3wqWCyFeEd4QTALUeyWTHtTfGE_14_1796759711",
+      "txHash": "3ZUB9LbZ2ZauZPS4hCqGm2x2X1rXBmUoK7VGQZnVoejbd3RqbtFCUzWn15sdwm3wqWCyFeEd4QTALUeyWTHtTfGE",
+      "kind": "sell",
+      "volumeUsd": 2.8668005742523066,
+      "timestamp": 1796759708000,
+      "priceUsd": 0.00013551185125345447
+    },
+    {
+      "id": "solana_479117299_rEmDQecNh37qSrM9egVtB6rkHpjyTPf7muBRMjtVXsRK8jP5TwNC7BoKuhk6mXVvtCcRZfeRBJyUSso2M8TkC6e_5_1796759715",
+      "txHash": "rEmDQecNh37qSrM9egVtB6rkHpjyTPf7muBRMjtVXsRK8jP5TwNC7BoKuhk6mXVvtCcRZfeRBJyUSso2M8TkC6e",
+      "kind": "sell",
+      "volumeUsd": 18.316414207726712,
+      "timestamp": 1796759711000,
+      "priceUsd": 0.00013502441905400412
+    },
+    {
+      "id": "solana_479117299_2NGsDHAVuR1Sw7zaXEQpGv4HmbjCENpNTXPsUEYHu3P6GpSthoBsrG827XrdgzQhL4qNe7u9wBpZPzViWj7ERvw_10_1796759715",
+      "txHash": "2NGsDHAVuR1Sw7zaXEQpGv4HmbjCENpNTXPsUEYHu3P6GpSthoBsrG827XrdgzQhL4qNe7u9wBpZPzViWj7ERvw",
+      "kind": "sell",
+      "volumeUsd": 30.913058827175643,
+      "timestamp": 1796759711000,
+      "priceUsd": 0.0001353601580414755
+    },
+    {
+      "id": "solana_479117308_4rZrx2oPXFQBRevP6krRxHNa3vrGQgfYcSKg4krJy6cv9dLN7QeZ93xWyGN6wbN452bUoXeZYvTcyQNNFE54FNE3_30_1796759715",
+      "txHash": "4rZrx2oPXFQBRevP6krRxHNa3vrGQgfYcSKg4krJy6cv9dLN7QeZ93xWyGN6wbN452bUoXeZYvTcyQNNFE54FNE3",
+      "kind": "sell",
+      "volumeUsd": 33.51772393468235,
+      "timestamp": 1796759713000,
+      "priceUsd": 0.00013467289044240773
+    },
+    {
+      "id": "solana_479117312_5eRsmcPHWoDMDoweYzuoCcT6tuUkgJGxavFme2kL8kwuWBAZ5BWq5u5hKzKy9BnarK86kgUH1vvgX1gYG72Vtpmb_10_1796759720",
+      "txHash": "5eRsmcPHWoDMDoweYzuoCcT6tuUkgJGxavFme2kL8kwuWBAZ5BWq5u5hKzKy9BnarK86kgUH1vvgX1gYG72Vtpmb",
+      "kind": "sell",
+      "volumeUsd": 9.334043145095572,
+      "timestamp": 1796759714000,
+      "priceUsd": 0.00013438198488887338
+    },
+    {
+      "id": "solana_479117323_QBRQ93cNNqcHYSaJYVPQzqcU9RAwxUQLR4XEQzUbCMC4vFQwHmXskcj39MNRR17yorvHVcfc6h9Jxhj6Zp3RjFw_40_1796759721",
+      "txHash": "QBRQ93cNNqcHYSaJYVPQzqcU9RAwxUQLR4XEQzUbCMC4vFQwHmXskcj39MNRR17yorvHVcfc6h9Jxhj6Zp3RjFw",
+      "kind": "sell",
+      "volumeUsd": 0.8948624617203578,
+      "timestamp": 1796759716000,
+      "priceUsd": 0.0001343119804069618
+    },
+    {
+      "id": "solana_479117348_5BVA8TmjBo2imbbnTmzv3TqtxPwE7ExfXsKT9uvNsh84HeTdiPtbeS1ek6U1oJybLXk9WNDuwg1nPvhn48NYy2Sd_10_1796759725",
+      "txHash": "5BVA8TmjBo2imbbnTmzv3TqtxPwE7ExfXsKT9uvNsh84HeTdiPtbeS1ek6U1oJybLXk9WNDuwg1nPvhn48NYy2Sd",
+      "kind": "sell",
+      "volumeUsd": 4.336096671333047,
+      "timestamp": 1796759722000,
+      "priceUsd": 0.00013418790136871168
+    },
+    {
+      "id": "solana_479117354_5WKcvjfyoQzA7YywNpaE2kTdByus4yY7T3YgC5Wu6PpAc6iVLqzMj6hESo1orJM1RsWq8u6hh39b7xhmSzbi2RDt_31_1796759726",
+      "txHash": "5WKcvjfyoQzA7YywNpaE2kTdByus4yY7T3YgC5Wu6PpAc6iVLqzMj6hESo1orJM1RsWq8u6hh39b7xhmSzbi2RDt",
+      "kind": "sell",
+      "volumeUsd": 11.87319759755611,
+      "timestamp": 1796759723000,
+      "priceUsd": 0.00013407778867673739
+    },
+    {
+      "id": "solana_479117365_2PpRm5eoQ6ppfjwkjnv2XHQWGBinbauM1Lu6aJCpUi8YrfQXUh3fgz6NbypTLobTr8NsHzSPPJUNWhCiqCzy7VL2_11_1796759729",
+      "txHash": "2PpRm5eoQ6ppfjwkjnv2XHQWGBinbauM1Lu6aJCpUi8YrfQXUh3fgz6NbypTLobTr8NsHzSPPJUNWhCiqCzy7VL2",
+      "kind": "sell",
+      "volumeUsd": 3.539221141834892,
+      "timestamp": 1796759726000,
+      "priceUsd": 0.00013394761269285542
+    },
+    {
+      "id": "solana_479117378_5vdzhDb8yW6CatjKuXexPJQ8kpjotkcpvCWsQ3VHidnSYDL2Vs4R9GEMzAVK3qnPJzJK9jiR1hLDvoBLuQ4Sk1Ph_31_1796759731",
+      "txHash": "5vdzhDb8yW6CatjKuXexPJQ8kpjotkcpvCWsQ3VHidnSYDL2Vs4R9GEMzAVK3qnPJzJK9jiR1hLDvoBLuQ4Sk1Ph",
+      "kind": "sell",
+      "volumeUsd": 1.6924602249704,
+      "timestamp": 1796759728000,
+      "priceUsd": 0.00013397404011133038
+    },
+    {
+      "id": "solana_479117377_5VqiE5ji41gKx56AprWd4mTh163241yj2UUUCYKooXxMQenSpFea13CaDeNLtkFnJzABiW7yiCPQBmwuXvsrvojs_9_1796759731",
+      "txHash": "5VqiE5ji41gKx56AprWd4mTh163241yj2UUUCYKooXxMQenSpFea13CaDeNLtkFnJzABiW7yiCPQBmwuXvsrvojs",
+      "kind": "buy",
+      "volumeUsd": 4.906171154760826,
+      "timestamp": 1796759728000,
+      "priceUsd": 0.00013961683413860044
+    },
+    {
+      "id": "solana_479117401_4HVVF3kYSkeANfSDsjQyLokJ2GXpUBkQz5ACLh7CCP2rjhugy3GW1XkBmywTSQXQBeeNUYRqZKpYxULYqSM3eEGm_10_1796759736",
+      "txHash": "4HVVF3kYSkeANfSDsjQyLokJ2GXpUBkQz5ACLh7CCP2rjhugy3GW1XkBmywTSQXQBeeNUYRqZKpYxULYqSM3eEGm",
+      "kind": "sell",
+      "volumeUsd": 315.3428683715338,
+      "timestamp": 1796759733000,
+      "priceUsd": 0.0001318432880747424
+    },
+    {
+      "id": "solana_479117420_3FTXA5NR9bdhMUQoVsqm3hQqEjPWL5fMDpZWgD55p8CnASkQW6dHhSm84eXxuuDZDDr1jyij2dHFt9LdcRrMTrS9_10_1796759741",
+      "txHash": "3FTXA5NR9bdhMUQoVsqm3hQqEjPWL5fMDpZWgD55p8CnASkQW6dHhSm84eXxuuDZDDr1jyij2dHFt9LdcRrMTrS9",
+      "kind": "sell",
+      "volumeUsd": 91.01345244476164,
+      "timestamp": 1796759737000,
+      "priceUsd": 0.0001268871782513084
+    },
+    {
+      "id": "solana_479117417_Rj1XFtSzKrMPE7noauGrT3qMYXQqDPEhpNCGypiKTpWQBqF55n8nhQXcF3e2xbZKT7JqsfC7eLiaB1CQqXhYBJo_11_1796759739",
+      "txHash": "Rj1XFtSzKrMPE7noauGrT3qMYXQqDPEhpNCGypiKTpWQBqF55n8nhQXcF3e2xbZKT7JqsfC7eLiaB1CQqXhYBJo",
+      "kind": "sell",
+      "volumeUsd": 168.5516781365555,
+      "timestamp": 1796759737000,
+      "priceUsd": 0.00012860740371279972
+    },
+    {
+      "id": "solana_479117425_PYtPK5P4tsZSqf2VD3GGMSZRqNDuF1pTgHig8ky9cddfbDFJZ7S3Lgt5hC5QjCRsaFCAP6MW9ErECVgPuK13zx6_1_1796759742",
+      "txHash": "PYtPK5P4tsZSqf2VD3GGMSZRqNDuF1pTgHig8ky9cddfbDFJZ7S3Lgt5hC5QjCRsaFCAP6MW9ErECVgPuK13zx6",
+      "kind": "sell",
+      "volumeUsd": 56.85804962089065,
+      "timestamp": 1796759738000,
+      "priceUsd": 0.00012591240805549385
+    },
+    {
+      "id": "solana_479117433_5FPhdcaE14TpW3zvENCP5tNQhsaRxBqud8LP2oKMv7PUkgEFdGdqckVCSZdrUNsTVwFx3LuXDPN7KPUYN1DKh9em_50_1796759753",
+      "txHash": "5FPhdcaE14TpW3zvENCP5tNQhsaRxBqud8LP2oKMv7PUkgEFdGdqckVCSZdrUNsTVwFx3LuXDPN7KPUYN1DKh9em",
+      "kind": "buy",
+      "volumeUsd": 13.708970655966656,
+      "timestamp": 1796759740000,
+      "priceUsd": 0.00013075574508853035
+    },
+    {
+      "id": "solana_479117431_2PQsU3crFQxia1zg3qGqdgBxPTsgw5fS7Nt7X4TMjNBx52Cqt61vGWNTTkVm2vGgyUfJrwGqDqwMe8YnYS8jVxEy_10_1796759756",
+      "txHash": "2PQsU3crFQxia1zg3qGqdgBxPTsgw5fS7Nt7X4TMjNBx52Cqt61vGWNTTkVm2vGgyUfJrwGqDqwMe8YnYS8jVxEy",
+      "kind": "sell",
+      "volumeUsd": 13.185975231630021,
+      "timestamp": 1796759740000,
+      "priceUsd": 0.00012545093001579
+    },
+    {
+      "id": "solana_479117436_APQDnSP2UmifgyVcWZxNicEKHtAsAimAHerd3jZytKpLcUCQK15f9xN8Tf96pJBP7tfT2FhbcPCiYK4MYgK66QN_30_1796759756",
+      "txHash": "APQDnSP2UmifgyVcWZxNicEKHtAsAimAHerd3jZytKpLcUCQK15f9xN8Tf96pJBP7tfT2FhbcPCiYK4MYgK66QN",
+      "kind": "sell",
+      "volumeUsd": 9.539432987729532,
+      "timestamp": 1796759741000,
+      "priceUsd": 0.00012547773256838565
+    },
+    {
+      "id": "solana_479117436_3JVcvjsQmzD7UrKj2WNiVUE222oKgdSSMnc9bqopfYpS7WzPRbu4feuvA4aRNyNjaCJQYHuLavuUTG5HmeV7y4SB_10_1796759756",
+      "txHash": "3JVcvjsQmzD7UrKj2WNiVUE222oKgdSSMnc9bqopfYpS7WzPRbu4feuvA4aRNyNjaCJQYHuLavuUTG5HmeV7y4SB",
+      "kind": "buy",
+      "volumeUsd": 4.957516417397508,
+      "timestamp": 1796759741000,
+      "priceUsd": 0.00013075076277315983
+    },
+    {
+      "id": "solana_479117450_3x59ez9rmcJHwxEkh97FU5o7JP1buV6oGwmeW8C2gzoBcrQ6rDhjyZ4C5FB2xpDq4j8UvN9b1CyKUzEdaRDDL36_5_1796759753",
+      "txHash": "3x59ez9rmcJHwxEkh97FU5o7JP1buV6oGwmeW8C2gzoBcrQ6rDhjyZ4C5FB2xpDq4j8UvN9b1CyKUzEdaRDDL36",
+      "kind": "sell",
+      "volumeUsd": 1.5464717120103753,
+      "timestamp": 1796759744000,
+      "priceUsd": 0.00012546824832063605
+    },
+    {
+      "id": "solana_479117474_63qZYKYDKoyvZrkSYzYayihDjCqSsEiph6sNVdUyFbizBx23AcZYVN5w5szJ763RFJsbjNomx5DXUQDdyaU47ejF_19_1796759754",
+      "txHash": "63qZYKYDKoyvZrkSYzYayihDjCqSsEiph6sNVdUyFbizBx23AcZYVN5w5szJ763RFJsbjNomx5DXUQDdyaU47ejF",
+      "kind": "buy",
+      "volumeUsd": 1.9021906819811474,
+      "timestamp": 1796759749000,
+      "priceUsd": 0.00013046842270645213
+    },
+    {
+      "id": "solana_479117473_3LK6iJtqZZSXb3FrNT8wRNrZWokNsBsjwv1KC2VCmhDnbQEWyZGWEVmqY8F5i4P6LX85TDs7KrP6b9sFwBL8BaTc_11_1796759756",
+      "txHash": "3LK6iJtqZZSXb3FrNT8wRNrZWokNsBsjwv1KC2VCmhDnbQEWyZGWEVmqY8F5i4P6LX85TDs7KrP6b9sFwBL8BaTc",
+      "kind": "sell",
+      "volumeUsd": 22.51312080183767,
+      "timestamp": 1796759749000,
+      "priceUsd": 0.00012533675100446338
+    },
+    {
+      "id": "solana_479117490_51DbS5KtexxDKPN1kECZ2kQm8BGzZnnvYEHbWYeLua9scTsWr13x8PHEp6UkL1TzaVUvpSqYvck6cveYTHTDLtDj_5_1796759755",
+      "txHash": "51DbS5KtexxDKPN1kECZ2kQm8BGzZnnvYEHbWYeLua9scTsWr13x8PHEp6UkL1TzaVUvpSqYvck6cveYTHTDLtDj",
+      "kind": "sell",
+      "volumeUsd": 0.8893614603485385,
+      "timestamp": 1796759752000,
+      "priceUsd": 0.00012520666923560735
+    },
+    {
+      "id": "solana_479117495_4VU2k32dzSgFsCZfwXnoLm2cEGQoEJq19QAzyLVVGKsfj6K4XXUv2wiDWF3HHKkkj2G4D9qgVMdeGbCXKv1JK9Hn_11_1796759755",
+      "txHash": "4VU2k32dzSgFsCZfwXnoLm2cEGQoEJq19QAzyLVVGKsfj6K4XXUv2wiDWF3HHKkkj2G4D9qgVMdeGbCXKv1JK9Hn",
+      "kind": "sell",
+      "volumeUsd": 4.113097604563872,
+      "timestamp": 1796759753000,
+      "priceUsd": 0.00012525361515019847
+    },
+    {
+      "id": "solana_479117493_3qFjhxv7pK4mLSnWHpRWzaCic81qwQG49UQF3Q8XwLAgV7xAT1F7aLbCcFFRoyMXnUpjtne76wZpJq4WXydh8Gpk_90_1796759758",
+      "txHash": "3qFjhxv7pK4mLSnWHpRWzaCic81qwQG49UQF3Q8XwLAgV7xAT1F7aLbCcFFRoyMXnUpjtne76wZpJq4WXydh8Gpk",
+      "kind": "buy",
+      "volumeUsd": 3.100038843446123,
+      "timestamp": 1796759753000,
+      "priceUsd": 0.00013055693710340533
+    },
+    {
+      "id": "solana_479117492_3PbPCoFLRNCkQtBXmS4Ag13nNJp9GZKStyevaMNQwUUqRNF8gRtqWirnLRF9TWwLvLb2Afw6ShmpkPrMDtVqnjXE_90_1796759758",
+      "txHash": "3PbPCoFLRNCkQtBXmS4Ag13nNJp9GZKStyevaMNQwUUqRNF8gRtqWirnLRF9TWwLvLb2Afw6ShmpkPrMDtVqnjXE",
+      "kind": "buy",
+      "volumeUsd": 3.100038843446123,
+      "timestamp": 1796759753000,
+      "priceUsd": 0.00013051549233256428
+    },
+    {
+      "id": "solana_479117501_3TxJKyapMyaJRJQvzRGaTDzQPSphRpQWi5QqDXtWFza41vUV2KcKk2ZTHgqH7Eoof9WevggPTfbwN1C6mbWKHBZb_50_1796759762",
+      "txHash": "3TxJKyapMyaJRJQvzRGaTDzQPSphRpQWi5QqDXtWFza41vUV2KcKk2ZTHgqH7Eoof9WevggPTfbwN1C6mbWKHBZb",
+      "kind": "buy",
+      "volumeUsd": 47.933958874897435,
+      "timestamp": 1796759755000,
+      "priceUsd": 0.00013083930942738047
+    },
+    {
+      "id": "solana_479117519_5Z2UautnrU7uJ5xknC2vTjtYUNRFVMiBjMuxoA39YZFeUMDBZUAjpP1ecwcaZRpa4N95koxWGiYYeGhw2swkmfBW_50_1796759761",
+      "txHash": "5Z2UautnrU7uJ5xknC2vTjtYUNRFVMiBjMuxoA39YZFeUMDBZUAjpP1ecwcaZRpa4N95koxWGiYYeGhw2swkmfBW",
+      "kind": "buy",
+      "volumeUsd": 17.97523457808654,
+      "timestamp": 1796759758000,
+      "priceUsd": 0.00013128263616240607
+    },
+    {
+      "id": "solana_479117524_4xvwtXpVVrs55zEb1tn68ALy55BUyNfkA9cppeLdxj3AJNXrVqBfu7apvBHsVt8YZ4iKdzA8qao8SkvUn1fiC9Fz_50_1796759766",
+      "txHash": "4xvwtXpVVrs55zEb1tn68ALy55BUyNfkA9cppeLdxj3AJNXrVqBfu7apvBHsVt8YZ4iKdzA8qao8SkvUn1fiC9Fz",
+      "kind": "buy",
+      "volumeUsd": 33.662779286275686,
+      "timestamp": 1796759759000,
+      "priceUsd": 0.00013162815200971822
+    },
+    {
+      "id": "solana_479117532_4gZC7YYJANz1qe8Q1gJXsyKAnv58uhudWZEUtVZk36p3ZErz2gJMDpuGxBLAhJDRtxhTEGuuchrQ5bHcCuMVYHPw_11_1796759764",
+      "txHash": "4gZC7YYJANz1qe8Q1gJXsyKAnv58uhudWZEUtVZk36p3ZErz2gJMDpuGxBLAhJDRtxhTEGuuchrQ5bHcCuMVYHPw",
+      "kind": "sell",
+      "volumeUsd": 25.991584135911786,
+      "timestamp": 1796759761000,
+      "priceUsd": 0.00012633715533957228
+    },
+    {
+      "id": "solana_479117553_2DZ4vfgt5ZrXnEQciugfh3bXGunPELHgswi34TW5KuZY8qiCT5RpmfhLq2XUyk2ALDbHqqKjs7kJz5xSeNMwL1R5_31_1796759769",
+      "txHash": "2DZ4vfgt5ZrXnEQciugfh3bXGunPELHgswi34TW5KuZY8qiCT5RpmfhLq2XUyk2ALDbHqqKjs7kJz5xSeNMwL1R5",
+      "kind": "sell",
+      "volumeUsd": 975.2505006237785,
+      "timestamp": 1796759765000,
+      "priceUsd": 0.00011962647792163957
+    },
+    {
+      "id": "solana_479117551_yFTqmPyaHp3DpuJfpVxWzzaLrR6Ao9HhRHDnvWSEv2m3YA96jRnxg8uTKK3dZunz2SUvisoaUYR7vyUs8n7CgW3_23_1796759767",
+      "txHash": "yFTqmPyaHp3DpuJfpVxWzzaLrR6Ao9HhRHDnvWSEv2m3YA96jRnxg8uTKK3dZunz2SUvisoaUYR7vyUs8n7CgW3",
+      "kind": "buy",
+      "volumeUsd": 2.5877381355952167,
+      "timestamp": 1796759765000,
+      "priceUsd": 0.0001313124518659495
+    },
+    {
+      "id": "solana_479117550_36Db6RsNnE7DiZJvd6SaD9TfUFEVFo5B5ggMZed9xke4ZrjLPZZ89fkD3ZdgK52e5xxvhXy1X1ijoPSV2gz7SrNy_5_1796759768",
+      "txHash": "36Db6RsNnE7DiZJvd6SaD9TfUFEVFo5B5ggMZed9xke4ZrjLPZZ89fkD3ZdgK52e5xxvhXy1X1ijoPSV2gz7SrNy",
+      "kind": "sell",
+      "volumeUsd": 21.117154407358896,
+      "timestamp": 1796759765000,
+      "priceUsd": 0.00012608422142432258
+    },
+    {
+      "id": "solana_479117557_uczGqSWHdhMe4u2FcepdFvKzRz2KF2p6VMzfp62C6cHTaCtddQ3VqB2mxftRFPLmsozV6a8zHmgVVY2fGeKTHS7_20_1796759768",
+      "txHash": "uczGqSWHdhMe4u2FcepdFvKzRz2KF2p6VMzfp62C6cHTaCtddQ3VqB2mxftRFPLmsozV6a8zHmgVVY2fGeKTHS7",
+      "kind": "buy",
+      "volumeUsd": 0.7772088100468258,
+      "timestamp": 1796759766000,
+      "priceUsd": 0.00011196805340185321
+    },
+    {
+      "id": "solana_479117557_5hqAzuHMEo41LSj3nLMYgwLd2YcBqsgJq2z8M6QHPzEPR6QapSVEMgFpUXA1mufiJAGiMaZsFuTPVtreTFkhsC4P_10_1796759768",
+      "txHash": "5hqAzuHMEo41LSj3nLMYgwLd2YcBqsgJq2z8M6QHPzEPR6QapSVEMgFpUXA1mufiJAGiMaZsFuTPVtreTFkhsC4P",
+      "kind": "sell",
+      "volumeUsd": 158.68652458907778,
+      "timestamp": 1796759766000,
+      "priceUsd": 0.00010839093146585747
+    },
+    {
+      "id": "solana_479117557_39aBhotzJdwsu65MQ1NCgRcGp99XKdcGCTvN8Pzxm32AKffyauuMTT52BmFfDEroRedvk8eur3zR1GFetavC159Q_10_1796759768",
+      "txHash": "39aBhotzJdwsu65MQ1NCgRcGp99XKdcGCTvN8Pzxm32AKffyauuMTT52BmFfDEroRedvk8eur3zR1GFetavC159Q",
+      "kind": "sell",
+      "volumeUsd": 153.26448276341526,
+      "timestamp": 1796759766000,
+      "priceUsd": 0.00011209031109855941
+    },
+    {
+      "id": "solana_479117557_2Rij2A38eAt1SPKpnr3biMhmCup5xMqCwD58tpufbPL6q8U2SMbRrxNyFC9CtogQ47sxEDgNyQYse5yzmg42fnqn_10_1796759768",
+      "txHash": "2Rij2A38eAt1SPKpnr3biMhmCup5xMqCwD58tpufbPL6q8U2SMbRrxNyFC9CtogQ47sxEDgNyQYse5yzmg42fnqn",
+      "kind": "sell",
+      "volumeUsd": 145.26670864082283,
+      "timestamp": 1796759766000,
+      "priceUsd": 0.0001102491635154387
+    },
+    {
+      "id": "solana_479117556_2ZpmEsotdrsDrmbDj68prLPitFmiGWCJjs1HZSvSgESZcAN3wjDASPMsXBxP4X7fDouEsBFi5SaAGXUWgEDy2FF3_30_1796759769",
+      "txHash": "2ZpmEsotdrsDrmbDj68prLPitFmiGWCJjs1HZSvSgESZcAN3wjDASPMsXBxP4X7fDouEsBFi5SaAGXUWgEDy2FF3",
+      "kind": "sell",
+      "volumeUsd": 27.705420081955186,
+      "timestamp": 1796759766000,
+      "priceUsd": 0.00011320909541365309
+    },
+    {
+      "id": "solana_479117554_3qv8zwLQEpd8oxFUtyMQWbR8hBDuqLM9n46g6tqTEuEUbasUKRGQURrS6XQVZovuC5tSMXW48na9v5NKkU3QZm55_50_1796759768",
+      "txHash": "3qv8zwLQEpd8oxFUtyMQWbR8hBDuqLM9n46g6tqTEuEUbasUKRGQURrS6XQVZovuC5tSMXW48na9v5NKkU3QZm55",
+      "kind": "sell",
+      "volumeUsd": 9.40905752582445,
+      "timestamp": 1796759766000,
+      "priceUsd": 0.00011343928916372756
+    },
+    {
+      "id": "solana_479117565_3LKcw1x5pV9F8zW1aCgWwyjXWHMyuFJDBaqJBWH4VZVAb7cDNEDz6Wc1kvzo68QRtFZh8bLE5m67GDYcRZPtRehE_16_1796759773",
+      "txHash": "3LKcw1x5pV9F8zW1aCgWwyjXWHMyuFJDBaqJBWH4VZVAb7cDNEDz6Wc1kvzo68QRtFZh8bLE5m67GDYcRZPtRehE",
+      "kind": "buy",
+      "volumeUsd": 0.9929584710213575,
+      "timestamp": 1796759768000,
+      "priceUsd": 0.00011196939243896083
+    },
+    {
+      "id": "solana_479117570_3RpGsTpsKkVVuEotLiE4kbotpwr76KpMbyzF2CEokqqYDRHocKtEVR6suLuA3mgqDFU4kNK3vfwR74VC8AhXwZGM_30_1796759774",
+      "txHash": "3RpGsTpsKkVVuEotLiE4kbotpwr76KpMbyzF2CEokqqYDRHocKtEVR6suLuA3mgqDFU4kNK3vfwR74VC8AhXwZGM",
+      "kind": "buy",
+      "volumeUsd": 69.77710135148989,
+      "timestamp": 1796759769000,
+      "priceUsd": 0.00011240351726741307
+    },
+    {
+      "id": "solana_479117575_2E9QNGMByvirBo8Ptq5nFeemhEBGp9nBE2TD1N8dP6JLZ5BoHBVqQAsztmBLbmXBtRNH3j6ZmP9JoZ7FFXYNqE7k_11_1796759773",
+      "txHash": "2E9QNGMByvirBo8Ptq5nFeemhEBGp9nBE2TD1N8dP6JLZ5BoHBVqQAsztmBLbmXBtRNH3j6ZmP9JoZ7FFXYNqE7k",
+      "kind": "sell",
+      "volumeUsd": 25.444548402866893,
+      "timestamp": 1796759770000,
+      "priceUsd": 0.00010808372175474743
+    },
+    {
+      "id": "solana_479117574_2i3SncCb6PGN3mPucg3MVn58XP1KRU41iYWojUtrnAV5YgHnYZ9UE6usCKHsV36jjfE7sVq3dDNhjSDRyBqCqNFx_11_1796759773",
+      "txHash": "2i3SncCb6PGN3mPucg3MVn58XP1KRU41iYWojUtrnAV5YgHnYZ9UE6usCKHsV36jjfE7sVq3dDNhjSDRyBqCqNFx",
+      "kind": "sell",
+      "volumeUsd": 2.0794876546302192,
+      "timestamp": 1796759770000,
+      "priceUsd": 0.00010824997142924127
+    },
+    {
+      "id": "solana_479117581_evG22RthEkAzu66jWfWbdtkkuUfXt46avmtLSwbWuh6P9UB5MbenzqaYtAqfRbnqEfcnDET9PmvCba5qB8CurVT_30_1796759776",
+      "txHash": "evG22RthEkAzu66jWfWbdtkkuUfXt46avmtLSwbWuh6P9UB5MbenzqaYtAqfRbnqEfcnDET9PmvCba5qB8CurVT",
+      "kind": "sell",
+      "volumeUsd": 21.486049295362015,
+      "timestamp": 1796759771000,
+      "priceUsd": 0.000107098144108361
+    },
+    {
+      "id": "solana_479117578_5N1sTyTWSuQ5rMDnFd3SfjmtbQfTBK2zQHBJcA411KNtiu6FBHTbiwSqtTxVrcU2gDLxS6NcjCwziJPALr9GVZse_11_1796759774",
+      "txHash": "5N1sTyTWSuQ5rMDnFd3SfjmtbQfTBK2zQHBJcA411KNtiu6FBHTbiwSqtTxVrcU2gDLxS6NcjCwziJPALr9GVZse",
+      "kind": "sell",
+      "volumeUsd": 57.881533192072325,
+      "timestamp": 1796759771000,
+      "priceUsd": 0.00010757915991800665
+    },
+    {
+      "id": "solana_479117585_27px6fMEEiCWyyHqZG3sV6y7kk4hQ88hKYwRWLd63UuKj5PgSvGtJA1fbtooQKXHhmDxj9oTxyoUWKjK9J5kwRpT_11_1796759775",
+      "txHash": "27px6fMEEiCWyyHqZG3sV6y7kk4hQ88hKYwRWLd63UuKj5PgSvGtJA1fbtooQKXHhmDxj9oTxyoUWKjK9J5kwRpT",
+      "kind": "sell",
+      "volumeUsd": 6.379293546515053,
+      "timestamp": 1796759772000,
+      "priceUsd": 0.00010732836612352485
+    },
+    {
+      "id": "solana_479117582_4uZNEnU4WjNdNKS6FUUMrr3g82XkwLcZXPQDoxCBz9z9U6BpsNf8Ye5snd3UpfQFboKqMfdAgRhKMPzujdbuKjg2_30_1796759775",
+      "txHash": "4uZNEnU4WjNdNKS6FUUMrr3g82XkwLcZXPQDoxCBz9z9U6BpsNf8Ye5snd3UpfQFboKqMfdAgRhKMPzujdbuKjg2",
+      "kind": "buy",
+      "volumeUsd": 33.837210933219396,
+      "timestamp": 1796759772000,
+      "priceUsd": 0.00011170245725801483
+    },
+    {
+      "id": "solana_479117590_3uPEcodPNKC9bSfYe5RdPxmhBcfATwk3zZoxapkF5seMGCrroWZmySScEyq1D5qbBxoXcKaMGDCvyVqHJ5peQL8_50_1796759791",
+      "txHash": "3uPEcodPNKC9bSfYe5RdPxmhBcfATwk3zZoxapkF5seMGCrroWZmySScEyq1D5qbBxoXcKaMGDCvyVqHJ5peQL8",
+      "kind": "buy",
+      "volumeUsd": 59.64187214112697,
+      "timestamp": 1796759773000,
+      "priceUsd": 0.00011218937346333912
+    },
+    {
+      "id": "solana_479117588_2QnoQsCJcnZwUnzj516uQAaHkKKN7Zi7n9e9zHfVYZJQV6cuTDyjfrdD9pih9UCgXu6WRvnAJ2jL4EH2ze8b1LvN_30_1796759778",
+      "txHash": "2QnoQsCJcnZwUnzj516uQAaHkKKN7Zi7n9e9zHfVYZJQV6cuTDyjfrdD9pih9UCgXu6WRvnAJ2jL4EH2ze8b1LvN",
+      "kind": "sell",
+      "volumeUsd": 0.7545574688364457,
+      "timestamp": 1796759773000,
+      "priceUsd": 0.00010729181943373895
+    },
+    {
+      "id": "solana_479117591_psT8qK82iJXDpfD9XHTZVwNinoFBMeUyQxz8fDCwYacQegnXsFBDoDeK4b48E5hFNyYjNR5ta6tCxcFvcAX7j2o_13_1796759789",
+      "txHash": "psT8qK82iJXDpfD9XHTZVwNinoFBMeUyQxz8fDCwYacQegnXsFBDoDeK4b48E5hFNyYjNR5ta6tCxcFvcAX7j2o",
+      "kind": "buy",
+      "volumeUsd": 4.1917993789437435,
+      "timestamp": 1796759774000,
+      "priceUsd": 0.00011258810213128843
+    },
+    {
+      "id": "solana_479117598_3nCSLrhke9vd2PSYQx3fKteeYRd9fw9pJVf5ex3PupM2BGBHbiAE1BpF2i3ffH3PPadAmj7hfzmVma8GMnD4sznE_50_1796759790",
+      "txHash": "3nCSLrhke9vd2PSYQx3fKteeYRd9fw9pJVf5ex3PupM2BGBHbiAE1BpF2i3ffH3PPadAmj7hfzmVma8GMnD4sznE",
+      "kind": "buy",
+      "volumeUsd": 5.994321976827666,
+      "timestamp": 1796759775000,
+      "priceUsd": 0.00011265096877870727
+    },
+    {
+      "id": "solana_479117602_2F1i5gGrkGQB5T71JTAPEEccezjd4masoyJi683WfdbdRogiDxBHUCCt54QxPFpz1VDZgiiSKG6qoMt4Cvka1it3_19_1796759789",
+      "txHash": "2F1i5gGrkGQB5T71JTAPEEccezjd4masoyJi683WfdbdRogiDxBHUCCt54QxPFpz1VDZgiiSKG6qoMt4Cvka1it3",
+      "kind": "buy",
+      "volumeUsd": 24.537636512039004,
+      "timestamp": 1796759776000,
+      "priceUsd": 0.00011269394358910621
+    },
+    {
+      "id": "solana_479117602_2etnbXccWhP6BrUS5S8mjTJBjKqhYhKkDJnRsUZ9HZWsKrVBCzYgj6gak6TKtr63m3V3ddShviTW2r1jvnJyYLaf_10_1796759788",
+      "txHash": "2etnbXccWhP6BrUS5S8mjTJBjKqhYhKkDJnRsUZ9HZWsKrVBCzYgj6gak6TKtr63m3V3ddShviTW2r1jvnJyYLaf",
+      "kind": "sell",
+      "volumeUsd": 0.009801749913109331,
+      "timestamp": 1796759776000,
+      "priceUsd": 0.00010826887952358944
+    },
+    {
+      "id": "solana_479117601_3iTz9Uo14DaXkCH5mpRGtMBFkeU5SDEfycjFv2Zi4goWtjjxoqzb9Hars1qUS5euFbgnNjtrQPUre3CwcxqaHLaP_11_1796759790",
+      "txHash": "3iTz9Uo14DaXkCH5mpRGtMBFkeU5SDEfycjFv2Zi4goWtjjxoqzb9Hars1qUS5euFbgnNjtrQPUre3CwcxqaHLaP",
+      "kind": "sell",
+      "volumeUsd": 11.490483219727476,
+      "timestamp": 1796759776000,
+      "priceUsd": 0.00010804743855747985
+    },
+    {
+      "id": "solana_479117617_56WdByagJEunLiWo94LMChEfbE1tyftVycX3oC7vsVnurY59LfiMWjCVAR15PVbHxvPiTpGyrKYdV8f1aFwMYSRu_10_1796759789",
+      "txHash": "56WdByagJEunLiWo94LMChEfbE1tyftVycX3oC7vsVnurY59LfiMWjCVAR15PVbHxvPiTpGyrKYdV8f1aFwMYSRu",
+      "kind": "sell",
+      "volumeUsd": 0.7747359599479473,
+      "timestamp": 1796759780000,
+      "priceUsd": 0.00010826432811922712
+    },
+    {
+      "id": "solana_479117627_2tjbP5zXFKbQoScNTeHKeK1a6KrW3Yf5753zr7N42JGW1VKFSQiotGVgZQzau4y9ediyFQxvmecXrt9vgGvRGKrr_10_1796759790",
+      "txHash": "2tjbP5zXFKbQoScNTeHKeK1a6KrW3Yf5753zr7N42JGW1VKFSQiotGVgZQzau4y9ediyFQxvmecXrt9vgGvRGKrr",
+      "kind": "buy",
+      "volumeUsd": 5.964175031379292,
+      "timestamp": 1796759782000,
+      "priceUsd": 0.0001128741089677123
+    },
+    {
+      "id": "solana_479117639_4Vt8cy5AKEAZcuE8Q2Xn2jeSmvKSAenkqhZ83vFyYTtSXc9XVrDsB6vKHvrCiiJGBii8tdevdxzrnqeNTaFDwUEX_13_1796759792",
+      "txHash": "4Vt8cy5AKEAZcuE8Q2Xn2jeSmvKSAenkqhZ83vFyYTtSXc9XVrDsB6vKHvrCiiJGBii8tdevdxzrnqeNTaFDwUEX",
+      "kind": "buy",
+      "volumeUsd": 11.801289712025602,
+      "timestamp": 1796759784000,
+      "priceUsd": 0.00011305299800593241
+    },
+    {
+      "id": "solana_479117639_3sqdrtocPyguQeqHQE4cbr3isGwRohTorGRSdGSTzAPFMnRgDBoekDAY771ycN4w6nqtuA4HYV4vQjkAwr6UxBNv_11_1796759792",
+      "txHash": "3sqdrtocPyguQeqHQE4cbr3isGwRohTorGRSdGSTzAPFMnRgDBoekDAY771ycN4w6nqtuA4HYV4vQjkAwr6UxBNv",
+      "kind": "sell",
+      "volumeUsd": 7.4157686135932925,
+      "timestamp": 1796759784000,
+      "priceUsd": 0.00010844224065763042
+    },
+    {
+      "id": "solana_479117637_5LY48jv1gGEcnvv87PydX8ZTusnp9vrhSA7HnRzMTFaRh3NmtQ7nm6mBJg5LsyshHh31Cw9cvTUhpeDU9DfsaG9R_40_1796759790",
+      "txHash": "5LY48jv1gGEcnvv87PydX8ZTusnp9vrhSA7HnRzMTFaRh3NmtQ7nm6mBJg5LsyshHh31Cw9cvTUhpeDU9DfsaG9R",
+      "kind": "buy",
+      "volumeUsd": 7.831759947200828,
+      "timestamp": 1796759784000,
+      "priceUsd": 0.00011295989962161777
+    },
+    {
+      "id": "solana_479117643_41M1N3rzfHFcYCrACbvdH3AmL5e53sJUMjmkbK13xxZ2oMtQxHHMXgQgpU5SDN5q7VBxix854yXgyDanQsj6Kb9B_10_1796759790",
+      "txHash": "41M1N3rzfHFcYCrACbvdH3AmL5e53sJUMjmkbK13xxZ2oMtQxHHMXgQgpU5SDN5q7VBxix854yXgyDanQsj6Kb9B",
+      "kind": "sell",
+      "volumeUsd": 0.22807398292147646,
+      "timestamp": 1796759785000,
+      "priceUsd": 0.00010871096535935342
+    },
+    {
+      "id": "solana_479117641_61xvTeijEUVpRHLpxZW2sbQjMw7KXtgMkfX2NupS6VRa25CyrKo7YYmuqCR6YSL8zvdAhYxcxXgP9zA7FQ3Pw3Xc_60_1796759790",
+      "txHash": "61xvTeijEUVpRHLpxZW2sbQjMw7KXtgMkfX2NupS6VRa25CyrKo7YYmuqCR6YSL8zvdAhYxcxXgP9zA7FQ3Pw3Xc",
+      "kind": "buy",
+      "volumeUsd": 19.93128072194119,
+      "timestamp": 1796759785000,
+      "priceUsd": 0.0001131842643054534
+    },
+    {
+      "id": "solana_479117648_mc6A2zBbNq6Gbg3P9dZCMiwbDXj53Cf1jxs6FyJjmw92LEQ9K6EhikQMu1VmyxtC8Q7dZhzarxuD6tSEHy4xcSm_19_1796759795",
+      "txHash": "mc6A2zBbNq6Gbg3P9dZCMiwbDXj53Cf1jxs6FyJjmw92LEQ9K6EhikQMu1VmyxtC8Q7dZhzarxuD6tSEHy4xcSm",
+      "kind": "buy",
+      "volumeUsd": 131.27649621355198,
+      "timestamp": 1796759786000,
+      "priceUsd": 0.00011409269951513389
+    },
+    {
+      "id": "solana_479117652_3YNWxoLE2a5kHAeAjJifMb771JWxm9SfUcu8SwbLA2gSUcy1Gc2qE9dgxQP5m2Mv2Ay7ZmiPX1DtARmJbT8C7RYa_5_1796759791",
+      "txHash": "3YNWxoLE2a5kHAeAjJifMb771JWxm9SfUcu8SwbLA2gSUcy1Gc2qE9dgxQP5m2Mv2Ay7ZmiPX1DtARmJbT8C7RYa",
+      "kind": "sell",
+      "volumeUsd": 1.5420990771901322,
+      "timestamp": 1796759787000,
+      "priceUsd": 0.00011028016741641391
+    },
+    {
+      "id": "solana_479117651_5P8qmENBPQHiCUWiRBdzeKaiwa7ntbeYecb6X6T7VjF39cfaGR9by3i39A718Th5PiSDZHnnamRd5f8qtBhB74A7_60_1796759798",
+      "txHash": "5P8qmENBPQHiCUWiRBdzeKaiwa7ntbeYecb6X6T7VjF39cfaGR9by3i39A718Th5PiSDZHnnamRd5f8qtBhB74A7",
+      "kind": "buy",
+      "volumeUsd": 0.5819966535291216,
+      "timestamp": 1796759787000,
+      "priceUsd": 0.00011499235358475203
+    },
+    {
+      "id": "solana_479117665_3LnzLU3x49t75MjiSCK3WcCvGj1YqTNST4kHcnnheSTQXpcqZo74xpkKzuoWFrm44C9XhikVGKHKwBV9m4rETBiF_10_1796759795",
+      "txHash": "3LnzLU3x49t75MjiSCK3WcCvGj1YqTNST4kHcnnheSTQXpcqZo74xpkKzuoWFrm44C9XhikVGKHKwBV9m4rETBiF",
+      "kind": "sell",
+      "volumeUsd": 210.85664522073773,
+      "timestamp": 1796759790000,
+      "priceUsd": 0.00010902809938175241
+    },
+    {
+      "id": "solana_479117665_3bHc4WS6X6AAMNxEfUbFfQa8KSpTZEdpFyFmYsKmx9xbBp54vm8rZkuW2YLaj58W3K6Njvr4XFt6rXFi9xdHB1w2_10_1796759795",
+      "txHash": "3bHc4WS6X6AAMNxEfUbFfQa8KSpTZEdpFyFmYsKmx9xbBp54vm8rZkuW2YLaj58W3K6Njvr4XFt6rXFi9xdHB1w2",
+      "kind": "sell",
+      "volumeUsd": 210.39105484351464,
+      "timestamp": 1796759790000,
+      "priceUsd": 0.00010647240084817817
+    },
+    {
+      "id": "solana_479117668_4p3PgxefwPW2mjMj5R4v6ujTsFGcMPeRqjRJaTGvpU9cPFEiFneB8gqvbZ37GbweKbvsYQL5paG6RQXbwrVxZbET_11_1796759795",
+      "txHash": "4p3PgxefwPW2mjMj5R4v6ujTsFGcMPeRqjRJaTGvpU9cPFEiFneB8gqvbZ37GbweKbvsYQL5paG6RQXbwrVxZbET",
+      "kind": "sell",
+      "volumeUsd": 95.45580416118108,
+      "timestamp": 1796759791000,
+      "priceUsd": 0.00010463316421229589
+    },
+    {
+      "id": "solana_479117675_4rbfivJh9puMp2DYtVpK3ExKJPdeyUzQJ3HCYEJBHjet1WPH21c3khfx81K85JjGYvN93L14gTqMTP9DqW6yndES_5_1796759795",
+      "txHash": "4rbfivJh9puMp2DYtVpK3ExKJPdeyUzQJ3HCYEJBHjet1WPH21c3khfx81K85JjGYvN93L14gTqMTP9DqW6yndES",
+      "kind": "sell",
+      "volumeUsd": 24.852236841155054,
+      "timestamp": 1796759792000,
+      "priceUsd": 0.00010391236286942455
+    },
+    {
+      "id": "solana_479117679_3aGuRcJgvrCR9fcviuJ9Q8K1JknX7YNMzpMk76ibGdU49pTypeG4NLbC6N7YidYzZV8CPyQ9fh4m8NFwnihFM86m_17_1796759796",
+      "txHash": "3aGuRcJgvrCR9fcviuJ9Q8K1JknX7YNMzpMk76ibGdU49pTypeG4NLbC6N7YidYzZV8CPyQ9fh4m8NFwnihFM86m",
+      "kind": "buy",
+      "volumeUsd": 0.8910708266253125,
+      "timestamp": 1796759793000,
+      "priceUsd": 0.00010815307346148439
+    },
+    {
+      "id": "solana_479117683_59CW6dTf25fQ75ooAFzkrmYRhiPERFNaX6osKePUt1S7bbyjfZo5oRGMaJZd8R2tZ2LrmymdZRrjhU7SwxQ2g3eN_10_1796759797",
+      "txHash": "59CW6dTf25fQ75ooAFzkrmYRhiPERFNaX6osKePUt1S7bbyjfZo5oRGMaJZd8R2tZ2LrmymdZRrjhU7SwxQ2g3eN",
+      "kind": "sell",
+      "volumeUsd": 0.8685034302841605,
+      "timestamp": 1796759794000,
+      "priceUsd": 0.0001037950462612103
+    },
+    {
+      "id": "solana_479117682_3H7wey4GGnQ3jDtXv84AyKZvADxDHVkLyXznTg5NbF516kFnnSxJbdTWUMXe4WsADA4MprQ9D3SWgurMqpZciwTt_11_1796759796",
+      "txHash": "3H7wey4GGnQ3jDtXv84AyKZvADxDHVkLyXznTg5NbF516kFnnSxJbdTWUMXe4WsADA4MprQ9D3SWgurMqpZciwTt",
+      "kind": "sell",
+      "volumeUsd": 9.076622237627143,
+      "timestamp": 1796759794000,
+      "priceUsd": 0.00010386245981061992
+    },
+    {
+      "id": "solana_479117682_3cEnqqy8UErgjCgZ3NH89sXkhEPamoGfUsRURPpDKpymRguJ4qRRUU4d9LBWpDDgNjW7GfveWxqJSKJddLrUbEd_9_1796759796",
+      "txHash": "3cEnqqy8UErgjCgZ3NH89sXkhEPamoGfUsRURPpDKpymRguJ4qRRUU4d9LBWpDDgNjW7GfveWxqJSKJddLrUbEd",
+      "kind": "buy",
+      "volumeUsd": 12.2227333055327,
+      "timestamp": 1796759794000,
+      "priceUsd": 0.00010823528073133989
+    },
+    {
+      "id": "solana_479117695_KS23tKKNjpN43SV5BG4jk68difp87HZUctqpNm34f6vNrYHQA7VB8THPjgBRyBHgaXg2hKBhuQ1R1DpSZT5pENS_5_1796759803",
+      "txHash": "KS23tKKNjpN43SV5BG4jk68difp87HZUctqpNm34f6vNrYHQA7VB8THPjgBRyBHgaXg2hKBhuQ1R1DpSZT5pENS",
+      "kind": "sell",
+      "volumeUsd": 4.114553343203236,
+      "timestamp": 1796759796000,
+      "priceUsd": 0.0001037925391360024
+    },
+    {
+      "id": "solana_479117710_5wAJQjs4Wtivpjx8DcUJVoNViWvDCZ9RnjdycwaiyeLjPwqaZ497TYicqTPy3xPMmaimTEvzCQNMrqze8hfhbc1D_50_1796759802",
+      "txHash": "5wAJQjs4Wtivpjx8DcUJVoNViWvDCZ9RnjdycwaiyeLjPwqaZ497TYicqTPy3xPMmaimTEvzCQNMrqze8hfhbc1D",
+      "kind": "buy",
+      "volumeUsd": 11.992302643066214,
+      "timestamp": 1796759799000,
+      "priceUsd": 0.00010785312209327955
+    },
+    {
+      "id": "solana_479117709_4VTCWEatGMNTrhM274sx5jFWPoKc4WWUYZHbQd6gZv1PwGiW28jQkW7WCyiLLMhjEVwPw4YcRqNby2fFeQDSUZzT_11_1796759801",
+      "txHash": "4VTCWEatGMNTrhM274sx5jFWPoKc4WWUYZHbQd6gZv1PwGiW28jQkW7WCyiLLMhjEVwPw4YcRqNby2fFeQDSUZzT",
+      "kind": "sell",
+      "volumeUsd": 28.042389383907235,
+      "timestamp": 1796759799000,
+      "priceUsd": 0.00010357715848404775
+    },
+    {
+      "id": "solana_479117714_39mkSFRt4RzS4NKWme3EsR4wzeYbiebE9cdbnbTG4Jv3sS6a3yAQfdnsmQGT5cf1gu7Zs5adzTgUHyZa8BzUNafo_15_1796759803",
+      "txHash": "39mkSFRt4RzS4NKWme3EsR4wzeYbiebE9cdbnbTG4Jv3sS6a3yAQfdnsmQGT5cf1gu7Zs5adzTgUHyZa8BzUNafo",
+      "kind": "buy",
+      "volumeUsd": 99.2276207558364,
+      "timestamp": 1796759800000,
+      "priceUsd": 0.00010848125508261588
+    },
+    {
+      "id": "solana_479117716_4vjKvcQHsnq827sGNRGmqwYXXkf2hTWWgjepBxSX69CzLegeeNbiogKg5chpFcbDdBG97WFS4eDoHzC7oJprNWE6_5_1796759813",
+      "txHash": "4vjKvcQHsnq827sGNRGmqwYXXkf2hTWWgjepBxSX69CzLegeeNbiogKg5chpFcbDdBG97WFS4eDoHzC7oJprNWE6",
+      "kind": "sell",
+      "volumeUsd": 37.09185553618455,
+      "timestamp": 1796759801000,
+      "priceUsd": 0.00010444064257002739
+    },
+    {
+      "id": "solana_479117725_1MLBXxCQM8mkshYemygk1UMBrr8RegdFPMKDYdSbWC5MaLMigbLy4Y8yCe4V8Awhb1kUsGSZbF1pugsKFUTg7Pb_10_1796759804",
+      "txHash": "1MLBXxCQM8mkshYemygk1UMBrr8RegdFPMKDYdSbWC5MaLMigbLy4Y8yCe4V8Awhb1kUsGSZbF1pugsKFUTg7Pb",
+      "kind": "buy",
+      "volumeUsd": 59.622444725266156,
+      "timestamp": 1796759802000,
+      "priceUsd": 0.00010865646774951074
+    },
+    {
+      "id": "solana_479117723_5atPw4mXgxQyiKgZLKQ1tRutqURQQtRz3Y87rE9vTF4dnnf6rzZQS5G3ak76vyrQf6rCuUn8e6V2Qb9ALKxFzTrV_11_1796759805",
+      "txHash": "5atPw4mXgxQyiKgZLKQ1tRutqURQQtRz3Y87rE9vTF4dnnf6rzZQS5G3ak76vyrQf6rCuUn8e6V2Qb9ALKxFzTrV",
+      "kind": "sell",
+      "volumeUsd": 18.896506187735874,
+      "timestamp": 1796759802000,
+      "priceUsd": 0.00010401698558069438
+    },
+    {
+      "id": "solana_479117722_AHwQjPtHodKQKchL5Pug4gepmUvFGUg3sdwuz8o7Nfg53UygNsVToqeGWLwa499VgnjdncCWKgFY7aEzGAR358p_10_1796759805",
+      "txHash": "AHwQjPtHodKQKchL5Pug4gepmUvFGUg3sdwuz8o7Nfg53UygNsVToqeGWLwa499VgnjdncCWKgFY7aEzGAR358p",
+      "kind": "sell",
+      "volumeUsd": 5.781673381824275,
+      "timestamp": 1796759802000,
+      "priceUsd": 0.00010416352452068482
+    },
+    {
+      "id": "solana_479117736_5FVTGED9uiaus7Jxaa1ZoWQRhrWc7ZGMDnNoWVwM3Pyb3bKoegxJqJDkWvY7XyqQUKWC13EmooBxf7YM1wppvduP_9_1796759810",
+      "txHash": "5FVTGED9uiaus7Jxaa1ZoWQRhrWc7ZGMDnNoWVwM3Pyb3bKoegxJqJDkWvY7XyqQUKWC13EmooBxf7YM1wppvduP",
+      "kind": "buy",
+      "volumeUsd": 7.597974564287365,
+      "timestamp": 1796759805000,
+      "priceUsd": 0.0001091051057577276
+    },
+    {
+      "id": "solana_479117741_3mBXU32u5ne8Whnz9n4K46GBxrCHiPkxoSMcARnpxAFzVMvhKFWHDTRA8z2miSUMSESpnsibYFs1GsTxHemNryiZ_10_1796759819",
+      "txHash": "3mBXU32u5ne8Whnz9n4K46GBxrCHiPkxoSMcARnpxAFzVMvhKFWHDTRA8z2miSUMSESpnsibYFs1GsTxHemNryiZ",
+      "kind": "sell",
+      "volumeUsd": 18.602796662464645,
+      "timestamp": 1796759806000,
+      "priceUsd": 0.00010465656671623599
+    },
+    {
+      "id": "solana_479117746_2YfBwygcz1eVJbxN2mMDmVQFceFw45d1esuqgQFjRvvFaBVfWRFbjzT8hYSbqkztLCMXhpBiYqLoikd1h6EUzkEC_10_1796759811",
+      "txHash": "2YfBwygcz1eVJbxN2mMDmVQFceFw45d1esuqgQFjRvvFaBVfWRFbjzT8hYSbqkztLCMXhpBiYqLoikd1h6EUzkEC",
+      "kind": "sell",
+      "volumeUsd": 6.88074593979972,
+      "timestamp": 1796759807000,
+      "priceUsd": 0.00010423141623555247
+    },
+    {
+      "id": "solana_479117744_4yYh5g53fR5RdFt9rPoWkjrfFjTcCa7tbEAC5Z7NMwtCKVKnBJKAewUZxUwsmp1KV2HmM8M7G3qrJGgs2dhY4ydK_11_1796759820",
+      "txHash": "4yYh5g53fR5RdFt9rPoWkjrfFjTcCa7tbEAC5Z7NMwtCKVKnBJKAewUZxUwsmp1KV2HmM8M7G3qrJGgs2dhY4ydK",
+      "kind": "sell",
+      "volumeUsd": 24.695875352485956,
+      "timestamp": 1796759807000,
+      "priceUsd": 0.00010432730925403028
+    },
+    {
+      "id": "solana_479117756_5Dxu4vXNrqJKfMauezQapeqHSyQ8axriXNwcsmx74sU6MmjazciXFeB75z3LKtCebMEXWBFnYx5hp5HebXBHbjvG_36_1796759817",
+      "txHash": "5Dxu4vXNrqJKfMauezQapeqHSyQ8axriXNwcsmx74sU6MmjazciXFeB75z3LKtCebMEXWBFnYx5hp5HebXBHbjvG",
+      "kind": "buy",
+      "volumeUsd": 9.956833719885713,
+      "timestamp": 1796759809000,
+      "priceUsd": 0.00010855893493995872
+    },
+    {
+      "id": "solana_479117762_2dZGc25yBTwMMzczZkoHRchTCUQZEXa9gcqqi5a2K5cDDHu5j634H7rmFJeDq6qoW9iq2ctjFMvEWCvXRM5wsRqK_40_1796759814",
+      "txHash": "2dZGc25yBTwMMzczZkoHRchTCUQZEXa9gcqqi5a2K5cDDHu5j634H7rmFJeDq6qoW9iq2ctjFMvEWCvXRM5wsRqK",
+      "kind": "buy",
+      "volumeUsd": 12.04607363942047,
+      "timestamp": 1796759810000,
+      "priceUsd": 0.00010850665114589227
+    },
+    {
+      "id": "solana_479117761_3sEo2p4hRcqioHBnbKQMnovmQbuLZmmrV2TjPej79yVpMwgHUN1uTfUA3tVca1jLxgKPsV1hJjbKnRD5V7NAc8Be_11_1796759815",
+      "txHash": "3sEo2p4hRcqioHBnbKQMnovmQbuLZmmrV2TjPej79yVpMwgHUN1uTfUA3tVca1jLxgKPsV1hJjbKnRD5V7NAc8Be",
+      "kind": "sell",
+      "volumeUsd": 31.200273219332367,
+      "timestamp": 1796759810000,
+      "priceUsd": 0.000104245467157306
+    },
+    {
+      "id": "solana_479117760_5eL6SyL3JioNbsU2GVWYVQ3tYWsVGPqAeCnXYDoSWMSsSfNtdftQp64KQB7hszVwBmT6bJuoestown9forvACBkz_30_1796759827",
+      "txHash": "5eL6SyL3JioNbsU2GVWYVQ3tYWsVGPqAeCnXYDoSWMSsSfNtdftQp64KQB7hszVwBmT6bJuoestown9forvACBkz",
+      "kind": "buy",
+      "volumeUsd": 60.351620666302296,
+      "timestamp": 1796759810000,
+      "priceUsd": 0.00010883688200040128
+    },
+    {
+      "id": "solana_479117760_4PKeGgFx7aJTHEyjFZHwqT2i3SSp9kY3N2u3bZbMgoPQoos2Nk4GvHeXjrU9hEBPqMFiBFysKSeRzZTJSi48KLeL_21_1796759832",
+      "txHash": "4PKeGgFx7aJTHEyjFZHwqT2i3SSp9kY3N2u3bZbMgoPQoos2Nk4GvHeXjrU9hEBPqMFiBFysKSeRzZTJSi48KLeL",
+      "kind": "sell",
+      "volumeUsd": 30.897119867903708,
+      "timestamp": 1796759810000,
+      "priceUsd": 0.00010459524454314863
+    },
+    {
+      "id": "solana_479117759_QiEQ4MUMubWCXL76FRJMmMF32UXEedbiVQ5ZHz7jrxkkqe8wzhjhj3uXThFJgBwWYnKfLJNoYgEM7kBDc2DVEHK_10_1796759812",
+      "txHash": "QiEQ4MUMubWCXL76FRJMmMF32UXEedbiVQ5ZHz7jrxkkqe8wzhjhj3uXThFJgBwWYnKfLJNoYgEM7kBDc2DVEHK",
+      "kind": "sell",
+      "volumeUsd": 12.198116109148456,
+      "timestamp": 1796759810000,
+      "priceUsd": 0.0001041439877576368
+    },
+    {
+      "id": "solana_479117764_5fgtBSSbM4wV4MmrzNtQ779tnw6u17R9wbDJWSPgmEG9YgDD8yE2uAfRzwPngMTw6bXpzMs14oRDzgY21Z5BjBz9_40_1796759818",
+      "txHash": "5fgtBSSbM4wV4MmrzNtQ779tnw6u17R9wbDJWSPgmEG9YgDD8yE2uAfRzwPngMTw6bXpzMs14oRDzgY21Z5BjBz9",
+      "kind": "buy",
+      "volumeUsd": 6.0231209230691745,
+      "timestamp": 1796759811000,
+      "priceUsd": 0.00010861846523791907
+    },
+    {
+      "id": "solana_479117775_5CEdSU2RdagLPzMAdF3YgCsKkzgPJ6gRttSoqr5M4UPVyvJtG3pmeMa8KAptM2jbeP8sD69hTW5E3x7nCrXA1qQ2_90_1796759827",
+      "txHash": "5CEdSU2RdagLPzMAdF3YgCsKkzgPJ6gRttSoqr5M4UPVyvJtG3pmeMa8KAptM2jbeP8sD69hTW5E3x7nCrXA1qQ2",
+      "kind": "buy",
+      "volumeUsd": 3.100547287787279,
+      "timestamp": 1796759813000,
+      "priceUsd": 0.00010908735822132787
+    },
+    {
+      "id": "solana_479117775_2V8dE653GtLfZhuYigWntBwKv7GL97o6bUMecBQdTTFMk5mxqAtLNLKk3ZcPVGFxHPwBZBCMeHnfpeSq3J7MERiF_115_1796759827",
+      "txHash": "2V8dE653GtLfZhuYigWntBwKv7GL97o6bUMecBQdTTFMk5mxqAtLNLKk3ZcPVGFxHPwBZBCMeHnfpeSq3J7MERiF",
+      "kind": "buy",
+      "volumeUsd": 29.428514652001052,
+      "timestamp": 1796759813000,
+      "priceUsd": 0.00010888754608865459
+    },
+    {
+      "id": "solana_479117774_4hEnvuNQiCjJQkEbCKz1UV5FjydPFabRGxi1a9aYg82ozf23mVM8Ka58GENbnrUApsxKxy14ya7zLnb51ecKefam_90_1796759818",
+      "txHash": "4hEnvuNQiCjJQkEbCKz1UV5FjydPFabRGxi1a9aYg82ozf23mVM8Ka58GENbnrUApsxKxy14ya7zLnb51ecKefam",
+      "kind": "buy",
+      "volumeUsd": 3.1013442230350825,
+      "timestamp": 1796759813000,
+      "priceUsd": 0.00010871872355086004
+    },
+    {
+      "id": "solana_479117774_2T29AWGaqiF48eVzzB97L7ajF1wz23264Pr2Gj3TtQ6zY922U1jKmw6twnk6qJTzg3FzLAQFUuDzz1vsYEf61hey_90_1796759818",
+      "txHash": "2T29AWGaqiF48eVzzB97L7ajF1wz23264Pr2Gj3TtQ6zY922U1jKmw6twnk6qJTzg3FzLAQFUuDzz1vsYEf61hey",
+      "kind": "buy",
+      "volumeUsd": 3.1013442230350825,
+      "timestamp": 1796759813000,
+      "priceUsd": 0.00010868095173646322
+    },
+    {
+      "id": "solana_479117771_FxFCcMGpuVvqDPn8VxDMsdb4V5nisr5eMhnhTxR5N8yKn4MjHMb69zPSUw9cSLwANRw7Z1yEbffkLVhSwzZgngb_30_1796759819",
+      "txHash": "FxFCcMGpuVvqDPn8VxDMsdb4V5nisr5eMhnhTxR5N8yKn4MjHMb69zPSUw9cSLwANRw7Z1yEbffkLVhSwzZgngb",
+      "kind": "sell",
+      "volumeUsd": 1.2622400116943902,
+      "timestamp": 1796759813000,
+      "priceUsd": 0.00010423632118738445
+    },
+    {
+      "id": "solana_479117776_3zRS5m2DWqDJ9JvDUiqhEMRZijif3m17WZeYdYhRSbJukAe6PehZ8RvMRR7ubTrMC2zAAeZgEzeCwkWtCJc3fjBm_90_1796759820",
+      "txHash": "3zRS5m2DWqDJ9JvDUiqhEMRZijif3m17WZeYdYhRSbJukAe6PehZ8RvMRR7ubTrMC2zAAeZgEzeCwkWtCJc3fjBm",
+      "kind": "buy",
+      "volumeUsd": 3.1005882949357897,
+      "timestamp": 1796759814000,
+      "priceUsd": 0.00010912663834641635
+    },
+    {
+      "id": "solana_479117781_2M4rq6jyDHjmf2Z9U14VPYcqeXi5kAq1DsKMkVMvi7MWwuwMfnYq2NKnABCy3vKC9WNegZhFqJt7eBzsYtKDCVAK_11_1796759819",
+      "txHash": "2M4rq6jyDHjmf2Z9U14VPYcqeXi5kAq1DsKMkVMvi7MWwuwMfnYq2NKnABCy3vKC9WNegZhFqJt7eBzsYtKDCVAK",
+      "kind": "sell",
+      "volumeUsd": 11.165843021764575,
+      "timestamp": 1796759815000,
+      "priceUsd": 0.00010467551406809122
+    },
+    {
+      "id": "solana_479117789_4HhfPHkvqsyjstXBoe23BSu8555dkDfAhfnAjszwtgPy83125iqahbWwbs414sZFZWuQkkC36xPz1SwiaEjnBQLZ_11_1796759820",
+      "txHash": "4HhfPHkvqsyjstXBoe23BSu8555dkDfAhfnAjszwtgPy83125iqahbWwbs414sZFZWuQkkC36xPz1SwiaEjnBQLZ",
+      "kind": "sell",
+      "volumeUsd": 3.1189910088201946,
+      "timestamp": 1796759816000,
+      "priceUsd": 0.00010458824909419512
+    },
+    {
+      "id": "solana_479117803_33F2qhZDQxg7tTkVQcuhmTS338GcscrhEK7ELzfKei3Jp8B9v7KXzsSk5TLVcDu4xuf6bs17LmpdXQyNZksdSXRy_10_1796759834",
+      "txHash": "33F2qhZDQxg7tTkVQcuhmTS338GcscrhEK7ELzfKei3Jp8B9v7KXzsSk5TLVcDu4xuf6bs17LmpdXQyNZksdSXRy",
+      "kind": "sell",
+      "volumeUsd": 216.04319572335257,
+      "timestamp": 1796759819000,
+      "priceUsd": 0.0001033460659929242
+    },
+    {
+      "id": "solana_479117808_QQi2hL99JkgwQKu38A5aBDYq9CEs6wgudUrjXTfYMqPpGCPGn4j38sjBUhK44caah8ikrB4ZjpVxa5dK4WmmFjA_411_1796759838",
+      "txHash": "QQi2hL99JkgwQKu38A5aBDYq9CEs6wgudUrjXTfYMqPpGCPGn4j38sjBUhK44caah8ikrB4ZjpVxa5dK4WmmFjA",
+      "kind": "buy",
+      "volumeUsd": 8.720904819437548,
+      "timestamp": 1796759820000,
+      "priceUsd": 0.00010731961840746753
+    },
+    {
+      "id": "solana_479117808_3w6xNbPWejkUcrSKSUEVkN9z5fKibfyUUVQfra8wNJ8DN3orFYPJqMSYiNrQHvY8qX8GKiWeLsrcESz12kLLWqin_50_1796759838",
+      "txHash": "3w6xNbPWejkUcrSKSUEVkN9z5fKibfyUUVQfra8wNJ8DN3orFYPJqMSYiNrQHvY8qX8GKiWeLsrcESz12kLLWqin",
+      "kind": "buy",
+      "volumeUsd": 8.567433175296,
+      "timestamp": 1796759820000,
+      "priceUsd": 0.00010721507818743752
+    },
+    {
+      "id": "solana_479117808_34supgoecuiXPsnFffiCHgZFzPuwzbkQjRx2dGynupkdfjFeys9PcaCgSU3w5MatmxyDpeMszjh2XKVyxaJnz66Z_60_1796759838",
+      "txHash": "34supgoecuiXPsnFffiCHgZFzPuwzbkQjRx2dGynupkdfjFeys9PcaCgSU3w5MatmxyDpeMszjh2XKVyxaJnz66Z",
+      "kind": "buy",
+      "volumeUsd": 11.955872352657888,
+      "timestamp": 1796759820000,
+      "priceUsd": 0.0001074445521551064
+    },
+    {
+      "id": "solana_479117808_2vP9UBsQ9NS3TzukGUVcUdQ7kFcZ7unG8qXWytGANAYKstC5kpUjAZ81xRH3FjaFsHbr3RRy8BgfRLDGiMEAoEDT_60_1796759837",
+      "txHash": "2vP9UBsQ9NS3TzukGUVcUdQ7kFcZ7unG8qXWytGANAYKstC5kpUjAZ81xRH3FjaFsHbr3RRy8BgfRLDGiMEAoEDT",
+      "kind": "buy",
+      "volumeUsd": 12.862089148132004,
+      "timestamp": 1796759820000,
+      "priceUsd": 0.00010708532872824316
+    },
+    {
+      "id": "solana_479117807_5Q22uiLQLYaT1uG8cG4X5R2XfLHTddke6cWNnzaiZBsruiFhdvnuJ58mFAZTcz3XhcAeyHgivY5XfZVUN3HakDep_50_1796759827",
+      "txHash": "5Q22uiLQLYaT1uG8cG4X5R2XfLHTddke6cWNnzaiZBsruiFhdvnuJ58mFAZTcz3XhcAeyHgivY5XfZVUN3HakDep",
+      "kind": "buy",
+      "volumeUsd": 9.197701585561182,
+      "timestamp": 1796759820000,
+      "priceUsd": 0.00010625445325041932
+    },
+    {
+      "id": "solana_479117807_5P4bGchXRtWmikjEDJsw3YNrK8vDEAu45xWDJNeJaarv2dKszaYScJwovaaZoaRvEAtwTaPJgEg45vMk2X5zoVg3_60_1796759827",
+      "txHash": "5P4bGchXRtWmikjEDJsw3YNrK8vDEAu45xWDJNeJaarv2dKszaYScJwovaaZoaRvEAtwTaPJgEg45vMk2X5zoVg3",
+      "kind": "buy",
+      "volumeUsd": 9.203529339159083,
+      "timestamp": 1796759820000,
+      "priceUsd": 0.00010665947564696662
+    },
+    {
+      "id": "solana_479117807_4Y5oPjC49ZiW8KggMx8dVyj1qAJipWPr8WJ9h8BRXmAurMttJjHMQbBPrsJUUXvRpA9kueuSZY6WQXeKEXx9wxzE_60_1796759827",
+      "txHash": "4Y5oPjC49ZiW8KggMx8dVyj1qAJipWPr8WJ9h8BRXmAurMttJjHMQbBPrsJUUXvRpA9kueuSZY6WQXeKEXx9wxzE",
+      "kind": "buy",
+      "volumeUsd": 12.849210121012518,
+      "timestamp": 1796759820000,
+      "priceUsd": 0.00010601093141983547
+    },
+    {
+      "id": "solana_479117807_4UFmmQLsS2ieUermhH1hKfE3Rdq4ekhxiuypuXcBspmp3Z5E4DfxsddQk8g6oeDiiYVgH526MjbG28guV5id8tDf_50_1796759827",
+      "txHash": "4UFmmQLsS2ieUermhH1hKfE3Rdq4ekhxiuypuXcBspmp3Z5E4DfxsddQk8g6oeDiiYVgH526MjbG28guV5id8tDf",
+      "kind": "buy",
+      "volumeUsd": 8.932801641211833,
+      "timestamp": 1796759820000,
+      "priceUsd": 0.00010691331775746133
+    },
+    {
+      "id": "solana_479117807_4oobycFVBmguxV9g3kjWkepucqjmBca4K7X9PvXjRxutmQWw9yCermiYsLqNmu4pu9tLD3uV3Qh1jy7MVnZ3jGux_60_1796759827",
+      "txHash": "4oobycFVBmguxV9g3kjWkepucqjmBca4K7X9PvXjRxutmQWw9yCermiYsLqNmu4pu9tLD3uV3Qh1jy7MVnZ3jGux",
+      "kind": "buy",
+      "volumeUsd": 9.197701585561182,
+      "timestamp": 1796759820000,
+      "priceUsd": 0.00010614373989637465
+    },
+    {
+      "id": "solana_479117807_3Y1mqzYcx6J1KfVVSTbDzJrNgaxB2Tuv9XLJLpd9hhXDSi1QqZtcL2mywgfkYz1NrguQwzWALWfryppsMMuEabkC_60_1796759827",
+      "txHash": "3Y1mqzYcx6J1KfVVSTbDzJrNgaxB2Tuv9XLJLpd9hhXDSi1QqZtcL2mywgfkYz1NrguQwzWALWfryppsMMuEabkC",
+      "kind": "buy",
+      "volumeUsd": 3.028608013595428,
+      "timestamp": 1796759820000,
+      "priceUsd": 0.00010684140991919347
+    },
+    {
+      "id": "solana_479117807_3VbGciBYpYRZzS4XZwPzcFe55NVADGUBvydWjW5HrNJWmnC59bnVzVxDhoTbLSmELaFhJAo6AAePSjuTRa2HAv6j_60_1796759827",
+      "txHash": "3VbGciBYpYRZzS4XZwPzcFe55NVADGUBvydWjW5HrNJWmnC59bnVzVxDhoTbLSmELaFhJAo6AAePSjuTRa2HAv6j",
+      "kind": "buy",
+      "volumeUsd": 8.932801641211833,
+      "timestamp": 1796759820000,
+      "priceUsd": 0.00010676890667540476
+    },
+    {
+      "id": "solana_479117807_3i76Lh94NCFann8yeaWEtfCNQcgryfVkGUSab2zLgupQwWqp2LSDycHZ8JhEFop9zagyJ1jPquhqDVrjMdwFVxL2_60_1796759827",
+      "txHash": "3i76Lh94NCFann8yeaWEtfCNQcgryfVkGUSab2zLgupQwWqp2LSDycHZ8JhEFop9zagyJ1jPquhqDVrjMdwFVxL2",
+      "kind": "buy",
+      "volumeUsd": 9.203529339159083,
+      "timestamp": 1796759820000,
+      "priceUsd": 0.00010654848296011583
+    },
+    {
+      "id": "solana_479117807_2WooEB8YxA2sWpLu4SuyTiGZnhKkY15e15Be15ou2FoMpn2QE19T5pdeZyWur82gwDhHx2EsTeiKmRJLdzMs1m5K_60_1796759827",
+      "txHash": "2WooEB8YxA2sWpLu4SuyTiGZnhKkY15e15Be15ou2FoMpn2QE19T5pdeZyWur82gwDhHx2EsTeiKmRJLdzMs1m5K",
+      "kind": "buy",
+      "volumeUsd": 15.203390541458749,
+      "timestamp": 1796759820000,
+      "priceUsd": 0.0001064010803364777
+    },
+    {
+      "id": "solana_479117804_5NqXJSXFPhfp7gh3BRM8WoAwAfqaxfy5bgf3B7SRgySKqrgnVZoz8FZBJUJRSbAJruQwVerTnYATmndNQRoZAmdE_10_1796759833",
+      "txHash": "5NqXJSXFPhfp7gh3BRM8WoAwAfqaxfy5bgf3B7SRgySKqrgnVZoz8FZBJUJRSbAJruQwVerTnYATmndNQRoZAmdE",
+      "kind": "sell",
+      "volumeUsd": 30.55529203560113,
+      "timestamp": 1796759820000,
+      "priceUsd": 0.00010187696088293382
+    },
+    {
+      "id": "solana_479117811_37YDZTSdEbzyZXHt6QnSqbTV3k668yi5xdM998tQ2HYK954MRoBqsCPezsFG3gGNW4XDusqUuqZET16a9xb6Z7kY_60_1796759833",
+      "txHash": "37YDZTSdEbzyZXHt6QnSqbTV3k668yi5xdM998tQ2HYK954MRoBqsCPezsFG3gGNW4XDusqUuqZET16a9xb6Z7kY",
+      "kind": "buy",
+      "volumeUsd": 4.71729490883801,
+      "timestamp": 1796759821000,
+      "priceUsd": 0.00011233592607043609
+    },
+    {
+      "id": "solana_479117810_79EKMye9rh87mkYYvYvVGFgiN2UcEYt6b6qcJNwUC8eToF8vMS7sLmr9JYSxJC7hQcLLLXqNhPzo4HfjN1GHmzz_60_1796759839",
+      "txHash": "79EKMye9rh87mkYYvYvVGFgiN2UcEYt6b6qcJNwUC8eToF8vMS7sLmr9JYSxJC7hQcLLLXqNhPzo4HfjN1GHmzz",
+      "kind": "buy",
+      "volumeUsd": 97.81489178873592,
+      "timestamp": 1796759821000,
+      "priceUsd": 0.00011093018709508869
+    },
+    {
+      "id": "solana_479117810_3Shjbg7k4YKMijH6sddea37rS8wp4PE87GL9Pah4J1YFnvacEWKGv4LkamvEcHfppwqvv8eP3bG9ahgm7wFr1pck_60_1796759839",
+      "txHash": "3Shjbg7k4YKMijH6sddea37rS8wp4PE87GL9Pah4J1YFnvacEWKGv4LkamvEcHfppwqvv8eP3bG9ahgm7wFr1pck",
+      "kind": "buy",
+      "volumeUsd": 73.40114453121926,
+      "timestamp": 1796759821000,
+      "priceUsd": 0.00010988128821255472
+    },
+    {
+      "id": "solana_479117810_3rEdncqNh1cCBu9nz9rR6x1CbWxLHF77NqHBo1Uf1ms3fb5HNSuZYvSedn6SQJadatEexU5XUkE8umePZWMnqBok_60_1796759839",
+      "txHash": "3rEdncqNh1cCBu9nz9rR6x1CbWxLHF77NqHBo1Uf1ms3fb5HNSuZYvSedn6SQJadatEexU5XUkE8umePZWMnqBok",
+      "kind": "buy",
+      "volumeUsd": 74.80144270690946,
+      "timestamp": 1796759821000,
+      "priceUsd": 0.0001089758766744624
+    },
+    {
+      "id": "solana_479117810_2bwrgiAhNYuQRULW4Mx1exsPEJuzrCsivJnDksVWqjbq3c6DmkEt2qGRbgmAWuWxoQ19G6R15TkMoGB4Q8dJYBc3_60_1796759840",
+      "txHash": "2bwrgiAhNYuQRULW4Mx1exsPEJuzrCsivJnDksVWqjbq3c6DmkEt2qGRbgmAWuWxoQ19G6R15TkMoGB4Q8dJYBc3",
+      "kind": "buy",
+      "volumeUsd": 19.165729727003274,
+      "timestamp": 1796759821000,
+      "priceUsd": 0.0001116556928992179
+    },
+    {
+      "id": "solana_479117810_23Dou8SFA6YyLHGoEKzxPCAhuZ3XTUHdwPRuaBWaX5PRzcZNhhJ1XLw5dnC6b8i1HDQaTYyXCoPJsawka42DsBdE_60_1796759840",
+      "txHash": "23Dou8SFA6YyLHGoEKzxPCAhuZ3XTUHdwPRuaBWaX5PRzcZNhhJ1XLw5dnC6b8i1HDQaTYyXCoPJsawka42DsBdE",
+      "kind": "buy",
+      "volumeUsd": 44.880865636193086,
+      "timestamp": 1796759821000,
+      "priceUsd": 0.00011204971260767777
+    },
+    {
+      "id": "solana_479117809_X5NwMsBB5jBK1sT9iEnefn1F4Cd8uR9gb9WCjSShPVeJsRtw9ZEzfhX7Lky366Rx5NaA6h84e8FUHV9Rznoeas5_50_1796759833",
+      "txHash": "X5NwMsBB5jBK1sT9iEnefn1F4Cd8uR9gb9WCjSShPVeJsRtw9ZEzfhX7Lky366Rx5NaA6h84e8FUHV9Rznoeas5",
+      "kind": "buy",
+      "volumeUsd": 47.70561264676153,
+      "timestamp": 1796759821000,
+      "priceUsd": 0.00010820994956229458
+    },
+    {
+      "id": "solana_479117809_3ET1xN8JBs8hRHsiUdZAqt7D4KXrKnSm2kztmV6mvZLbACvTx3iSU5uYHUCpMMBRy6SrEnT9hTdHLkrCbxGygT8J_60_1796759833",
+      "txHash": "3ET1xN8JBs8hRHsiUdZAqt7D4KXrKnSm2kztmV6mvZLbACvTx3iSU5uYHUCpMMBRy6SrEnT9hTdHLkrCbxGygT8J",
+      "kind": "buy",
+      "volumeUsd": 38.60507319021717,
+      "timestamp": 1796759821000,
+      "priceUsd": 0.00010768674054138539
+    },
+    {
+      "id": "solana_479117817_644MwqXNzYJtLLeR8SPevzW5HeLUbxDiQyiKwrQEm8idRSkz39F8YZHpv5bJfDK8odf6rzHBme1ueP54hD15PUVq_9_1796759825",
+      "txHash": "644MwqXNzYJtLLeR8SPevzW5HeLUbxDiQyiKwrQEm8idRSkz39F8YZHpv5bJfDK8odf6rzHBme1ueP54hD15PUVq",
+      "kind": "buy",
+      "volumeUsd": 49.14267199436259,
+      "timestamp": 1796759822000,
+      "priceUsd": 0.00011268975952242967
+    },
+    {
+      "id": "solana_479117827_5bsnwobKVdbkVPf3F1x6Ff28AxuCvevh7DD1L8r1tF8GxPCC9FWVPg9fKh6XUSmbo7Vpf2Bj7yhjpbk5g8x7AAnf_25_1796759833",
+      "txHash": "5bsnwobKVdbkVPf3F1x6Ff28AxuCvevh7DD1L8r1tF8GxPCC9FWVPg9fKh6XUSmbo7Vpf2Bj7yhjpbk5g8x7AAnf",
+      "kind": "sell",
+      "volumeUsd": 1.8489218762502884,
+      "timestamp": 1796759824000,
+      "priceUsd": 0.00010839849504775611
+    },
+    {
+      "id": "solana_479117841_2afG6JMgv2RoodGfeX6bg6onuFkkxztiyDtFrxcBUqmMVJbTAfUrz1VheKpVT1W63xSV3AeXwPYfxuf3c935kVnr_15_1796759836",
+      "txHash": "2afG6JMgv2RoodGfeX6bg6onuFkkxztiyDtFrxcBUqmMVJbTAfUrz1VheKpVT1W63xSV3AeXwPYfxuf3c935kVnr",
+      "kind": "buy",
+      "volumeUsd": 3.595991404396972,
+      "timestamp": 1796759827000,
+      "priceUsd": 0.00011299100669602091
+    },
+    {
+      "id": "solana_479117851_5i5Mnc9TXDzupuuD8dcrX14HyQaDeYNzonNRy2Cfd4ZpvSNnFKxr11nqeipcZN3PnnaGG7fQbr7bETQHeEMAdbX5_5_1796759833",
+      "txHash": "5i5Mnc9TXDzupuuD8dcrX14HyQaDeYNzonNRy2Cfd4ZpvSNnFKxr11nqeipcZN3PnnaGG7fQbr7bETQHeEMAdbX5",
+      "kind": "sell",
+      "volumeUsd": 15.753051338167063,
+      "timestamp": 1796759829000,
+      "priceUsd": 0.00010833049178530396
+    },
+    {
+      "id": "solana_479117856_BSUrAZPsT9timuynNnLJQWPfaE5zh5JCmcwTpnmcr42oDL11VjnyPutAVdGRuJNLspt2Q8CakQdpiAFewo8Zqci_19_1796759841",
+      "txHash": "BSUrAZPsT9timuynNnLJQWPfaE5zh5JCmcwTpnmcr42oDL11VjnyPutAVdGRuJNLspt2Q8CakQdpiAFewo8Zqci",
+      "kind": "buy",
+      "volumeUsd": 24.53572132955957,
+      "timestamp": 1796759830000,
+      "priceUsd": 0.00011311430112847581
+    },
+    {
+      "id": "solana_479117854_3nSf4VQXMhSYBgTzfN5CChuxAjdbVNfG4bZik6aZw52eKjubxHL7AcqcLuBjM6zXrex3U9jnZDLbWxbiGq7QWprS_13_1796759840",
+      "txHash": "3nSf4VQXMhSYBgTzfN5CChuxAjdbVNfG4bZik6aZw52eKjubxHL7AcqcLuBjM6zXrex3U9jnZDLbWxbiGq7QWprS",
+      "kind": "buy",
+      "volumeUsd": 14.15838137398942,
+      "timestamp": 1796759830000,
+      "priceUsd": 0.00011287469933617566
+    },
+    {
+      "id": "solana_479117862_28iUthVbYhUssZPMKckgnFEUEDRo9LAkBtnALGaqPKLQG64zBkh2BrzXuFN9qDPDeX7KRtUED87t4WAtJ94131LG_17_1796759839",
+      "txHash": "28iUthVbYhUssZPMKckgnFEUEDRo9LAkBtnALGaqPKLQG64zBkh2BrzXuFN9qDPDeX7KRtUED87t4WAtJ94131LG",
+      "kind": "buy",
+      "volumeUsd": 9.814686468026881,
+      "timestamp": 1796759831000,
+      "priceUsd": 0.00011315705798453325
+    },
+    {
+      "id": "solana_479117860_dc5mytCLHodnZ8bNZGv3dsrkB2UnGNkXuB9XJvLfbzV94uuuR4d8MXo7hy1g5MkJLXDfYKq5wiZhqNKTSreAZz6_1_1796759840",
+      "txHash": "dc5mytCLHodnZ8bNZGv3dsrkB2UnGNkXuB9XJvLfbzV94uuuR4d8MXo7hy1g5MkJLXDfYKq5wiZhqNKTSreAZz6",
+      "kind": "sell",
+      "volumeUsd": 13.509788805538856,
+      "timestamp": 1796759831000,
+      "priceUsd": 0.0001085912872804581
+    },
+    {
+      "id": "solana_479117863_4rGxJ76NMqqxYfWCE1F1dNCduB7mt9Yowx8oAAiQv3nihzHtiAL7AWoXAoLvkXfwFzTkuTvdc1MmVz4qeYr4HfTw_19_1796759840",
+      "txHash": "4rGxJ76NMqqxYfWCE1F1dNCduB7mt9Yowx8oAAiQv3nihzHtiAL7AWoXAoLvkXfwFzTkuTvdc1MmVz4qeYr4HfTw",
+      "kind": "buy",
+      "volumeUsd": 11.325582543323819,
+      "timestamp": 1796759832000,
+      "priceUsd": 0.00011328832749187294
+    },
+    {
+      "id": "solana_479117875_5kp1GsDissr8nyhLLNsrcQvt45S44k19cXBBDGsVkdZ4en9F2oVjGjTjXU2hBg8VLtMf55c2KfNB45ciGbnxSjtV_213_1796759838",
+      "txHash": "5kp1GsDissr8nyhLLNsrcQvt45S44k19cXBBDGsVkdZ4en9F2oVjGjTjXU2hBg8VLtMf55c2KfNB45ciGbnxSjtV",
+      "kind": "buy",
+      "volumeUsd": 3.240499479419225,
+      "timestamp": 1796759834000,
+      "priceUsd": 0.00011337931527549034
+    },
+    {
+      "id": "solana_479117896_57MdceoKjdWoq9NMe23Gwm3AxtsaGMviAxkg5gwqP86Y4ayevxUAsxM5tEMfsi6pziDPwpPudyzQbNF7rg1qWmJz_19_1796759845",
+      "txHash": "57MdceoKjdWoq9NMe23Gwm3AxtsaGMviAxkg5gwqP86Y4ayevxUAsxM5tEMfsi6pziDPwpPudyzQbNF7rg1qWmJz",
+      "kind": "buy",
+      "volumeUsd": 49.138415720986316,
+      "timestamp": 1796759839000,
+      "priceUsd": 0.00011372452241902148
+    },
+    {
+      "id": "solana_479117912_s7JthEvjy1YerjUK2UytAm9GtizamTdUWSeGVFDvZR2jE8uGnmtXmanQPBYphJDVaDPtiywrdvPz34LVsqBxx3V_14_1796759848",
+      "txHash": "s7JthEvjy1YerjUK2UytAm9GtizamTdUWSeGVFDvZR2jE8uGnmtXmanQPBYphJDVaDPtiywrdvPz34LVsqBxx3V",
+      "kind": "buy",
+      "volumeUsd": 110.24056941687844,
+      "timestamp": 1796759842000,
+      "priceUsd": 0.00011471173881535244
+    },
+    {
+      "id": "solana_479117920_3RqZGLmAb81FAPyHhJc2F1nk2eamCQMdiyfVqv6fMC8TACNzFMNx5tR1p9kikvVudns5S8Gt5gewWRQdw4HTGoSq_31_1796759850",
+      "txHash": "3RqZGLmAb81FAPyHhJc2F1nk2eamCQMdiyfVqv6fMC8TACNzFMNx5tR1p9kikvVudns5S8Gt5gewWRQdw4HTGoSq",
+      "kind": "sell",
+      "volumeUsd": 0.9901953689481728,
+      "timestamp": 1796759843000,
+      "priceUsd": 0.00011165781560124768
+    },
+    {
+      "id": "solana_479117919_4EgifaNS2RM2TBU41YcQ5iFUWvVteRZ4osdpdfehx9RdVgkMNH219689zkvavSRAHgge9GJRyXf4g9M4kECVy4Bv_50_1796759849",
+      "txHash": "4EgifaNS2RM2TBU41YcQ5iFUWvVteRZ4osdpdfehx9RdVgkMNH219689zkvavSRAHgge9GJRyXf4g9M4kECVy4Bv",
+      "kind": "buy",
+      "volumeUsd": 59.62848795291412,
+      "timestamp": 1796759843000,
+      "priceUsd": 0.00011600689900169023
+    },
+    {
+      "id": "solana_479117918_go292g8xz3ofACiBQkvDkAwP9rchkxsqcUA11vZ54MvSFfZfV6iYfg4tjHsn5sdUDZt1D9MQpf6L1ehzE3Ehx2A_52_1796759850",
+      "txHash": "go292g8xz3ofACiBQkvDkAwP9rchkxsqcUA11vZ54MvSFfZfV6iYfg4tjHsn5sdUDZt1D9MQpf6L1ehzE3Ehx2A",
+      "kind": "buy",
+      "volumeUsd": 17.987927199129093,
+      "timestamp": 1796759843000,
+      "priceUsd": 0.00011552183862010093
+    },
+    {
+      "id": "solana_479117924_5woTN4U7onpuZ84RtfdEUSbPV9j5hcrbP7e2ouhbHLw1ykR1nvkDHJwhSM914YFjBT3UmD7gjYUNqDfhTMc6yrQ2_38_1796759849",
+      "txHash": "5woTN4U7onpuZ84RtfdEUSbPV9j5hcrbP7e2ouhbHLw1ykR1nvkDHJwhSM914YFjBT3UmD7gjYUNqDfhTMc6yrQ2",
+      "kind": "buy",
+      "volumeUsd": 2.393678859668585,
+      "timestamp": 1796759844000,
+      "priceUsd": 0.0001164478326204004
+    },
+    {
+      "id": "solana_479117924_3k2cmKzU7opiM6iQgz6H7KiRqMWzTJwnYxHiPAtQXv6QY3crwDZoTSPEAAv8xHfidwBsWAtQsQgJghVY6cvCsPvD_15_1796759849",
+      "txHash": "3k2cmKzU7opiM6iQgz6H7KiRqMWzTJwnYxHiPAtQXv6QY3crwDZoTSPEAAv8xHfidwBsWAtQsQgJghVY6cvCsPvD",
+      "kind": "buy",
+      "volumeUsd": 4.760728238925358,
+      "timestamp": 1796759844000,
+      "priceUsd": 0.00011640263590698968
+    },
+    {
+      "id": "solana_479117939_279aVamxdSoHYQCVciWVnubeKLmx9wK9b7K2UqhPPT316goAfQyaGoZyTcaLMhU1CTvAPYQbndDaXLMH9S9PSfYi_520_1796759858",
+      "txHash": "279aVamxdSoHYQCVciWVnubeKLmx9wK9b7K2UqhPPT316goAfQyaGoZyTcaLMhU1CTvAPYQbndDaXLMH9S9PSfYi",
+      "kind": "buy",
+      "volumeUsd": 68.77105705187077,
+      "timestamp": 1796759847000,
+      "priceUsd": 0.00011706898714356231
+    },
+    {
+      "id": "solana_479117936_2EMnt6AsHucYhGidB2RG8F85LuWPbMHGSZdwE5uPJ7PLbt9N9ka5xS5vgJqWFUxtVwGzmpG697vhwyU7RAHaMpm4_110_1796759852",
+      "txHash": "2EMnt6AsHucYhGidB2RG8F85LuWPbMHGSZdwE5uPJ7PLbt9N9ka5xS5vgJqWFUxtVwGzmpG697vhwyU7RAHaMpm4",
+      "kind": "buy",
+      "volumeUsd": 1.90240247821843,
+      "timestamp": 1796759847000,
+      "priceUsd": 0.0001166271766309433
+    },
+    {
+      "id": "solana_479117935_2Pcgt4vEiUw4jveUWsa9oJLejhj2BNoZ36owYw9yKiyMBiD1VR4Yxuzo21yMXBY4FaYfiNQ3rLSoVz6bgLaS25uX_65_1796759851",
+      "txHash": "2Pcgt4vEiUw4jveUWsa9oJLejhj2BNoZ36owYw9yKiyMBiD1VR4Yxuzo21yMXBY4FaYfiNQ3rLSoVz6bgLaS25uX",
+      "kind": "buy",
+      "volumeUsd": 13.98887409773707,
+      "timestamp": 1796759847000,
+      "priceUsd": 0.00011655268746569019
+    },
+    {
+      "id": "solana_479117943_4FGwf4jNffc4jYpm5QGs9ohq2dpkBj95rATvPdjU1Wmg6NtGGeEemTnoxVGJnC7jXkF4MS76mdCR2zjr1qU5d4ps_65_1796759861",
+      "txHash": "4FGwf4jNffc4jYpm5QGs9ohq2dpkBj95rATvPdjU1Wmg6NtGGeEemTnoxVGJnC7jXkF4MS76mdCR2zjr1qU5d4ps",
+      "kind": "buy",
+      "volumeUsd": 1.640610289207932,
+      "timestamp": 1796759848000,
+      "priceUsd": 0.00011754059267087179
+    },
+    {
+      "id": "solana_479117946_2SC1VhaArsHVmmeyik3ZfnsAUacEtoM7FM4Mq97oi5U1cDDJcn4R1zpbbcfg5cT8jTQ57i6sRBkJoDRZ1fP2wkri_15_1796759855",
+      "txHash": "2SC1VhaArsHVmmeyik3ZfnsAUacEtoM7FM4Mq97oi5U1cDDJcn4R1zpbbcfg5cT8jTQ57i6sRBkJoDRZ1fP2wkri",
+      "kind": "buy",
+      "volumeUsd": 24.75547026962115,
+      "timestamp": 1796759849000,
+      "priceUsd": 0.00011770674973796237
+    },
+    {
+      "id": "solana_479117951_2um6jS8cJPBgpCxRo9xamJn7nnkQHcbmUTFxQLTkeqRrcKxCKfqKm14LMAwxvUiUczWyG6sUxCcmTrdjBgyfzc5h_30_1796759857",
+      "txHash": "2um6jS8cJPBgpCxRo9xamJn7nnkQHcbmUTFxQLTkeqRrcKxCKfqKm14LMAwxvUiUczWyG6sUxCcmTrdjBgyfzc5h",
+      "kind": "sell",
+      "volumeUsd": 2.909254405948737,
+      "timestamp": 1796759850000,
+      "priceUsd": 0.00011306496575039328
+    },
+    {
+      "id": "solana_479117956_5N5QcLzroGe5PDVfiR5qkpAXJRHU14PnDyVSB1bvFAL83jWXCBjWj28NCTV9iaZZzUdBRVqFDgVZRMCp6Z3xKSxN_30_1796759854",
+      "txHash": "5N5QcLzroGe5PDVfiR5qkpAXJRHU14PnDyVSB1bvFAL83jWXCBjWj28NCTV9iaZZzUdBRVqFDgVZRMCp6Z3xKSxN",
+      "kind": "buy",
+      "volumeUsd": 15.057430744833198,
+      "timestamp": 1796759851000,
+      "priceUsd": 0.00011792166023223868
+    },
+    {
+      "id": "solana_479117992_4PTihyJfDBFtj4BCvZULpDXRXKtVK3de5eWrWc7bEt1iFmqYvULGmCzEYqZUUQqzuqWSSbbT2eoGGbvM7F2Spxrb_10_1796759862",
+      "txHash": "4PTihyJfDBFtj4BCvZULpDXRXKtVK3de5eWrWc7bEt1iFmqYvULGmCzEYqZUUQqzuqWSSbbT2eoGGbvM7F2Spxrb",
+      "kind": "sell",
+      "volumeUsd": 0.08379195446573552,
+      "timestamp": 1796759858000,
+      "priceUsd": 0.000113230801734951
+    },
+    {
+      "id": "solana_479117993_4UP6vQmBfvor7vhTJRK2C92fPMB2WGDXuKcK5N3NmrKitcEe5gUBznJWwmnkekvyNH7FCkaqC2Cmxt5Xzi8fDYKv_15_1796759861",
+      "txHash": "4UP6vQmBfvor7vhTJRK2C92fPMB2WGDXuKcK5N3NmrKitcEe5gUBznJWwmnkekvyNH7FCkaqC2Cmxt5Xzi8fDYKv",
+      "kind": "buy",
+      "volumeUsd": 49.137196784478434,
+      "timestamp": 1796759859000,
+      "priceUsd": 0.00011832729814937221
+    },
+    {
+      "id": "solana_479118001_5oYwR66GYUVvGtHACQjSj5xv9ytWpe88tHufsgpQg9y4LqMkZKmQBaEJGkZBuLLHgGNzcqUzE7ho5AaTT4ffADEV_60_1796759864",
+      "txHash": "5oYwR66GYUVvGtHACQjSj5xv9ytWpe88tHufsgpQg9y4LqMkZKmQBaEJGkZBuLLHgGNzcqUzE7ho5AaTT4ffADEV",
+      "kind": "buy",
+      "volumeUsd": 0.9834196550858,
+      "timestamp": 1796759860000,
+      "priceUsd": 0.00011865039545414165
+    },
+    {
+      "id": "solana_479118004_3tnAgoENcJxH8wRZUGdFBKJXbSjaEXN75G64A8HnCbz7a7fDiJrq4ktn831aGh29ovem4kBpbhCiDvfTe8v2eg6j_11_1796759865",
+      "txHash": "3tnAgoENcJxH8wRZUGdFBKJXbSjaEXN75G64A8HnCbz7a7fDiJrq4ktn831aGh29ovem4kBpbhCiDvfTe8v2eg6j",
+      "kind": "sell",
+      "volumeUsd": 2.1154470180823384,
+      "timestamp": 1796759861000,
+      "priceUsd": 0.00011379932876198473
+    },
+    {
+      "id": "solana_479118018_3bXiiUnS4rNSciAaTLxK3xbqnuKWZgAgbkE4wqHCMd8vN4kzp9RgXYY9dBhcTfPaQwreTFRLSEEo41LtnZWkYzXM_13_1796759868",
+      "txHash": "3bXiiUnS4rNSciAaTLxK3xbqnuKWZgAgbkE4wqHCMd8vN4kzp9RgXYY9dBhcTfPaQwreTFRLSEEo41LtnZWkYzXM",
+      "kind": "sell",
+      "volumeUsd": 1.8103943906797404,
+      "timestamp": 1796759864000,
+      "priceUsd": 0.0001137701744612688
+    },
+    {
+      "id": "solana_479118025_3A9jeBu81UNhmqSJuM2EVwrwZW6g27qSLfEdfjB1oBXBwmVvSbJoK1spGGrN9ojVeQySdW8qchkz2xEo89deWw86_30_1796759869",
+      "txHash": "3A9jeBu81UNhmqSJuM2EVwrwZW6g27qSLfEdfjB1oBXBwmVvSbJoK1spGGrN9ojVeQySdW8qchkz2xEo89deWw86",
+      "kind": "sell",
+      "volumeUsd": 9.887821107913494,
+      "timestamp": 1796759865000,
+      "priceUsd": 0.0001142269093953434
+    },
+    {
+      "id": "solana_479118022_4fwV6GfcBmfksMxzY1qfu2Q2Wj6oRbAqVt3WkRhszpoweJbGoMZwNa72fm8UigyPqCP7cQs6jz8LHrwWq9PTyA8F_9_1796759868",
+      "txHash": "4fwV6GfcBmfksMxzY1qfu2Q2Wj6oRbAqVt3WkRhszpoweJbGoMZwNa72fm8UigyPqCP7cQs6jz8LHrwWq9PTyA8F",
+      "kind": "buy",
+      "volumeUsd": 43.539248965749174,
+      "timestamp": 1796759865000,
+      "priceUsd": 0.0001188430078938591
+    },
+    {
+      "id": "solana_479118026_6qaNZK7J9eQwaQBoQ1EmgMNJHEheAAqV9QRsrcaL2YBZKwbJy7cwfRVDEz7ibgeVutpC6nJucEu2bdfiiLj8WjU_50_1796759867",
+      "txHash": "6qaNZK7J9eQwaQBoQ1EmgMNJHEheAAqV9QRsrcaL2YBZKwbJy7cwfRVDEz7ibgeVutpC6nJucEu2bdfiiLj8WjU",
+      "kind": "buy",
+      "volumeUsd": 3.5946873802953547,
+      "timestamp": 1796759866000,
+      "priceUsd": 0.00011888874496531649
+    },
+    {
+      "id": "solana_479118026_2gyn2D6r72BTevWn2TQGPMsHTL8kNSfoduokxPsQMDmigt95pnTDikUxjGL6sCaZHELRXuWk5dn36AhBtSmBk6SR_30_1796759867",
+      "txHash": "2gyn2D6r72BTevWn2TQGPMsHTL8kNSfoduokxPsQMDmigt95pnTDikUxjGL6sCaZHELRXuWk5dn36AhBtSmBk6SR",
+      "kind": "sell",
+      "volumeUsd": 9.846047917641608,
+      "timestamp": 1796759866000,
+      "priceUsd": 0.00011410560768490086
+    },
+    {
+      "id": "solana_479118034_2TKBdjkXCprzhQ8jfbuqocK8moGgfmk6HNRkff6GCcYbSUGEMxZBSnwxDwpyJGLLEsiGWsWeniJFzhBCUntmTmQr_15_1796759870",
+      "txHash": "2TKBdjkXCprzhQ8jfbuqocK8moGgfmk6HNRkff6GCcYbSUGEMxZBSnwxDwpyJGLLEsiGWsWeniJFzhBCUntmTmQr",
+      "kind": "buy",
+      "volumeUsd": 86.74548135652807,
+      "timestamp": 1796759867000,
+      "priceUsd": 0.00011945649037120304
+    },
+    {
+      "id": "solana_479118037_326KjFTup1Dm2mJskmGAgj7y5t5WDDCBoCsRcqw4ggnCgFoyt4FZF3GRyXUHCwvmZzGVCDTYtyj9kikhJ58KfheS_11_1796759870",
+      "txHash": "326KjFTup1Dm2mJskmGAgj7y5t5WDDCBoCsRcqw4ggnCgFoyt4FZF3GRyXUHCwvmZzGVCDTYtyj9kikhJ58KfheS",
+      "kind": "sell",
+      "volumeUsd": 4.312303602721936,
+      "timestamp": 1796759868000,
+      "priceUsd": 0.00011512016725413876
+    },
+    {
+      "id": "solana_479118044_3kStosu4oLhJhDJPfJKopJi5qMTdFsmwzVEjhrCJ1BpoooLRLAfMuPZqbPoMcapYq9yPHHCAKwjk9PrHoCtiGkir_40_1796759871",
+      "txHash": "3kStosu4oLhJhDJPfJKopJi5qMTdFsmwzVEjhrCJ1BpoooLRLAfMuPZqbPoMcapYq9yPHHCAKwjk9PrHoCtiGkir",
+      "kind": "buy",
+      "volumeUsd": 15.055943838977269,
+      "timestamp": 1796759869000,
+      "priceUsd": 0.00011990719463622066
+    },
+    {
+      "id": "solana_479118043_rHbgr8Lt31caQcXUFPJ8fhGShk2i2sFapvYXJvDGSMqjRsZy7Q8ANoZRr2mkDVJPqAzUsa5NdaiejzDsXa8FLjS_10_1796759872",
+      "txHash": "rHbgr8Lt31caQcXUFPJ8fhGShk2i2sFapvYXJvDGSMqjRsZy7Q8ANoZRr2mkDVJPqAzUsa5NdaiejzDsXa8FLjS",
+      "kind": "sell",
+      "volumeUsd": 71.63936939386386,
+      "timestamp": 1796759869000,
+      "priceUsd": 0.00011540343377301702
+    },
+    {
+      "id": "solana_479118040_5EVCsSyTaQPgSqN16DuBHTgMbQnd43akm7NT9zpMyq92KyYucUgD6CNuqxBahoBEZskcL6RsMLJSa8s8RQANDDkH_111_1796759871",
+      "txHash": "5EVCsSyTaQPgSqN16DuBHTgMbQnd43akm7NT9zpMyq92KyYucUgD6CNuqxBahoBEZskcL6RsMLJSa8s8RQANDDkH",
+      "kind": "buy",
+      "volumeUsd": 59.60808471919326,
+      "timestamp": 1796759869000,
+      "priceUsd": 0.00012033586078259919
+    },
+    {
+      "id": "solana_479118047_37bbmPYW4JdKkVAYMMDXEvYx48aXo9rRaLRMYdNnsFYB6knVDmSZsR4kXNV3qWo4C7soYZatk3oWBdRzY5tJoYmM_40_1796759872",
+      "txHash": "37bbmPYW4JdKkVAYMMDXEvYx48aXo9rRaLRMYdNnsFYB6knVDmSZsR4kXNV3qWo4C7soYZatk3oWBdRzY5tJoYmM",
+      "kind": "sell",
+      "volumeUsd": 2.669593198670571,
+      "timestamp": 1796759870000,
+      "priceUsd": 0.00011512463360226078
+    },
+    {
+      "id": "solana_479118093_4Las29YtprdzyyP2PjrisLKVgBkkQ4RCYyWmXEwjAnKasViQV79bhEdgPaKbKBGpqMGqtvFaGbrNPRZk4iysiy9K_11_1796759894",
+      "txHash": "4Las29YtprdzyyP2PjrisLKVgBkkQ4RCYyWmXEwjAnKasViQV79bhEdgPaKbKBGpqMGqtvFaGbrNPRZk4iysiy9K",
+      "kind": "sell",
+      "volumeUsd": 9.974713063313217,
+      "timestamp": 1796759879000,
+      "priceUsd": 0.00011500206228302757
+    },
+    {
+      "id": "solana_479118095_3bi1WfF7fUzG89QWtonLbBuYLQmUCBg9jAFmhMTmgebhnZ4gvwFTmaNxKYspBjWiLFCcDEBnSUE7XxNtmv6V6Mrx_0_1796759892",
+      "txHash": "3bi1WfF7fUzG89QWtonLbBuYLQmUCBg9jAFmhMTmgebhnZ4gvwFTmaNxKYspBjWiLFCcDEBnSUE7XxNtmv6V6Mrx",
+      "kind": "sell",
+      "volumeUsd": 22.74675953642732,
+      "timestamp": 1796759880000,
+      "priceUsd": 0.00011479890558333593
+    },
+    {
+      "id": "solana_479118105_wnLBk8ztwPZjheDNHSagre6FJyXUiEfB3usF17FEzsUZim9unTHPJ52VwsA99wgvBEhNMKf5M9CxXxNxrBP2ZcG_11_1796759890",
+      "txHash": "wnLBk8ztwPZjheDNHSagre6FJyXUiEfB3usF17FEzsUZim9unTHPJ52VwsA99wgvBEhNMKf5M9CxXxNxrBP2ZcG",
+      "kind": "sell",
+      "volumeUsd": 30.951014610785396,
+      "timestamp": 1796759882000,
+      "priceUsd": 0.00011452090157371755
+    }
+  ],
+  "clip": {
+    "fromMs": -180000,
+    "toMs": 90000,
+    "note": "Trimmed from a 5.4-minute recording so the replay starts with normal trading."
+  }
+}
