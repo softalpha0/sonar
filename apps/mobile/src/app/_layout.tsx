@@ -4,11 +4,13 @@ import Ionicons from '@expo/vector-icons/Ionicons'
 import { Tabs } from 'expo-router/js-tabs'
 import { AppProviders } from '@/features/core/data-access/app-providers'
 import { useTheme } from '@/features/shell/data-access/use-theme'
+import { WakeAlarmGate } from '@/features/wake/wake-alarm-gate'
 
 export default function Layout() {
   return (
     <AppProviders>
       <AppTabs />
+      <WakeAlarmGate />
     </AppProviders>
   )
 }
@@ -66,6 +68,7 @@ function AppTabs() {
           title: 'Tools',
         }}
       />
+      <Tabs.Screen name="alarm" options={{ href: null, tabBarStyle: { display: 'none' }, title: 'Alarm' }} />
       <Tabs.Screen
         name="settings"
         options={{
