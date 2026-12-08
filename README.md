@@ -104,6 +104,7 @@ _Listed honestly as they come up._
 ## Build log
 
 - **8 Dec 2026** — Monorepo set up: npm workspaces, TypeScript strict, ESLint, Prettier, Vitest, CI.
+- **8 Dec 2026** — Mobile app scaffolded with `npx solana-mobile@latest create mobile --template expo-kit-wallet` (Expo SDK 58, React Native 0.88, @solana/kit, MWA). Renamed to Sonar (`com.softalpha.sonar`, dark theme). Not built yet: needs a device.
 
 ## Credits
 
