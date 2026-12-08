@@ -1,5 +1,7 @@
 import type {
   HotResponse,
+  JupiterQuote,
+  JupiterSwapTx,
   LiquidityResponse,
   OhlcvResponse,
   SearchResponse,
@@ -80,4 +82,11 @@ export const proxy = {
   liquidity: (pool: string) => proxyFetch<LiquidityResponse>(`/pool/${pool}/liquidity`),
   ohlcv: (pool: string, token: string) =>
     proxyFetch<OhlcvResponse>(`/pool/${pool}/ohlcv${q({ token, timeframe: 'minute' })}`),
+  swapQuote: (p: { inputMint: string; outputMint: string; amount: string; slippageBps: number }) =>
+    proxyFetch<JupiterQuote>(`/swap/quote${q(p)}`),
+  swapTx: (quoteResponse: JupiterQuote, userPublicKey: string) =>
+    proxyFetch<JupiterSwapTx>('/swap/tx', {
+      method: 'POST',
+      body: JSON.stringify({ quoteResponse, userPublicKey }),
+    }),
 }
