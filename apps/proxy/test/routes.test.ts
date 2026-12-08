@@ -179,6 +179,7 @@ describe('GET /hot', () => {
     const q = calls[0]!.url.searchParams;
     expect(q.get('networks')).toBe('solana');
     expect(q.get('checks')).toBe('no_honeypot');
+    expect(q.get('include_unknown_honeypot_tokens')).toBe('true');
     expect(q.get('sort')).toBe('h1_trending');
     expect(body.pools[0]).toEqual({
       address: fx.MAIN_POOL,
@@ -189,6 +190,69 @@ describe('GET /hot', () => {
       priceChangeH1Pct: 2.91,
       volumeH1Usd: 1203877.4,
     });
+  });
+});
+
+describe('GET /hot filtering', () => {
+  const pool = (address: string, mint: string, reserve: number, volH1: number) => ({
+    id: `solana_${address}`,
+    type: 'pool',
+    attributes: {
+      address,
+      name: `${mint} / SOL`,
+      reserve_in_usd: String(reserve),
+      base_token_price_usd: '1',
+      price_change_percentage: { h1: '1' },
+      volume_usd: { h1: String(volH1) },
+    },
+    relationships: { base_token: { data: { id: `solana_${mint}`, type: 'token' } } },
+  });
+  const megafilterPages = (pages: Record<string, unknown[]>) => (url: URL) =>
+    url.pathname.endsWith('/onchain/pools/megafilter')
+      ? new Response(JSON.stringify({ data: pages[url.searchParams.get('page')!] ?? [] }))
+      : undefined;
+
+  it('sends server-side reserve and volume minimums', async () => {
+    const { calls } = mockFetch();
+    await get('/hot');
+    const q = calls[0]!.url.searchParams;
+    expect(q.get('reserve_in_usd_min')).toBe('50000');
+    expect(q.get('h24_volume_usd_min')).toBe('5000');
+  });
+
+  it('keeps the deepest pool per token and drops dead pools', async () => {
+    const page1 = [
+      pool('P1', 'STONK', 80_000, 9_000),
+      pool('P2', 'STONK', 400_000, 20_000), // same token, deeper: wins
+      pool('P3', 'THIN', 20_000, 50_000), // reserve too low
+      pool('P4', 'QUIET', 900_000, 1_000), // 1h volume too low
+      pool('P5', 'GOOD', 60_000, 6_000),
+      ...Array.from({ length: 9 }, (_, i) => pool(`F${i}`, `FILL${i}`, 100_000, 10_000)),
+    ];
+    const { calls } = mockFetch(megafilterPages({ '1': page1 }));
+    const { body } = await get('/hot');
+    const pools = body.pools as { address: string; mint: string }[];
+    expect(pools).toHaveLength(10);
+    // STONK keeps its first trending position but uses the deeper pool.
+    expect(pools[0]).toMatchObject({ address: 'P2', mint: 'STONK' });
+    expect(pools.filter((p) => p.mint === 'STONK')).toHaveLength(1);
+    expect(pools.map((p) => p.mint)).not.toContain('THIN');
+    expect(pools.map((p) => p.mint)).not.toContain('QUIET');
+    expect(pools[1]!.mint).toBe('GOOD');
+    // 10 survivors on page 1, so page 2 is never fetched.
+    expect(calls).toHaveLength(1);
+  });
+
+  it('fetches page 2 when fewer than 10 pools survive page 1', async () => {
+    const { calls } = mockFetch(
+      megafilterPages({
+        '1': [pool('A', 'AAA', 100_000, 10_000), pool('B', 'BBB', 10, 10)],
+        '2': [pool('C', 'CCC', 100_000, 10_000), pool('A2', 'AAA', 50_000, 5_000)],
+      }),
+    );
+    const { body } = await get('/hot');
+    expect(calls.map((c) => c.url.searchParams.get('page'))).toEqual(['1', '2']);
+    expect((body.pools as { address: string }[]).map((p) => p.address)).toEqual(['A', 'C']);
   });
 });
 

@@ -227,6 +227,8 @@ sonar/
 - **8 Dec 2026** â€” Mobile app scaffolded with `npx solana-mobile@latest create mobile --template expo-kit-wallet` (Expo SDK 58, React Native 0.88, @solana/kit, MWA). Renamed to Sonar (`com.softalpha.sonar`, dark theme). Not built yet: needs a device.
 - **8 Dec 2026** â€” `packages/shared`: the Sonar engine (AGENTS.md section 6) with 72 passing tests.
 - **8 Dec 2026** â€” `apps/proxy`: every route from AGENTS.md section 5.3, alerts in KV, cron, Expo push. 33 passing tests. `wrangler deploy --dry-run` bundles it (87 KB); not deployed.
+- **8 Dec 2026** — Proxy tested live with `wrangler dev` and a real key: `/health`, `/token/:mint`, `/token/:mint/report`, `/pool/:address/trades`, `/pool/:address/liquidity` and `/fx/sol-ngn` all return live CoinGecko data.
+- **8 Dec 2026** — Fixed `/hot` returning no pools. Megafilter's `no_honeypot` check dropped every token whose honeypot status is "unknown" (most Solana tokens); now sends `include_unknown_honeypot_tokens=true`. `/hot` also drops pools under $50k reserve or $5k volume in the last hour (reserve filtered by CoinGecko, 1-hour volume in the Worker), keeps one pool per token (the deepest), and reads page 2 if fewer than 10 are left. Verified live.
 
 ### Overnight session, 8 Dec 2026 (unattended)
 
