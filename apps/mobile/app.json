@@ -43,7 +43,15 @@
       ],
       "expo-status-bar",
       "expo-font",
-      "expo-audio"
+      "expo-audio",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Sonar uses the camera to scan token QR codes and read prices.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ]
     ],
     "scheme": "sonar",
     "slug": "sonar",
