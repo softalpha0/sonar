@@ -49,6 +49,18 @@ describe('parseNairaAmounts', () => {
     expect(parseNairaAmounts('NOKIA 3310').every((a) => !a.hasMarker)).toBe(true);
   });
 
+  it('drops numbers over 8 digits unless ₦, N or NGN is next to them', () => {
+    // Receipt: barcode, phone number and order number must not become amount chips.
+    const ocr = 'Shoprite Lekki\n6154000123456\nTel 08031234567\nOrder #1234567890\nTOTAL ₦12,450.00';
+    expect(parseNairaAmounts(ocr).map((a) => a.amount)).toEqual([12_450]);
+    expect(pickBestNairaAmount('Land, Ajah ₦125,000,000')?.amount).toBe(125_000_000);
+    expect(pickBestNairaAmount('N150000000')?.amount).toBe(150_000_000);
+    expect(pickBestNairaAmount('NGN 1,500,000,000')?.amount).toBe(1_500_000_000);
+    expect(pickBestNairaAmount('200000000 naira')?.amount).toBe(200_000_000);
+    // 8 digits is still fine without a marker.
+    expect(pickBestNairaAmount('Total 12345678')?.amount).toBe(12_345_678);
+  });
+
   it('falls back to bare numbers when there is no marker', () => {
     expect(pickBestNairaAmount('Total 4500')).toMatchObject({ amount: 4500, hasMarker: false });
     expect(pickBestNairaAmount('size 7')).toBeNull();

@@ -19,6 +19,9 @@ export interface NairaAmount {
 const AMOUNT_RE =
   /(?:(₦|NGN|(?<![A-Za-z])N|#)\s?)?((?:\d{1,3}(?:[,\s]\d{3})+|\d+)(?:\.\d{1,2})?)\s?([kKmM](?![A-Za-z]))?(\s?(?:naira|NGN)\b)?/g;
 
+/** Longest number (integer digits) accepted without a ₦ / N / NGN marker. */
+const MAX_BARE_DIGITS = 8;
+
 /**
  * Find naira amounts in OCR text.
  * Returned sorted by preference: amounts with a currency marker first, then larger first.
@@ -36,6 +39,10 @@ export function parseNairaAmounts(text: string): NairaAmount[] {
     if (!Number.isFinite(amount) || amount <= 0) continue;
     if (suffix) amount *= suffix.toLowerCase() === 'k' ? 1_000 : 1_000_000;
     const hasMarker = Boolean(prefix || trailing);
+    // Barcodes, phone numbers and receipt numbers are long digit runs. Keep anything over 8 digits
+    // only when ₦, N or NGN sits right next to it ("#" often starts an order number, so it doesn't count).
+    const intDigits = digits.split('.')[0]!.replace(/[,\s]/g, '').length;
+    if (intDigits > MAX_BARE_DIGITS && !(prefix && prefix !== '#') && !trailing) continue;
     // Bare numbers below 10 are almost never prices (quantities, sizes).
     if (!hasMarker && !suffix && amount < 10) continue;
     found.push({ amount, raw: raw.trim(), hasMarker, index: m.index ?? 0 });
