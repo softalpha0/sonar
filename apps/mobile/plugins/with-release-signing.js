@@ -8,7 +8,10 @@
 //   sonarKeyPwd        / SONAR_KEY_PWD        (default: same as the keystore password)
 // If they are not set, the release APK comes out unsigned (never silently debug-signed), and debug
 // builds are not affected. Re-applied on every prebuild, so it cannot be lost.
-const { withAppBuildGradle } = require('expo/config-plugins')
+// Also turns R8 code shrinking off for release builds. Expo's template turns it on, and it strips
+// classes that libraries load by name at runtime (Notifee's WorkManager database crashed the first
+// release build on launch; Mobile Wallet Adapter and ML Kit do the same kind of lookup).
+const { withAppBuildGradle, withGradleProperties } = require('expo/config-plugins')
 
 const MARKER = '// sonar: release signing'
 
@@ -25,7 +28,23 @@ const SIGNING_CONFIG = `
             }
         }`
 
+const RELEASE_PROPERTIES = {
+  'android.enableMinifyInReleaseBuilds': 'false',
+  'android.enableShrinkResourcesInReleaseBuilds': 'false',
+}
+
+function withNoShrinking(config) {
+  return withGradleProperties(config, (cfg) => {
+    for (const [key, value] of Object.entries(RELEASE_PROPERTIES)) {
+      cfg.modResults = cfg.modResults.filter((item) => !(item.type === 'property' && item.key === key))
+      cfg.modResults.push({ type: 'property', key, value })
+    }
+    return cfg
+  })
+}
+
 module.exports = function withReleaseSigning(config) {
+  config = withNoShrinking(config)
   return withAppBuildGradle(config, (cfg) => {
     let src = cfg.modResults.contents
     if (src.includes(MARKER)) return cfg
