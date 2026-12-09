@@ -70,7 +70,8 @@
         }
       ],
       "expo-secure-store",
-      "./plugins/with-cmake-version"
+      "./plugins/with-cmake-version",
+      "./plugins/with-gradle-limits"
     ],
     "scheme": "sonar",
     "slug": "sonar",
