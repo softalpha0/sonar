@@ -40,7 +40,7 @@ _This section only lists features that work. It fills in as each one lands._
 
 1. On an Android phone, install the **Fake Wallet** test wallet from Solana Mobile (or use a real wallet such as Phantom or Solflare).
 2. Download [sonar-1.0.0.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.0/sonar-1.0.0.apk) and open it. Allow installs from your browser if Android asks.
-3. **Wallet** tab → **Connect Wallet** → pick your wallet and approve. **Tools** → **Sign Message** to see a signature.
+3. On first open, swipe through the three cards, then tap **Connect wallet** (pick your wallet and approve) and **Sign in** (your wallet signs a short message; it costs nothing). You land on **Home**.
 4. **Feel** → search `WIF` → tap dogwifhat. Turn the volume up: the phone clicks faster as buying heats up and thuds on big sells. Try a tokenized stock from the **Stocks** list too.
 5. **See** → point the camera at a token QR code, or paste an address, for the safety report. Switch to **Price** and photograph a ₦ price.
 6. **Wake** → **Start Replay**, then lock the phone. About a minute later a full-screen alarm rings over the lock screen, labelled "Replay · recorded data". Tap Snooze.
@@ -294,6 +294,7 @@ sonar/
 - **9 Dec 2026** — Published [v1.0.0 on GitHub Releases](https://github.com/softalpha0/sonar/releases/tag/v1.0.0) with the signed APK; the README links to it.
 - **9 Dec 2026** — Navigation fixes from phone testing (in the next build, not in 1.0.0): a "‹ Tokens" link and a "Change token" button on the live Feel view, and Android back returns to the token list and stops the sound, vibration and polling. The swap sheet has a Close button. The safety report always has See underneath it, so back works even when it was opened from a push alert.
 - **9 Dec 2026** — More phone fixes for the next build: money in stat tiles and lists is short and on one line ($206.6K, not $206,626 wrapping), and Feel is silent and says "Quiet" when nothing traded in the last 10 seconds (it used to tick once a second).
+- **9 Dec 2026** — First-run onboarding (three cards, then connect and sign in with Mobile Wallet Adapter) and a Home screen with the three senses and the Hot list. Wallet test tools moved under Settings. Version 1.0.1 (versionCode 2).
 
 **Next:** a real small mainnet swap for `evidence/`, then the demo video and screenshots.
 
