@@ -100,6 +100,8 @@ flowchart LR
 | `POST /swap/tx`                                     | Jupiter swap transaction for the user to sign (optional `destinationTokenAccount`)                | none        |
 | `GET/POST /alerts`, `DELETE /alerts/:id`            | The signed-in wallet's threshold alerts                                                           | none        |
 | `PUT /push-token`                                   | Stores the phone's Expo push token for that wallet                                                | none        |
+| `GET /seeker`                                       | Whether the signed-in wallet holds SKR or a Seeker Genesis Token, and its alert limit (10 or 30)  | 1 h         |
+| `GET /stocks`                                       | The largest tokenized stocks that have a Solana token, with issuer                                | 6 h         |
 | cron, every minute                                  | Checks every alert against CoinGecko, sends a push with a Swap action                             | —           |
 
 Alert routes need a wallet sign-in: the app signs `Sign in to Sonar · {ISO date} · {nonce}` with Mobile Wallet Adapter and sends the wallet, the message and the signature as headers. The proxy checks the ed25519 signature and that the message is less than 30 days old. No passwords, no session database.
@@ -124,14 +126,19 @@ Every number Sonar shows comes from the CoinGecko Pro API, through the proxy. En
 | SOL in naira on a past date                                      | `/coins/solana/history?date=YYYY-MM-DD`                                                                                                       | `/fx/sol-ngn?date=`                   |
 | USDC in naira                                                    | `/simple/price?ids=usd-coin&vs_currencies=ngn`                                                                                                | `/fx/usdc-ngn`                        |
 | Threshold alerts (cron)                                          | `token_price` (batched, with `total_reserve_in_usd`) + `tokens/{address}/info`                                                                | scheduled                             |
+| Stocks list on Feel                                              | `/rwas/markets?asset_type=stock` + `/rwas/{id}?tokens=true` (Solana address and issuer of each stock token)                                   | `/stocks`                             |
+| Issuer panel on the report for a stock token                     | same RWA data, looked up by mint                                                                                                              | `/token/:mint/report`                 |
 
-Status: all routes are written and covered by tests with mocked CoinGecko responses. They have not been run against the live API yet (the proxy is not deployed). This table will say so once they are.
+Status: the proxy is deployed and every route above has been called against the live CoinGecko API, besides the tests with mocked responses.
 
-Every screen that shows CoinGecko data will carry the line "Data by CoinGecko API", linked to https://www.coingecko.com/en/api.
+Every screen that shows CoinGecko data carries the line "Data by CoinGecko API", linked to https://www.coingecko.com/en/api.
 
 ## How Solana Mobile is used
 
-_Mobile Wallet Adapter connect, sign-in and sign-and-send land here._
+- **Connect and sign in** with Mobile Wallet Adapter (from the Expo Kit Wallet template). Signing a short message proves the wallet to the proxy for alerts; it is not a transaction. Tested with the Fake Wallet.
+- **Swaps** are built by Jupiter through the proxy, then signed and sent by your wallet through Mobile Wallet Adapter. Quotes are tested on the phone; no real swap has been sent yet.
+- **Holdings** are read from Solana RPC (`getTokenAccountsByOwner`, Token and Token-2022) for Feel's "Your tokens" list.
+- **Seeker perk:** if the signed-in wallet holds SKR (mint `SKRbvo6Gf7GondiT3BbTfuRDPqLWei4j2Qy2NPGZhW3`, from the [Solana Mobile docs](https://docs.solanamobile.com/solana-mobile-stack/skr)) or a Seeker Genesis Token (checked with Solana Mobile's `@solana-mobile/skr-genesis-token` package), Wake shows a Seeker badge and the wallet can keep 30 threshold alerts instead of 10. The proxy decides this against the wallet that signed in, never the app.
 
 ## Guarantees
 
@@ -243,7 +250,9 @@ sonar/
 
 - Tested on one phone so far (Samsung Galaxy A04s, Android 14), with the Fake Wallet, which holds no mainnet funds. No real swap has been sent yet.
 - The alarm turning the screen on over the lock screen depends on Android allowing full-screen notifications for Sonar; on Android 14 some phones turn this off by default (Wake has a button to open the setting).
-- Threshold alert pushes need an EAS project id and Firebase in the build; until then alerts are saved but no push arrives.
+- Threshold alert pushes need Firebase in the build (`google-services.json`, not in the repo). Our build has it; a fresh clone builds without pushes until you add your own (see Run it yourself).
+- The Seeker check uses the public Solana RPC from the proxy, which rate-limits; when it is busy the alert limit stays at 10 for that request and the app says so.
+- The stocks list covers the 30 largest tokenized stocks by market cap that have a Solana token. The issuer panel only appears for those.
 - Live trades are polled every few seconds. CoinGecko does offer a WebSocket trades channel (`OnchainTrade`), but relaying it from a Worker needs a Durable Object, so polling comes first.
 - The proxy cache is per Worker instance (in memory), because the Cloudflare Cache API does nothing on `*.workers.dev` URLs.
 - Sell pressure in the report is computed from the latest 300 trades in the main pool. On a very busy token that can cover less than the full hour.
@@ -270,7 +279,9 @@ sonar/
 
 - **9 Dec 2026** — Phone test with the Fake Wallet, all passed: connect and sign a message; Feel on $WIF (clicks, vibration, chart); Wake Replay with the phone locked (the screen lit up, the alarm rang and vibrated, Snooze stopped it); See Token mode (QR scan and paste both open the report, Watch works); See Price mode (read ₦3,500 from a photo, SOL today and on past dates); the swap sheet (live Jupiter quote, Price mode fills in the USDC amount). Two bugs found and fixed on the way: Notifee rejected the alarm's vibration pattern, and snoozing sent the tab navigation into a loop, so the alarm is now a full-screen layer instead of a hidden tab page.
 
-**Next:** a real small mainnet swap for `evidence/`, then push setup (EAS + Firebase) and the release APK.
+- **9 Dec 2026** — Push setup: EAS project linked, Firebase added to the build (its file stays out of git), FCM key uploaded to Expo by the owner. New app icon and splash (a ping: dot and three fading rings). OCR amount chips skip numbers over 8 digits (barcodes, phone and order numbers) unless ₦, N or NGN is next to them. Seeker perk on the proxy (SKR or Seeker Genesis Token → 30 alerts instead of 10, badge in Wake), checked live on mainnet. Tokenized stocks: a Stocks list in Feel and an issuer panel on the report, from CoinGecko's RWA endpoints, checked live (20 stocks, mostly xStocks). Local Gradle builds capped at 2 workers and a 2 GB heap after the PC overheated. **Not yet tested on the phone.**
+
+**Next:** phone test of push, icon, stocks and the Seeker badge; then a real small mainnet swap for `evidence/` and the release APK.
 
 ### Overnight session, 8 Dec 2026 (unattended)
 
