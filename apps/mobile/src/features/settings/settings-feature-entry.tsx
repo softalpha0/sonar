@@ -29,6 +29,20 @@ export function SettingsFeatureEntry() {
             </Card>
           </Pressable>
         </Link>
+        <Link asChild href="/tools">
+          <Pressable accessibilityRole="button">
+            <Card className="gap-2 p-5">
+              <View className="flex-row items-center gap-2">
+                <Ionicons color={tintColor} name="construct-outline" size={22} />
+                <Card.Title className="flex-1 text-xl font-bold">Wallet tools</Card.Title>
+                <Ionicons color={tintColor} name="chevron-forward" size={18} />
+              </View>
+              <Card.Description className="leading-relaxed">
+                Sign a message, sign in with Solana, test transactions.
+              </Card.Description>
+            </Card>
+          </Pressable>
+        </Link>
         <ShellUiThemeSwitcher />
       </View>
       <Text className="w-full py-3 text-center text-muted">{`${appName} v${appVersion}`}</Text>

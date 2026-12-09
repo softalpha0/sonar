@@ -4,6 +4,9 @@ import { ClusterUiSelect } from '@/features/cluster/ui/cluster-ui-select'
 import { useTheme } from '@/features/shell/data-access/use-theme'
 import { ShellUiHeaderTitle } from '@/features/shell/ui/shell-ui-page-header'
 
+// The Wallet tab opens on its wallet screen; "/" now belongs to Home.
+export const unstable_settings = { initialRouteName: 'wallet' }
+
 export default function WalletLayout() {
   const { foregroundColor, navigationHeaderOptions, tintColor } = useTheme()
 
@@ -15,7 +18,7 @@ export default function WalletLayout() {
       }}
     >
       <Stack.Screen
-        name="index"
+        name="wallet"
         options={{
           headerRight: () => <ClusterUiSelect contentWidth={280} triggerClassName="min-w-36 rounded-xl px-3 py-2" />,
           headerTitle: () => (

@@ -4,6 +4,7 @@ import Ionicons from '@expo/vector-icons/Ionicons'
 import { Tabs } from 'expo-router/js-tabs'
 import { AppProviders } from '@/features/core/data-access/app-providers'
 import { useTheme } from '@/features/shell/data-access/use-theme'
+import { OnboardingGate } from '@/features/onboarding/onboarding-gate'
 import { AlertResponseGate } from '@/features/wake/alert-response-gate'
 import { WakeAlarmGate } from '@/features/wake/wake-alarm-gate'
 
@@ -13,6 +14,7 @@ export default function Layout() {
       <AppTabs />
       <WakeAlarmGate />
       <AlertResponseGate />
+      <OnboardingGate />
     </AppProviders>
   )
 }
@@ -34,6 +36,15 @@ function AppTabs() {
         },
       }}
     >
+      <Tabs.Screen
+        name="index"
+        options={{
+          tabBarIcon: ({ color, focused, size }) => (
+            <Ionicons color={color as string} name={focused ? 'home' : 'home-outline'} size={size} />
+          ),
+          title: 'Home',
+        }}
+      />
       <Tabs.Screen
         name="feel"
         options={{
@@ -73,6 +84,8 @@ function AppTabs() {
       <Tabs.Screen
         name="tools"
         options={{
+          // Wallet test tools from the template: reachable from Settings, kept off the tab bar.
+          href: null,
           tabBarIcon: ({ color, focused, size }) => (
             <Ionicons color={color as string} name={focused ? 'construct' : 'construct-outline'} size={size} />
           ),

@@ -16,6 +16,16 @@ export function setMuted(value: boolean) {
   $muted.set(value)
 }
 
+const ONBOARDED_KEY = 'onboarded'
+
+/** Whether the first-run cards (and connect + sign in) have been done or skipped. */
+export const $onboarded = atom<boolean>(storage.getBoolean(ONBOARDED_KEY) ?? false)
+$onboarded.listen((value) => storage.set(ONBOARDED_KEY, value))
+
+export function setOnboarded(value: boolean) {
+  $onboarded.set(value)
+}
+
 export function useMuted() {
   return useStore($muted)
 }

@@ -1,6 +1,6 @@
 {
   "name": "@sonar/mobile",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Sonar Android app (Expo, from the Solana Mobile Expo Kit Wallet template).",
   "main": "./index.js",
