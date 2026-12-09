@@ -38,7 +38,7 @@ Tested on a real phone (Samsung Galaxy A04s, Android 14) unless marked otherwise
 
 - **Feel.** Pick a Solana token (search, your wallet's tokens, the Hot list, or tokenized stocks like TSLAx and NVDAx). The phone clicks faster as buying heats up, pings on big buys and thuds on big sells. When nobody is trading, it goes quiet. It plays a few seconds behind the chain, at the trades' real spacing. Buy and Sell buttons open the swap sheet.
 - **See → Token.** Scan a token QR code (a mint, a Solana Pay link, or a Solscan, GeckoTerminal or Birdeye link) or paste an address. You get a verdict (Looks OK, Careful, Risky) and seven checks in plain sentences: liquidity, pool age, mint and freeze authority, top-10 holders, last-hour sell pressure, and CoinGecko's own score. Tokenized stocks also show who issues them.
-- **See → Price.** Photograph a price in any of 20 currencies ($, €, £, ₦, ₹, ¥ and more). Sonar reads it on the phone, shows it in SOL today, and shows what that money would be worth now if it had gone into SOL 1 month to 3 years ago. One tap buys that much SOL. (Naira was tested on the phone; the other currencies use the same code path.)
+- **See → Price.** Photograph a price in any of 20 currencies ($, €, £, ₦, ₹, ¥ and more). Sonar reads it on the phone, shows it in SOL today, and shows what that money would be worth now if it had gone into SOL 1 month to 3 years ago. One tap buys that much SOL. (Tested on the phone with naira and US dollar prices; the other currencies use the same code path.)
 - **Wake → Alarms.** Watch tokens in a background service. A big sell, a liquidity pull or a fast crash fires a full-screen alarm over the lock screen, with Exit now and Snooze. "Replay a real dump" plays a recorded CoinGecko trade sequence and is labelled Replay.
 - **Wake → Alerts.** Set price above/below, liquidity below or top-10 holders above. The proxy checks every minute and sends a push with a Swap button, even with the app closed. Holders of SKR or a Seeker Genesis Token can keep 30 alerts instead of 10 (checked in tests and on mainnet data, not yet with a real Seeker wallet in the app).
 - **Wallet.** Connect and sign in with Mobile Wallet Adapter. Swaps use live Jupiter quotes and are signed in your own wallet.
@@ -305,6 +305,7 @@ sonar/
 - **9 Dec 2026** — More phone fixes for the next build: money in stat tiles and lists is short and on one line ($206.6K, not $206,626 wrapping), and Feel is silent and says "Quiet" when nothing traded in the last 10 seconds (it used to tick once a second).
 - **9 Dec 2026** — First-run onboarding (three cards, then connect and sign in with Mobile Wallet Adapter) and a Home screen with the three senses and the Hot list. Wallet test tools moved under Settings. Version 1.0.1 (versionCode 2).
 - **9 Dec 2026** — Price mode works in any of 20 currencies, not only naira: the currency comes from the sign in the photo ($, €, £, ₦, ₹, ¥, R$ …) or the currency row, and the proxy has a new `/fx/sol?vs=` route (allow-listed). Dot and comma thousands both work (`Rp 25.000`, `€1.299,00`).
+- **9 Dec 2026** — Phone test of build 1.0.1: Home shows the three senses and the Hot list; Price mode read a dollar price from a photo and picked US dollars by itself.
 
 **Next:** a real small mainnet swap for `evidence/`, then the demo video and screenshots.
 
