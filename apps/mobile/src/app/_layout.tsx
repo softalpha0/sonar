@@ -79,7 +79,6 @@ function AppTabs() {
           title: 'Tools',
         }}
       />
-      <Tabs.Screen name="alarm" options={{ href: null, tabBarStyle: { display: 'none' }, title: 'Alarm' }} />
       <Tabs.Screen
         name="settings"
         options={{

@@ -1,7 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons'
 import { useStore } from '@nanostores/react'
 import { useQuery } from '@tanstack/react-query'
-import { useRouter } from 'expo-router'
 import { Button } from 'heroui-native/button'
 import { useEffect, useState } from 'react'
 import { Text, Vibration, View } from 'react-native'
@@ -12,11 +11,10 @@ import { SwapSheet } from '@/features/swap/swap-sheet'
 import { $activeAlarm, clearAlarm } from '@/features/wake/data-access/wake-alarm'
 
 /**
- * Full-screen alarm: what happened, and two big choices. Opened over the lock screen by the
- * full-screen intent, or by tapping the alarm notification.
+ * Full-screen alarm: what happened, and two big choices. Shown by WakeAlarmGate over the lock
+ * screen (full-screen intent), after a notification tap, or while the app is open.
  */
 export function AlarmScreen() {
-  const router = useRouter()
   const alarm = useStore($activeAlarm)
   const [selling, setSelling] = useState(false)
 
@@ -33,23 +31,11 @@ export function AlarmScreen() {
     return () => Vibration.cancel()
   }, [alarm])
 
-  const leave = () => (router.canGoBack() ? router.back() : router.replace('/wake'))
-
-  if (!alarm) {
-    return (
-      <View className="flex-1 items-center justify-center gap-4 bg-black p-6">
-        <Text className="text-lg text-neutral-300">No alarm right now.</Text>
-        <Button variant="outline" onPress={leave}>
-          <Button.Label>Back</Button.Label>
-        </Button>
-      </View>
-    )
-  }
+  if (!alarm) return null
 
   async function snooze() {
     Vibration.cancel()
     await clearAlarm()
-    leave()
   }
 
   return (
