@@ -41,7 +41,7 @@
         {
           "android": {
             "image": "./assets/images/splash-icon.png",
-            "imageWidth": 76
+            "imageWidth": 140
           },
           "backgroundColor": "#0B0F14"
         }
