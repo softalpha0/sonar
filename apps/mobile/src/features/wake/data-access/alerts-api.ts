@@ -11,6 +11,14 @@ export interface NewAlert {
   value: number
 }
 
+/** From the proxy: does the signed-in wallet hold SKR or a Seeker Genesis Token? */
+export interface SeekerStatus {
+  genesisTokens: number
+  skr: number
+  seeker: boolean
+  maxAlerts: number
+}
+
 export const alertsApi = {
   list: (s: SonarSession) =>
     proxyFetch<{ alerts: ThresholdAlert[] }>('/alerts', { headers: sessionHeaders(s) }).then((r) => r.alerts),
@@ -22,6 +30,7 @@ export const alertsApi = {
     }).then((r) => r.alert),
   remove: (s: SonarSession, id: string) =>
     proxyFetch<unknown>(`/alerts/${id}`, { method: 'DELETE', headers: sessionHeaders(s) }),
+  seeker: (s: SonarSession) => proxyFetch<SeekerStatus>('/seeker', { headers: sessionHeaders(s) }),
   setPushToken: (s: SonarSession, pushToken: string) =>
     proxyFetch<unknown>('/push-token', {
       method: 'PUT',

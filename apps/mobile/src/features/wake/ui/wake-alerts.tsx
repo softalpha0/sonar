@@ -1,3 +1,4 @@
+import Ionicons from '@expo/vector-icons/Ionicons'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { type AlertType, formatUsd, isSolanaAddress, type ThresholdAlert } from '@sonar/shared'
 import { useMobileWallet } from '@wallet-ui/react-native-kit'
@@ -8,7 +9,7 @@ import { Pressable, Text, View } from 'react-native'
 
 import { useWatchlist } from '@/features/sonar/watchlist'
 import { getAlertPushToken } from '@/features/wake/data-access/alert-push'
-import { alertsApi } from '@/features/wake/data-access/alerts-api'
+import { alertsApi, type SeekerStatus } from '@/features/wake/data-access/alerts-api'
 import { ensureSession, loadSession, type SonarSession } from '@/features/wake/data-access/sonar-session'
 
 const TYPES: { id: AlertType; label: string; unit: string; placeholder: string }[] = [
@@ -52,6 +53,12 @@ export function WakeAlerts() {
     queryKey: ['sonar-session', wallet],
     queryFn: () => loadSession(wallet!),
     enabled: Boolean(wallet),
+  })
+  const seeker = useQuery({
+    queryKey: ['seeker', wallet],
+    queryFn: () => alertsApi.seeker(session.data!),
+    enabled: Boolean(session.data),
+    staleTime: 60 * 60_000,
   })
   const alerts = useQuery({
     queryKey: ['alerts', wallet],
@@ -127,6 +134,7 @@ export function WakeAlerts() {
         </View>
       ) : (
         <>
+          <SeekerLine count={alerts.data?.length} status={seeker.data} />
           <View className="overflow-hidden rounded-2xl bg-neutral-900">
             {alerts.isPending ? (
               <Text className="p-4 text-neutral-400">Loading your alerts…</Text>
@@ -208,6 +216,29 @@ export function WakeAlerts() {
       )}
 
       {note ? <Text className="text-sm text-amber-300">{note}</Text> : null}
+    </View>
+  )
+}
+
+/** Seeker badge and the alert limit. Holders of SKR or a Seeker Genesis Token keep more alerts (checked on the proxy). */
+function SeekerLine({ count, status }: { count?: number; status?: SeekerStatus }) {
+  if (!status) return null
+  const used = count === undefined ? '' : `${count} of ${status.maxAlerts} alerts used. `
+  if (!status.seeker) {
+    return (
+      <Text className="text-xs text-neutral-500">{used}Holders of SKR or a Seeker Genesis Token can keep more.</Text>
+    )
+  }
+  const why = status.genesisTokens > 0 ? 'Seeker Genesis Token found in this wallet' : 'SKR found in this wallet'
+  return (
+    <View className="flex-row items-center gap-3">
+      <View className="flex-row items-center gap-1 rounded-full bg-violet-600 px-3 py-1">
+        <Ionicons color="#FFFFFF" name="diamond" size={12} />
+        <Text className="text-xs font-bold text-white">Seeker</Text>
+      </View>
+      <Text className="flex-1 text-xs text-neutral-400">
+        {why}. {used}Seeker perk: up to {status.maxAlerts} alerts.
+      </Text>
     </View>
   )
 }
