@@ -23,7 +23,7 @@ const SENSES: { href: Href; icon: keyof typeof Ionicons.glyphMap; title: string;
     href: '/see',
     icon: 'scan',
     title: 'See',
-    text: 'Scan a token before you buy, or a ₦ price.',
+    text: 'Scan a token before you buy, or any price to see it in SOL.',
     color: '#22C55E',
   },
   {

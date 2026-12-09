@@ -22,7 +22,7 @@ const CARDS: { icon: keyof typeof Ionicons.glyphMap; color: string; title: strin
     icon: 'scan',
     color: '#22C55E',
     title: 'See before you buy',
-    text: 'Scan a token for a plain-language safety report. Point the camera at a ₦ price to see it in SOL.',
+    text: 'Scan a token for a plain-language safety report. Point the camera at any price to see it in SOL.',
   },
   {
     icon: 'alarm',
