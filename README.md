@@ -234,7 +234,8 @@ sonar/
 
 ## Known limitations
 
-- Feel, the swap sheet, See and Wake run in the app but have not all been tested on a phone yet (see the build log).
+- Tested on one phone so far (Samsung Galaxy A04s, Android 14), with the Fake Wallet, which holds no mainnet funds. No real swap has been sent yet.
+- The alarm turning the screen on over the lock screen depends on Android allowing full-screen notifications for Sonar; on Android 14 some phones turn this off by default (Wake has a button to open the setting).
 - Threshold alert pushes need an EAS project id and Firebase in the build; until then alerts are saved but no push arrives.
 - Live trades are polled every few seconds. CoinGecko does offer a WebSocket trades channel (`OnchainTrade`), but relaying it from a Worker needs a Durable Object, so polling comes first.
 - The proxy cache is per Worker instance (in memory), because the Cloudflare Cache API does nothing on `*.workers.dev` URLs.
@@ -260,7 +261,9 @@ sonar/
 - **8 Dec 2026** — See → Price mode (Phase 5b) written: a Token / Price switch on See; take a photo of a naira price, read it on the phone with Google ML Kit (a small local Expo module, Latin script only, no network, no key), pick from the amounts found or type one, compare with 1 month / 6 months / 1 year / 3 years ago using CoinGecko's SOL/NGN today and on that date, and buy that much SOL with USDC through the swap sheet. Live check of the numbers: ₦82,221 per SOL today, ₦191,489 on 8 Dec 2025. Bundle builds; **the OCR module is not compiled yet**, that happens in the first Android build.
 - **9 Dec 2026** — First build on a phone (Samsung Galaxy A04s, Android 14). The first two Windows builds failed: a C++ file path of 328 characters (Windows allows 260), then a missing CMake. Fixed by turning on Windows long paths and building the app's C++ with CMake 3.31.6, whose ninja supports long paths. Notifee and the on-device OCR module both compile. The app installs, starts on Mainnet and shows the Connect Wallet screen; Fake Wallet is installed.
 
-**Next:** on the phone: connect + sign with Fake Wallet, Feel on $WIF, See, Wake Replay. Then a real small mainnet swap for `evidence/`.
+- **9 Dec 2026** — Phone test with the Fake Wallet, all passed: connect and sign a message; Feel on $WIF (clicks, vibration, chart); Wake Replay with the phone locked (the screen lit up, the alarm rang and vibrated, Snooze stopped it); See Token mode (QR scan and paste both open the report, Watch works); See Price mode (read ₦3,500 from a photo, SOL today and on past dates); the swap sheet (live Jupiter quote, Price mode fills in the USDC amount). Two bugs found and fixed on the way: Notifee rejected the alarm's vibration pattern, and snoozing sent the tab navigation into a loop, so the alarm is now a full-screen layer instead of a hidden tab page.
+
+**Next:** a real small mainnet swap for `evidence/`, then push setup (EAS + Firebase) and the release APK.
 
 ### Overnight session, 8 Dec 2026 (unattended)
 
