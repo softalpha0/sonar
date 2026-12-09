@@ -15,7 +15,8 @@
       ],
       "package": "com.softalpha.sonar",
       "predictiveBackGestureEnabled": false,
-      "permissions": ["android.permission.VIBRATE"]
+      "permissions": ["android.permission.VIBRATE"],
+      "versionCode": 1
     },
     "experiments": {
       "reactCompiler": true,
@@ -71,7 +72,8 @@
       ],
       "expo-secure-store",
       "./plugins/with-cmake-version",
-      "./plugins/with-gradle-limits"
+      "./plugins/with-gradle-limits",
+      "./plugins/with-release-signing"
     ],
     "scheme": "sonar",
     "slug": "sonar",
@@ -85,6 +87,7 @@
         "projectId": "9ab727fb-cff9-4a03-918c-0e6e33bd2583"
       }
     },
-    "owner": "softalpha"
+    "owner": "softalpha",
+    "version": "1.0.0"
   }
 }
