@@ -67,8 +67,16 @@ export function FeelLive({
           label={muted ? 'Sound and vibration off' : 'Sound and vibration on'}
           onPress={() => setMuted(!muted)}
         />
-        <IconButton icon="swap-horizontal" label="Change token" onPress={onChange} />
       </View>
+      <Pressable
+        accessibilityRole="button"
+        className="flex-row items-center gap-2 self-start rounded-full border border-neutral-700 px-4 py-2"
+        hitSlop={6}
+        onPress={onChange}
+      >
+        <Ionicons color="#D4D4D4" name="swap-horizontal" size={16} />
+        <Text className="text-sm font-medium text-neutral-200">Change token</Text>
+      </Pressable>
 
       <SafetyChip token={token} trades={engine.trades} />
 

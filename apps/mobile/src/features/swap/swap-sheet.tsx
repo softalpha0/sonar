@@ -11,6 +11,7 @@ import {
 import type { SolanaClusterId } from '@wallet-ui/react-native-kit'
 import { useMobileWallet } from '@wallet-ui/react-native-kit'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
+import Ionicons from '@expo/vector-icons/Ionicons'
 import { Button } from 'heroui-native/button'
 import { Input } from 'heroui-native/input'
 import { useEffect, useState } from 'react'
@@ -160,9 +161,24 @@ export function SwapSheet({
         <Pressable accessibilityLabel="Close" className="absolute inset-0 bg-black/60" onPress={closeIfIdle} />
         <View className="gap-4 rounded-t-3xl bg-neutral-950 px-5 pb-8 pt-5">
           <View className="h-1 w-10 self-center rounded-full bg-neutral-700" />
-          <Text className="text-xl font-bold text-white">
-            {buying ? `Buy ${token.symbol}` : `Sell ${token.symbol}`}
-          </Text>
+          <View className="flex-row items-center justify-between">
+            <Text className="flex-1 text-xl font-bold text-white" numberOfLines={1}>
+              {buying ? `Buy ${token.symbol}` : `Sell ${token.symbol}`}
+            </Text>
+            {/* Hidden while the wallet is signing or the swap is confirming: closing then would hide the result. */}
+            {busy ? null : (
+              <Pressable
+                accessibilityLabel="Close"
+                accessibilityRole="button"
+                className="flex-row items-center gap-1 rounded-full bg-neutral-800 px-3 py-2"
+                hitSlop={8}
+                onPress={onClose}
+              >
+                <Ionicons color="#D4D4D4" name="close" size={18} />
+                <Text className="text-sm text-neutral-200">Close</Text>
+              </Pressable>
+            )}
+          </View>
 
           {phase.kind === 'done' ? (
             <Done signature={phase.signature} onClose={onClose} />

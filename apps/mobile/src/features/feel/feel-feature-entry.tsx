@@ -1,10 +1,11 @@
 import { isSolanaAddress } from '@sonar/shared'
 import { useQuery } from '@tanstack/react-query'
 import { useMobileWallet } from '@wallet-ui/react-native-kit'
-import { useIsFocused, useLocalSearchParams } from 'expo-router'
+import { useFocusEffect, useIsFocused, useLocalSearchParams } from 'expo-router'
 import { Button } from 'heroui-native/button'
-import { useState } from 'react'
-import { ActivityIndicator, Text, View } from 'react-native'
+import { useCallback, useState } from 'react'
+import { ActivityIndicator, BackHandler, Pressable, Text, View } from 'react-native'
+import Ionicons from '@expo/vector-icons/Ionicons'
 
 import { useFeelEngine } from '@/features/feel/data-access/use-feel-engine'
 import { FeelLive } from '@/features/feel/ui/feel-live'
@@ -49,13 +50,26 @@ export function FeelFeatureEntry() {
     active: focused,
   })
 
-  const pickAnother = () => setPicked(null)
+  // Back to the picker. Clearing the mint also stops the engine (no pool → not running), which
+  // cancels the clicks, vibration and polling for the old token.
+  const pickAnother = useCallback(() => setPicked(null), [])
+
+  // Android back button / gesture on a token goes back to the picker instead of leaving the app.
+  useFocusEffect(
+    useCallback(() => {
+      if (!mint) return
+      const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+        pickAnother()
+        return true
+      })
+      return () => sub.remove()
+    }, [mint, pickAnother]),
+  )
 
   return (
     <ShellUiPage>
-      {!mint ? (
-        <FeelPicker owner={account?.address} onPick={setPicked} />
-      ) : token.isLoading ? (
+      {!mint ? <FeelPicker owner={account?.address} onPick={setPicked} /> : <BackToTokens onPress={pickAnother} />}
+      {!mint ? null : token.isLoading ? (
         <View className="items-center gap-3 py-16">
           <ActivityIndicator />
           <Text className="text-neutral-400">Loading token…</Text>
@@ -76,6 +90,21 @@ export function FeelFeatureEntry() {
       ) : null}
       <CoinGeckoAttribution />
     </ShellUiPage>
+  )
+}
+
+function BackToTokens({ onPress }: { onPress: () => void }) {
+  return (
+    <Pressable
+      accessibilityLabel="Back to tokens"
+      accessibilityRole="button"
+      className="-ml-1 flex-row items-center self-start py-2 pr-4"
+      hitSlop={8}
+      onPress={onPress}
+    >
+      <Ionicons color="#38BDF8" name="chevron-back" size={22} />
+      <Text className="text-base font-semibold text-sky-400">Tokens</Text>
+    </Pressable>
   )
 }
 

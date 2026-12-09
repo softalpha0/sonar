@@ -292,6 +292,7 @@ sonar/
 - **9 Dec 2026** — Signed release APK (version 1.0.0, arm64, 77 MB), built locally and signed with Sonar's own key, which lives outside the repo. The first release build crashed on launch: Expo's template turns on R8 code shrinking, which removed a WorkManager class Notifee loads by name. Shrinking is now off for release builds. On the phone, from a fresh install with no dev server: Fake Wallet connect and sign, Feel on $WIF, and the Wake Replay alarm over the lock screen all work.
 
 - **9 Dec 2026** — Published [v1.0.0 on GitHub Releases](https://github.com/softalpha0/sonar/releases/tag/v1.0.0) with the signed APK; the README links to it.
+- **9 Dec 2026** — Navigation fixes from phone testing (in the next build, not in 1.0.0): a "‹ Tokens" link and a "Change token" button on the live Feel view, and Android back returns to the token list and stops the sound, vibration and polling. The swap sheet has a Close button. The safety report always has See underneath it, so back works even when it was opened from a push alert.
 
 **Next:** a real small mainnet swap for `evidence/`, then the demo video and screenshots.
 
