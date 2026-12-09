@@ -51,7 +51,8 @@ describe('parseNairaAmounts', () => {
 
   it('drops numbers over 8 digits unless ₦, N or NGN is next to them', () => {
     // Receipt: barcode, phone number and order number must not become amount chips.
-    const ocr = 'Shoprite Lekki\n6154000123456\nTel 08031234567\nOrder #1234567890\nTOTAL ₦12,450.00';
+    const ocr =
+      'Shoprite Lekki\n6154000123456\nTel 08031234567\nOrder #1234567890\nTOTAL ₦12,450.00';
     expect(parseNairaAmounts(ocr).map((a) => a.amount)).toEqual([12_450]);
     expect(pickBestNairaAmount('Land, Ajah ₦125,000,000')?.amount).toBe(125_000_000);
     expect(pickBestNairaAmount('N150000000')?.amount).toBe(150_000_000);
