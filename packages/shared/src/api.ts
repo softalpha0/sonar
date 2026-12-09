@@ -148,6 +148,16 @@ export interface SolNgnResponse extends CoinGeckoStamp {
   onDate: { ngn: number; usd: number | null } | null;
 }
 
+/** Price of 1 SOL in a chosen currency today and on a past date (See → Price mode). */
+export interface SolFxResponse extends CoinGeckoStamp {
+  /** CoinGecko vs_currency id, e.g. "usd", "eur", "ngn". */
+  currency: string;
+  today: { price: number; usd: number | null };
+  /** Requested date as YYYY-MM-DD, if a date was asked for. */
+  date: string | null;
+  onDate: { price: number; usd: number | null } | null;
+}
+
 export interface UsdcNgnResponse extends CoinGeckoStamp {
   ngn: number;
 }

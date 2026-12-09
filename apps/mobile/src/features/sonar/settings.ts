@@ -16,6 +16,16 @@ export function setMuted(value: boolean) {
   $muted.set(value)
 }
 
+const PRICE_CURRENCY_KEY = 'price-currency'
+
+/** Currency See → Price mode starts in: the last one used (or found in a photo). */
+export const $priceCurrency = atom<string>(storage.getString(PRICE_CURRENCY_KEY) ?? 'usd')
+$priceCurrency.listen((value) => storage.set(PRICE_CURRENCY_KEY, value))
+
+export function setPriceCurrency(value: string) {
+  $priceCurrency.set(value)
+}
+
 const ONBOARDED_KEY = 'onboarded'
 
 /** Whether the first-run cards (and connect + sign in) have been done or skipped. */

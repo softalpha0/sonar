@@ -279,6 +279,32 @@ describe('GET /fx', () => {
     expect((await get('/fx/sol-ngn?date=01-01-2099')).status).toBe(400);
   });
 
+  it('returns SOL in any supported currency, today and on a past date', async () => {
+    const { calls } = mockFetch();
+    const { status, body } = await get('/fx/sol?vs=EUR&date=2025-12-08');
+    expect(status).toBe(200);
+    expect(body).toMatchObject({
+      source: 'coingecko',
+      currency: 'eur',
+      today: { price: 156.2, usd: 182.41 },
+      date: '2025-12-08',
+      onDate: { price: 196.4, usd: 228.7 },
+    });
+    const simple = calls.find((c) => c.url.pathname.endsWith('/simple/price'))!;
+    expect(simple.url.searchParams.get('vs_currencies')).toBe('eur,usd');
+    expect((await get('/fx/sol')).body).toMatchObject({
+      currency: 'usd',
+      today: { price: 182.41 },
+    });
+  });
+
+  it('refuses currencies outside the allow-list', async () => {
+    const { calls } = mockFetch();
+    expect((await get('/fx/sol?vs=kes')).status).toBe(400);
+    expect((await get('/fx/sol?vs=btc')).status).toBe(400);
+    expect(calls).toHaveLength(0);
+  });
+
   it('returns USDC/NGN', async () => {
     mockFetch();
     expect((await get('/fx/usdc-ngn')).body.ngn).toBe(1471.3);

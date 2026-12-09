@@ -20,11 +20,11 @@ const MODES: { id: Mode; label: string; title: string; hint: string }[] = [
     id: 'price',
     label: 'Price',
     title: 'See prices in SOL',
-    hint: 'Photograph a naira price to see it in SOL, and what it would be worth if it had gone into SOL earlier.',
+    hint: 'Photograph a price in any currency to see it in SOL, and what it would be worth if it had gone into SOL earlier.',
   },
 ]
 
-/** See: point the camera at things. Token mode checks a token; Price mode turns a naira price into SOL. */
+/** See: point the camera at things. Token mode checks a token; Price mode turns a price in any currency into SOL. */
 export function SeeFeatureEntry() {
   const focused = useIsFocused()
   const [mode, setMode] = useState<Mode>('token')

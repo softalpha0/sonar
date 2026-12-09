@@ -7,6 +7,7 @@ import type {
   ReportResponse,
   SearchResponse,
   StocksResponse,
+  SolFxResponse,
   SolNgnResponse,
   TokenResponse,
   TokensResponse,
@@ -89,6 +90,8 @@ export const proxy = {
   trades: (pool: string, token: string, after?: number) =>
     proxyFetch<TradesResponse>(`/pool/${pool}/trades${q({ token, after })}`),
   liquidity: (pool: string) => proxyFetch<LiquidityResponse>(`/pool/${pool}/liquidity`),
+  /** SOL in any supported currency today, and on a past date (YYYY-MM-DD) if given. */
+  fxSol: (vs: string, date?: string) => proxyFetch<SolFxResponse>(`/fx/sol${q({ vs, date })}`),
   /** SOL in naira today, and on a past date (YYYY-MM-DD) if given. */
   fxSolNgn: (date?: string) => proxyFetch<SolNgnResponse>(`/fx/sol-ngn${q({ date })}`),
   ohlcv: (pool: string, token: string) =>

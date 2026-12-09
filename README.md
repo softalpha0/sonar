@@ -34,7 +34,14 @@ People who trade small, fast-moving Solana tokens can't watch a chart all day. B
 
 Sonar turns live market data into things your phone can do: buzz, click, ring, and see.
 
-_This section only lists features that work. It fills in as each one lands._
+Tested on a real phone (Samsung Galaxy A04s, Android 14) unless marked otherwise.
+
+- **Feel.** Pick a Solana token (search, your wallet's tokens, the Hot list, or tokenized stocks like TSLAx and NVDAx). The phone clicks faster as buying heats up, pings on big buys and thuds on big sells. When nobody is trading, it goes quiet. It plays a few seconds behind the chain, at the trades' real spacing. Buy and Sell buttons open the swap sheet.
+- **See → Token.** Scan a token QR code (a mint, a Solana Pay link, or a Solscan, GeckoTerminal or Birdeye link) or paste an address. You get a verdict (Looks OK, Careful, Risky) and seven checks in plain sentences: liquidity, pool age, mint and freeze authority, top-10 holders, last-hour sell pressure, and CoinGecko's own score. Tokenized stocks also show who issues them.
+- **See → Price.** Photograph a price in any of 20 currencies ($, €, £, ₦, ₹, ¥ and more). Sonar reads it on the phone, shows it in SOL today, and shows what that money would be worth now if it had gone into SOL 1 month to 3 years ago. One tap buys that much SOL. (Naira was tested on the phone; the other currencies use the same code path.)
+- **Wake → Alarms.** Watch tokens in a background service. A big sell, a liquidity pull or a fast crash fires a full-screen alarm over the lock screen, with Exit now and Snooze. "Replay a real dump" plays a recorded CoinGecko trade sequence and is labelled Replay.
+- **Wake → Alerts.** Set price above/below, liquidity below or top-10 holders above. The proxy checks every minute and sends a push with a Swap button, even with the app closed. Holders of SKR or a Seeker Genesis Token can keep 30 alerts instead of 10 (checked in tests and on mainnet data, not yet with a real Seeker wallet in the app).
+- **Wallet.** Connect and sign in with Mobile Wallet Adapter. Swaps use live Jupiter quotes and are signed in your own wallet.
 
 ## Try it
 
@@ -42,7 +49,7 @@ _This section only lists features that work. It fills in as each one lands._
 2. Download [sonar-1.0.0.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.0/sonar-1.0.0.apk) and open it. Allow installs from your browser if Android asks.
 3. On first open, swipe through the three cards, then tap **Connect wallet** (pick your wallet and approve) and **Sign in** (your wallet signs a short message; it costs nothing). You land on **Home**.
 4. **Feel** → search `WIF` → tap dogwifhat. Turn the volume up: the phone clicks faster as buying heats up and thuds on big sells. Try a tokenized stock from the **Stocks** list too.
-5. **See** → point the camera at a token QR code, or paste an address, for the safety report. Switch to **Price** and photograph a ₦ price.
+5. **See** → point the camera at a token QR code, or paste an address, for the safety report. Switch to **Price** and photograph a price in any currency ($, €, £, ₦ …).
 6. **Wake** → **Start Replay**, then lock the phone. About a minute later a full-screen alarm rings over the lock screen, labelled "Replay · recorded data". Tap Snooze.
 7. Optional: **Wake** → **Alerts** → sign in and set a price alert. It arrives as a notification with a Swap button, even with the app closed.
 
@@ -102,7 +109,8 @@ flowchart LR
 | `GET /hot`                                          | Top 10 trending Solana pools in the last hour: honeypots, dead pools and duplicate tokens removed | 60 s        |
 | `GET /search?q=<name, symbol or address>`           | Find Solana tokens, one pool per token                                                            | 60 s        |
 | `GET /tokens?mints=<a,b,...>`                       | Name, symbol, logo and price for up to 50 mints in one call (wallet holdings)                     | 30 s        |
-| `GET /fx/sol-ngn?date=DD-MM-YYYY`                   | SOL in naira today and on a past date                                                             | 60 s / 24 h |
+| `GET /fx/sol?vs=usd&date=YYYY-MM-DD`                | SOL in one of 20 currencies today and on a past date                                              | 60 s / 24 h |
+| `GET /fx/sol-ngn?date=DD-MM-YYYY`                   | SOL in naira (kept for the 1.0.0 app)                                                             | 60 s / 24 h |
 | `GET /fx/usdc-ngn`                                  | USDC in naira (for Pay)                                                                           | 60 s        |
 | `GET /swap/quote`                                   | Jupiter quote, fixed allowed params (`ExactIn` or `ExactOut`)                                     | none        |
 | `POST /swap/tx`                                     | Jupiter swap transaction for the user to sign (optional `destinationTokenAccount`)                | none        |
@@ -130,8 +138,8 @@ Every number Sonar shows comes from the CoinGecko Pro API, through the proxy. En
 | "Hot now" list                                                   | `/onchain/pools/megafilter?networks=solana&checks=no_honeypot&include_unknown_honeypot_tokens=true&reserve_in_usd_min=50000&sort=h1_trending` | `/hot`                                |
 | Token search on Feel                                             | `/onchain/search/pools?network=solana`                                                                                                        | `/search`                             |
 | Names and prices of wallet holdings                              | `/onchain/networks/solana/tokens/multi/{addresses}`                                                                                           | `/tokens`                             |
-| SOL in naira today                                               | `/simple/price?ids=solana&vs_currencies=ngn,usd`                                                                                              | `/fx/sol-ngn`                         |
-| SOL in naira on a past date                                      | `/coins/solana/history?date=YYYY-MM-DD`                                                                                                       | `/fx/sol-ngn?date=`                   |
+| SOL in the price's currency today                                | `/simple/price?ids=solana&vs_currencies={currency},usd`                                                                                       | `/fx/sol`                             |
+| SOL in that currency on a past date                              | `/coins/solana/history?date=YYYY-MM-DD`                                                                                                       | `/fx/sol?date=`                       |
 | USDC in naira                                                    | `/simple/price?ids=usd-coin&vs_currencies=ngn`                                                                                                | `/fx/usdc-ngn`                        |
 | Threshold alerts (cron)                                          | `token_price` (batched, with `total_reserve_in_usd`) + `tokens/{address}/info`                                                                | scheduled                             |
 | Stocks list on Feel                                              | `/rwas/markets?asset_type=stock` + `/rwas/{id}?tokens=true` (Solana address and issuer of each stock token)                                   | `/stocks`                             |
@@ -236,8 +244,8 @@ npm install
 npm run check   # lint + typecheck + tests
 ```
 
-- `packages/shared`: 72 tests. Heat and click rate, ping/thud cues, trade de-duplication, dump detection (big sell, liquidity pull, price crash, sensitivity, debounce), naira parsing from real-looking OCR text (price tags, fuel pump, menu boards), SOL then-vs-now maths, the 7-check safety report and verdicts, threshold alerts and debounce, Solana Pay URLs, base units, base58, QR/link parsing.
-- `apps/proxy`: 33 tests with `fetch` mocked to return responses shaped like the CoinGecko docs. They check every route, that the key is sent only as a header and never echoed back, caching, 404/429/503 handling, Jupiter param allow-listing, wallet signature checks on alerts, and the cron (push with Swap action, 30 min debounce).
+- `packages/shared`: 127 tests. Heat and click rate, ping/thud cues, trade de-duplication, dump detection (big sell, liquidity pull, price crash, sensitivity, debounce), price parsing in 20 currencies from real-looking OCR text (price tags, fuel pump, menu boards, receipts), SOL then-vs-now maths, the 7-check safety report and verdicts, threshold alerts and debounce, Solana Pay URLs, base units, base58, QR/link parsing.
+- `apps/proxy`: 54 tests with `fetch` mocked to return responses shaped like the CoinGecko docs. They check every route, that the key is sent only as a header and never echoed back, caching, 404/429/503 handling, Jupiter param allow-listing, wallet signature checks on alerts, and the cron (push with Swap action, 30 min debounce).
 - CI runs lint, format check, typecheck and tests on every push.
 
 ## Project layout
@@ -248,7 +256,7 @@ sonar/
 │  ├─ mobile/      # Expo app (Expo Kit Wallet template)
 │  └─ proxy/       # Cloudflare Worker (Hono): CoinGecko + Jupiter proxy
 ├─ packages/
-│  └─ shared/      # Engine: heat, dump detection, ₦ parsing, safety report
+│  └─ shared/      # Engine: heat, dump detection, price parsing, safety report
 ├─ docs/           # Screenshots and diagrams for this README
 ├─ evidence/       # Mainnet tx signatures and screenshots
 └─ .github/workflows/ci.yml
@@ -266,6 +274,7 @@ sonar/
 - Sell pressure in the report is computed from the latest 300 trades in the main pool. On a very busy token that can cover less than the full hour.
 - "Top 10 holders" uses CoinGecko's figure, which can include pool and burn accounts, so it can look worse than it is.
 - Sign-in proofs are valid for 30 days and are not single-use.
+- Price mode guesses ambiguous signs: `$` is read as US dollars, `¥` as yen, `R` as rand. Tap the right currency if the guess is wrong.
 
 ## Build log
 
@@ -295,6 +304,7 @@ sonar/
 - **9 Dec 2026** — Navigation fixes from phone testing (in the next build, not in 1.0.0): a "‹ Tokens" link and a "Change token" button on the live Feel view, and Android back returns to the token list and stops the sound, vibration and polling. The swap sheet has a Close button. The safety report always has See underneath it, so back works even when it was opened from a push alert.
 - **9 Dec 2026** — More phone fixes for the next build: money in stat tiles and lists is short and on one line ($206.6K, not $206,626 wrapping), and Feel is silent and says "Quiet" when nothing traded in the last 10 seconds (it used to tick once a second).
 - **9 Dec 2026** — First-run onboarding (three cards, then connect and sign in with Mobile Wallet Adapter) and a Home screen with the three senses and the Hot list. Wallet test tools moved under Settings. Version 1.0.1 (versionCode 2).
+- **9 Dec 2026** — Price mode works in any of 20 currencies, not only naira: the currency comes from the sign in the photo ($, €, £, ₦, ₹, ¥, R$ …) or the currency row, and the proxy has a new `/fx/sol?vs=` route (allow-listed). Dot and comma thousands both work (`Rp 25.000`, `€1.299,00`).
 
 **Next:** a real small mainnet swap for `evidence/`, then the demo video and screenshots.
 
@@ -320,7 +330,7 @@ sonar/
 12. In-memory cache instead of the Cache API (which does not work on `workers.dev`).
 13. Dump sensitivity: Medium = the brief's numbers (3% sell, 30% liquidity, 25% price in 5 min). Low = 5% / 40% / 35%. High = 2% / 20% / 15%.
 14. Safety report "Watch" levels (the brief only defines Danger): liquidity under $50k, pool under 7 days, top-10 over 30%, sells over 55% of last-hour volume, GeckoTerminal score under 30. Missing data is a Watch with a "we couldn't check" sentence, never a crash.
-15. Naira parsing also accepts `#` (common on Nigerian keyboards) and the word "naira" as currency markers, and `m` for millions.
+15. Price parsing also accepts `#` and a bare `N` for naira (common on Nigerian price tags), the word "naira", `k`/`m` for thousands and millions, and decimal commas (`€3,50`). Price mode was widened from naira only to 20 currencies on 9 Dec. CoinGecko does not price SOL in Kenyan shillings or Ghanaian cedis, so those are not offered.
 
 **What you need to do in the morning:**
 

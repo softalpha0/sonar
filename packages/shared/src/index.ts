@@ -3,7 +3,7 @@ export * from './math';
 export * from './format';
 export * from './heat';
 export * from './dump';
-export * from './naira';
+export * from './price';
 export * from './safety';
 export * from './alerts';
 export * from './solana';

@@ -220,11 +220,11 @@ export const megafilter = {
   ],
 };
 
-export const solSimplePrice = { solana: { ngn: 268_410.55, usd: 182.41 } };
+export const solSimplePrice = { solana: { ngn: 268_410.55, usd: 182.41, eur: 156.2 } };
 export const usdcSimplePrice = { 'usd-coin': { ngn: 1_471.3 } };
 export const solHistory = {
   id: 'solana',
   symbol: 'sol',
   name: 'Solana',
-  market_data: { current_price: { ngn: 351_920.12, usd: 228.7 } },
+  market_data: { current_price: { ngn: 351_920.12, usd: 228.7, eur: 196.4 } },
 };
