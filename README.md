@@ -5,7 +5,7 @@ Your phone pings back what the market is doing.
 [![CI](https://github.com/softalpha0/sonar/actions/workflows/ci.yml/badge.svg)](https://github.com/softalpha0/sonar/actions/workflows/ci.yml)
 
 - **Demo video:** _coming soon_
-- **APK download:** _coming soon (GitHub Release)_
+- **APK download:** [sonar-1.0.0.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.0/sonar-1.0.0.apk) (77 MB, Android arm64; [release notes](https://github.com/softalpha0/sonar/releases/tag/v1.0.0))
 - **Proxy URL:** https://sonar-proxy.softalpha.workers.dev (try [`/health`](https://sonar-proxy.softalpha.workers.dev/health) or [`/hot`](https://sonar-proxy.softalpha.workers.dev/hot))
 
 ## Contents
@@ -38,7 +38,15 @@ _This section only lists features that work. It fills in as each one lands._
 
 ## Try it
 
-_Steps land here once the APK is released._
+1. On an Android phone, install the **Fake Wallet** test wallet from Solana Mobile (or use a real wallet such as Phantom or Solflare).
+2. Download [sonar-1.0.0.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.0/sonar-1.0.0.apk) and open it. Allow installs from your browser if Android asks.
+3. **Wallet** tab → **Connect Wallet** → pick your wallet and approve. **Tools** → **Sign Message** to see a signature.
+4. **Feel** → search `WIF` → tap dogwifhat. Turn the volume up: the phone clicks faster as buying heats up and thuds on big sells. Try a tokenized stock from the **Stocks** list too.
+5. **See** → point the camera at a token QR code, or paste an address, for the safety report. Switch to **Price** and photograph a ₦ price.
+6. **Wake** → **Start Replay**, then lock the phone. About a minute later a full-screen alarm rings over the lock screen, labelled "Replay · recorded data". Tap Snooze.
+7. Optional: **Wake** → **Alerts** → sign in and set a price alert. It arrives as a notification with a Swap button, even with the app closed.
+
+The release is signed with Sonar's own key. Certificate SHA-256: `F9:5E:01:D1:63:82:3E:37:4B:66:F1:85:38:0B:51:22:6D:24:60:7D:BD:C5:23:6D:F8:D6:45:2F:AD:7C:D9:5A`.
 
 ## How it works
 
@@ -283,7 +291,9 @@ sonar/
 
 - **9 Dec 2026** — Signed release APK (version 1.0.0, arm64, 77 MB), built locally and signed with Sonar's own key, which lives outside the repo. The first release build crashed on launch: Expo's template turns on R8 code shrinking, which removed a WorkManager class Notifee loads by name. Shrinking is now off for release builds. On the phone, from a fresh install with no dev server: Fake Wallet connect and sign, Feel on $WIF, and the Wake Replay alarm over the lock screen all work.
 
-**Next:** publish the APK as a GitHub Release, then a real small mainnet swap for `evidence/`.
+- **9 Dec 2026** — Published [v1.0.0 on GitHub Releases](https://github.com/softalpha0/sonar/releases/tag/v1.0.0) with the signed APK; the README links to it.
+
+**Next:** a real small mainnet swap for `evidence/`, then the demo video and screenshots.
 
 ### Overnight session, 8 Dec 2026 (unattended)
 
