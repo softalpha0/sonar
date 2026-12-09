@@ -5,7 +5,7 @@ import { useMobileWallet } from '@wallet-ui/react-native-kit'
 import { Button } from 'heroui-native/button'
 import { useState } from 'react'
 import { Modal, Pressable, Text, View } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { $onboarded, setOnboarded } from '@/features/sonar/settings'
 import { ensureSession } from '@/features/wake/data-access/sonar-session'
@@ -46,6 +46,7 @@ export function OnboardingGate() {
   const [signedIn, setSignedIn] = useState(false)
   const { account, connect, signMessages } = useMobileWallet()
   const queryClient = useQueryClient()
+  const insets = useSafeAreaInsets()
 
   const finish = () => setOnboarded(true)
 
@@ -80,7 +81,8 @@ export function OnboardingGate() {
 
   return (
     <Modal animationType="fade" onRequestClose={() => undefined} statusBarTranslucent visible={!onboarded}>
-      <SafeAreaView className="flex-1 bg-black px-6 pb-6">
+      {/* Plain View + insets: Uniwind does not style SafeAreaView, which left everything bunched at the top. */}
+      <View className="flex-1 bg-black px-6" style={{ paddingTop: insets.top + 8, paddingBottom: insets.bottom + 24 }}>
         <View className="flex-row justify-end py-3">
           <Pressable accessibilityRole="button" hitSlop={8} onPress={finish}>
             <Text className="text-base text-neutral-400">Skip</Text>
@@ -147,7 +149,7 @@ export function OnboardingGate() {
             </Pressable>
           ) : null}
         </View>
-      </SafeAreaView>
+      </View>
     </Modal>
   )
 }

@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useMobileWallet } from '@wallet-ui/react-native-kit'
 import { useRouter, type Href } from 'expo-router'
 import { ActivityIndicator, Pressable, Text, View } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { ShellUiPage } from '@/features/shell/ui/shell-ui-page'
 import { proxy } from '@/features/sonar/proxy'
@@ -40,9 +40,12 @@ export function HomeFeature() {
   const router = useRouter()
   const { account } = useMobileWallet()
   const hot = useQuery({ queryKey: ['hot'], queryFn: proxy.hot, staleTime: 60_000 })
+  // Uniwind only styles React Native's own components, so the safe-area spacing comes from this hook
+  // on a plain View (a SafeAreaView ignored className and Home collapsed to a blank screen).
+  const insets = useSafeAreaInsets()
 
   return (
-    <SafeAreaView className="flex-1 bg-black" edges={['top']}>
+    <View className="flex-1 bg-black" style={{ paddingTop: insets.top }}>
       <ShellUiPage>
         <View className="gap-1 pt-2">
           <Text className="text-3xl font-bold text-white">Sonar</Text>
@@ -126,6 +129,6 @@ export function HomeFeature() {
 
         <CoinGeckoAttribution />
       </ShellUiPage>
-    </SafeAreaView>
+    </View>
   )
 }
