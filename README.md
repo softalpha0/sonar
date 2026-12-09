@@ -207,6 +207,13 @@ adb reverse tcp:8081 tcp:8081
 cd .. && npx expo start --dev-client
 ```
 
+**Push notifications for threshold alerts (optional).** The app builds and runs without this; alerts are then saved but no push arrives. To get pushes in your own build:
+
+1. Expo project: `npx eas-cli login`, then in `apps/mobile` remove `owner` and `extra.eas.projectId` from `app.json` (they point at our project) and run `npx eas-cli init`.
+2. Firebase: create a project at console.firebase.google.com, add an Android app with package `com.softalpha.sonar` (or your own package name), download `google-services.json` into `apps/mobile/`. It is gitignored; `app.config.js` adds it to the build only when the file is there.
+3. Let Expo deliver through your Firebase: Firebase → Project settings → Service accounts → Generate new private key, then upload that file at expo.dev → your project → Credentials → Android → FCM V1 service account key. Delete the downloaded key afterwards and never commit it.
+4. Run `npx expo prebuild --platform android` and build again.
+
 ## Testing
 
 ```bash
