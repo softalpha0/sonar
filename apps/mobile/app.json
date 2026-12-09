@@ -78,6 +78,12 @@
     "web": {
       "favicon": "./assets/images/favicon.png",
       "output": "static"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "9ab727fb-cff9-4a03-918c-0e6e33bd2583"
+      }
+    },
+    "owner": "softalpha"
   }
 }
