@@ -54,12 +54,19 @@ export function WakeAlarms() {
 
   async function replay() {
     setProblem(null)
-    if (!(await ensureNotificationPermission())) {
-      setProblem('Sonar needs notifications to ring an alarm. Allow them in Settings.')
-      return
+    try {
+      if (status.replay) {
+        await stopReplay()
+        return
+      }
+      if (!(await ensureNotificationPermission())) {
+        setProblem('Sonar needs notifications to ring an alarm. Allow them in Settings.')
+        return
+      }
+      await startReplay(REPLAYS[0]!)
+    } catch (e) {
+      setProblem(e instanceof Error ? e.message : 'Could not start the Replay.')
     }
-    if (status.replay) await stopReplay()
-    else await startReplay(REPLAYS[0]!)
   }
 
   async function testAlarm() {
@@ -68,14 +75,18 @@ export function WakeAlarms() {
       setProblem('Sonar needs notifications to ring an alarm. Allow them in Settings.')
       return
     }
-    await fireAlarm({
-      mint: '',
-      symbol: 'Sonar',
-      title: 'Test alarm',
-      message: 'This is what a dump alarm looks like. No token is dumping.',
-      at: Date.now(),
-      replay: false,
-    })
+    try {
+      await fireAlarm({
+        mint: '',
+        symbol: 'Sonar',
+        title: 'Test alarm',
+        message: 'This is what a dump alarm looks like. No token is dumping.',
+        at: Date.now(),
+        replay: false,
+      })
+    } catch (e) {
+      setProblem(e instanceof Error ? e.message : 'Could not ring the test alarm.')
+    }
   }
 
   return (

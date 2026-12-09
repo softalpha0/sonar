@@ -107,7 +107,13 @@ export async function startWatching() {
   if ($watchlist.get().length === 0) throw new Error('Add a token to watch first (See → Report → Watch).')
   watching = true
   setStatus({ watching: true })
-  await showServiceNotification()
+  try {
+    await showServiceNotification()
+  } catch (e) {
+    watching = false
+    setStatus({ watching: false })
+    throw e
+  }
 }
 
 export async function stopWatching() {
@@ -121,7 +127,13 @@ export async function stopWatching() {
 export async function startReplay(replay: Replay) {
   replayRun = { replay, startedAt: Date.now(), fed: 0 }
   setStatus({ replay: { id: replay.id, title: replay.title, elapsedMs: 0, durationMs: replayDurationMs(replay) } })
-  await showServiceNotification()
+  try {
+    await showServiceNotification()
+  } catch (e) {
+    replayRun = null
+    setStatus({ replay: null })
+    throw e
+  }
 }
 
 export async function stopReplay() {
