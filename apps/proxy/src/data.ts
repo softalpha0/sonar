@@ -22,6 +22,7 @@ import {
   type CgTopHolders,
   type CgTradeAttributes,
 } from './coingecko';
+import { rwaInfoFor } from './stocks';
 import type { Env } from './env';
 import { HttpError, notFound } from './errors';
 
@@ -155,7 +156,11 @@ export async function loadReport(
   mint: string,
   nowMs = Date.now(),
 ): Promise<ReportResponse> {
-  const [info, pools] = await Promise.all([getTokenInfo(env, mint), getTokenPools(env, mint)]);
+  const [info, pools, rwa] = await Promise.all([
+    getTokenInfo(env, mint),
+    getTokenPools(env, mint),
+    rwaInfoFor(env, mint),
+  ]);
   if (!info && !pools?.data.length) throw notFound('Token not found on CoinGecko');
   const a = info?.data.attributes;
   const mainPool = pools ? pickMainPool(pools.data, mint) : null;
@@ -200,5 +205,6 @@ export async function loadReport(
     top10Pct,
     lastHour,
     report,
+    rwa,
   };
 }

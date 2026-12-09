@@ -103,6 +103,42 @@ export interface ReportResponse extends CoinGeckoStamp {
   top10Pct: number | null;
   lastHour: { buyVolumeUsd: number; sellVolumeUsd: number; tradeCount: number } | null;
   report: SafetyReport;
+  /** Set when the token is a tokenized stock CoinGecko tracks (one of the largest by market cap). */
+  rwa: RwaInfo | null;
+}
+
+/** A tokenized stock's Solana token, from CoinGecko's RWA endpoints. */
+export interface StockToken {
+  /** CoinGecko RWA id, e.g. "tesla". */
+  rwaId: string;
+  /** The company, e.g. "Tesla". */
+  stockName: string;
+  /** Stock ticker, e.g. "TSLA". */
+  ticker: string;
+  /** Token symbol, e.g. "TSLAX". */
+  symbol: string;
+  /** Token name, e.g. "Tesla xStock". */
+  name: string;
+  mint: string;
+  issuer: { id: string; name: string } | null;
+  /** Aggregated price of the tokenized stock across issuers, in USD. */
+  priceUsd: number | null;
+  change24hPct: number | null;
+  imageUrl: string | null;
+}
+
+export interface StocksResponse extends CoinGeckoStamp {
+  stocks: StockToken[];
+}
+
+/** Issuer facts shown on the report for a tokenized stock. */
+export interface RwaInfo {
+  rwaId: string;
+  stockName: string;
+  ticker: string;
+  issuer: { id: string; name: string } | null;
+  /** How many other issuers have a Solana token for the same stock. */
+  otherSolanaIssuers: number;
 }
 
 export interface SolNgnResponse extends CoinGeckoStamp {
