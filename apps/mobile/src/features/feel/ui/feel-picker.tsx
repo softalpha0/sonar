@@ -22,6 +22,7 @@ export function FeelPicker({ owner, onPick }: { owner: Address | undefined; onPi
     staleTime: 60_000,
   })
   const hot = useQuery({ queryKey: ['hot'], queryFn: proxy.hot, staleTime: 60_000 })
+  const stocks = useQuery({ queryKey: ['stocks'], queryFn: proxy.stocks, staleTime: 30 * 60_000 })
   const holdings = useHoldings(owner)
 
   return (
@@ -95,6 +96,30 @@ export function FeelPicker({ owner, onPick }: { owner: Address | undefined; onPi
             />
           ) : null,
         )}
+      </Section>
+
+      <Section title="Stocks">
+        <Note text="Tokenized stocks on Solana: tokens backed by real shares, issued by a company such as xStocks. They trade around the clock here, even when Wall Street is closed." />
+        {stocks.isLoading ? <Loading /> : null}
+        {stocks.error ? <Note text={(stocks.error as Error).message} /> : null}
+        {stocks.data && stocks.data.stocks.length === 0 ? <Note text="No tokenized stocks found right now." /> : null}
+        {stocks.data?.stocks.map((s) => (
+          <TokenRow
+            key={s.mint}
+            imageUrl={s.imageUrl}
+            title={`${s.symbol} · ${s.stockName}`}
+            subtitle={`${s.ticker} stock token${s.issuer ? `, issued by ${s.issuer.name}` : ''}`}
+            right={
+              s.change24hPct != null
+                ? formatPct(s.change24hPct, 1)
+                : s.priceUsd != null
+                  ? formatUsd(s.priceUsd)
+                  : undefined
+            }
+            rightColor={(s.change24hPct ?? 0) >= 0 ? 'text-green-500' : 'text-red-500'}
+            onPress={() => onPick(s.mint)}
+          />
+        ))}
       </Section>
     </View>
   )

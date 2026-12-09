@@ -116,6 +116,23 @@ function ReportBody({ data, alert }: { data: ReportResponse; alert?: string }) {
         </View>
       </View>
 
+      {data.rwa ? (
+        <View className="gap-2 rounded-2xl border border-sky-700 bg-sky-950 p-4">
+          <Text className="text-xs font-semibold uppercase tracking-wider text-sky-300">Tokenized stock</Text>
+          <Text className="text-base text-white">
+            Tracks {data.rwa.stockName} ({data.rwa.ticker}) shares
+            {data.rwa.issuer ? `, issued by ${data.rwa.issuer.name}` : ''}.
+          </Text>
+          <Text className="text-sm text-sky-100">
+            The issuer keeps the right to mint and freeze tokens so it can follow securities rules, which is why those
+            two checks show red. You are trusting {data.rwa.issuer?.name ?? 'the issuer'} to hold the real shares.
+            {data.rwa.otherSolanaIssuers > 0
+              ? ` ${data.rwa.otherSolanaIssuers} other issuer${data.rwa.otherSolanaIssuers === 1 ? '' : 's'} also offer${data.rwa.otherSolanaIssuers === 1 ? 's' : ''} ${data.rwa.ticker} on Solana.`
+              : ''}
+          </Text>
+        </View>
+      ) : null}
+
       <View className="flex-row gap-3">
         <Fact label="Liquidity" value={pool?.reserveUsd != null ? formatUsd(pool.reserveUsd) : '—'} />
         <Fact label="Pool age" value={ageMs != null && ageMs > 0 ? formatDuration(ageMs) : '—'} />

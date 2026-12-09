@@ -6,6 +6,7 @@ import type {
   OhlcvResponse,
   ReportResponse,
   SearchResponse,
+  StocksResponse,
   SolNgnResponse,
   TokenResponse,
   TokensResponse,
@@ -80,6 +81,7 @@ const q = (params: Record<string, string | number | undefined>) => {
 
 export const proxy = {
   hot: () => proxyFetch<HotResponse>('/hot'),
+  stocks: () => proxyFetch<StocksResponse>('/stocks'),
   search: (query: string) => proxyFetch<SearchResponse>(`/search${q({ q: query })}`),
   token: (mint: string) => proxyFetch<TokenResponse>(`/token/${mint}`),
   report: (mint: string) => proxyFetch<ReportResponse>(`/token/${mint}/report`),
