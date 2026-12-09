@@ -6,8 +6,10 @@ import { HttpError } from './errors';
  * KV layout:
  *   alert:{wallet}:{id} → ThresholdAlert JSON
  *   push:{wallet}       → Expo push token
+ *   seeker:{wallet}     → SeekerStatus JSON, expires after an hour
  */
-export const MAX_ALERTS_PER_WALLET = 20;
+/** Alerts per wallet. Seeker holders get more (see seeker.ts). */
+export const MAX_ALERTS_PER_WALLET = 10;
 
 export function kv(env: Env): KVNamespace {
   if (!env.ALERTS) throw new HttpError(503, 'ALERTS KV namespace is not bound', 'not_configured');

@@ -11,6 +11,7 @@ import { verifySignIn } from '../auth';
 import type { Env } from '../env';
 import { badRequest, notFound } from '../errors';
 import { isExpoPushToken } from '../push';
+import { getSeekerStatus } from '../seeker';
 
 export const alertRoutes = new Hono<{ Bindings: Env }>();
 
@@ -50,7 +51,13 @@ alertRoutes.post('/alerts', async (c) => {
   }
   const existing = await listAlertsFor(c.env, wallet);
   if (existing.length >= MAX_ALERTS_PER_WALLET) {
-    throw badRequest(`You can keep up to ${MAX_ALERTS_PER_WALLET} alerts`);
+    // Only ask the chain when the base limit is reached: Seeker holders may keep more.
+    const { maxAlerts, seeker } = await getSeekerStatus(c.env, wallet);
+    if (existing.length >= maxAlerts) {
+      throw badRequest(
+        `You can keep up to ${maxAlerts} alerts${seeker ? '' : ' (Seeker holders can keep more)'}`,
+      );
+    }
   }
   const alert: ThresholdAlert = {
     id: crypto.randomUUID(),
@@ -72,6 +79,12 @@ alertRoutes.delete('/alerts/:id', async (c) => {
   if (!/^[0-9a-f-]{36}$/i.test(id)) throw badRequest('id is not an alert id');
   if (!(await deleteAlert(c.env, wallet, id))) throw notFound('Alert not found');
   return c.json({ deleted: id });
+});
+
+/** Seeker perk status for the signed-in wallet (badge + alert limit in the app). */
+alertRoutes.get('/seeker', async (c) => {
+  const wallet = await signedInWallet(c);
+  return c.json({ source: 'solana', ...(await getSeekerStatus(c.env, wallet)) });
 });
 
 /** The app sends its Expo push token after sign-in so the cron can reach it. */
