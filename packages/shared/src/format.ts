@@ -9,6 +9,18 @@ export function formatUsd(value: number): string {
   return `${sign}$${abs.toPrecision(2)}`;
 }
 
+/** Short form for stat tiles and lists, always one line: "$206.6K", "$14.2M", "$950", "$0.0042". */
+export function formatUsdCompact(value: number): string {
+  const abs = Math.abs(value);
+  const sign = value < 0 ? '-' : '';
+  if (abs >= 1_000_000_000) return `${sign}$${trim(abs / 1_000_000_000)}B`;
+  if (abs >= 1_000_000) return `${sign}$${trim(abs / 1_000_000)}M`;
+  // 999,950 and up would round to "1000K"; show it as millions instead.
+  if (abs >= 999_950) return `${sign}$1M`;
+  if (abs >= 1_000) return `${sign}$${trim(abs / 1_000)}K`;
+  return formatUsd(value);
+}
+
 /** "₦3,500", "₦1,250,000" */
 export function formatNgn(value: number): string {
   return `₦${Math.round(value).toLocaleString('en-US')}`;

@@ -1,8 +1,26 @@
 import { describe, expect, it } from 'vitest';
-import { formatDuration, formatNgn, formatPct, formatSol, formatUsd } from '../src/format';
+import {
+  formatDuration,
+  formatNgn,
+  formatPct,
+  formatSol,
+  formatUsd,
+  formatUsdCompact,
+} from '../src/format';
 import { clamp, toNumber } from '../src/math';
 
 describe('format', () => {
+  it('keeps stat-tile money short', () => {
+    expect(formatUsdCompact(206_626)).toBe('$206.6K');
+    expect(formatUsdCompact(6200)).toBe('$6.2K');
+    expect(formatUsdCompact(1000)).toBe('$1K');
+    expect(formatUsdCompact(999_960)).toBe('$1M');
+    expect(formatUsdCompact(14_200_000)).toBe('$14.2M');
+    expect(formatUsdCompact(950)).toBe('$950');
+    expect(formatUsdCompact(0)).toBe('$0');
+    expect(formatUsdCompact(-2500)).toBe('-$2.5K');
+  });
+
   it('formats money and time in plain words', () => {
     expect(formatUsd(6200)).toBe('$6,200');
     expect(formatUsd(14_200_000)).toBe('$14.2M');

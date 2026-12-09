@@ -293,6 +293,7 @@ sonar/
 
 - **9 Dec 2026** — Published [v1.0.0 on GitHub Releases](https://github.com/softalpha0/sonar/releases/tag/v1.0.0) with the signed APK; the README links to it.
 - **9 Dec 2026** — Navigation fixes from phone testing (in the next build, not in 1.0.0): a "‹ Tokens" link and a "Change token" button on the live Feel view, and Android back returns to the token list and stops the sound, vibration and polling. The swap sheet has a Close button. The safety report always has See underneath it, so back works even when it was opened from a push alert.
+- **9 Dec 2026** — More phone fixes for the next build: money in stat tiles and lists is short and on one line ($206.6K, not $206,626 wrapping), and Feel is silent and says "Quiet" when nothing traded in the last 10 seconds (it used to tick once a second).
 
 **Next:** a real small mainnet swap for `evidence/`, then the demo video and screenshots.
 

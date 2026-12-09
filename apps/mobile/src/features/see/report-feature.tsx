@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons'
-import { formatDuration, formatUsd, type CheckStatus, type ReportResponse } from '@sonar/shared'
+import { formatDuration, formatUsd, formatUsdCompact, type CheckStatus, type ReportResponse } from '@sonar/shared'
 import { useQuery } from '@tanstack/react-query'
 import { useRouter } from 'expo-router'
 import { Button } from 'heroui-native/button'
@@ -134,7 +134,7 @@ function ReportBody({ data, alert }: { data: ReportResponse; alert?: string }) {
       ) : null}
 
       <View className="flex-row gap-3">
-        <Fact label="Liquidity" value={pool?.reserveUsd != null ? formatUsd(pool.reserveUsd) : '—'} />
+        <Fact label="Liquidity" value={pool?.reserveUsd != null ? formatUsdCompact(pool.reserveUsd) : '—'} />
         <Fact label="Pool age" value={ageMs != null && ageMs > 0 ? formatDuration(ageMs) : '—'} />
         <Fact label="Top 10 hold" value={data.top10Pct != null ? `${Math.round(data.top10Pct)}%` : '—'} />
       </View>
@@ -203,7 +203,9 @@ function Fact({ label, value }: { label: string; value: string }) {
   return (
     <View className="flex-1 rounded-2xl bg-neutral-900 p-3">
       <Text className="text-xs text-neutral-400">{label}</Text>
-      <Text className="text-lg font-bold text-white">{value}</Text>
+      <Text adjustsFontSizeToFit className="text-lg font-bold text-white" numberOfLines={1}>
+        {value}
+      </Text>
     </View>
   )
 }

@@ -40,7 +40,7 @@ describe('computeHeat', () => {
 
   it('handles no trades and zero liquidity without NaN', () => {
     const h = computeHeat([], 0, NOW);
-    expect(h).toMatchObject({ heat: 0, clickRate: 1, buyShare: 0.5, pitch: 1 });
+    expect(h).toMatchObject({ heat: 0, clickRate: 0, buyShare: 0.5, pitch: 1 });
   });
 });
 

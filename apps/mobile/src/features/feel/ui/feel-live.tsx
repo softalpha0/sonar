@@ -3,6 +3,7 @@ import {
   buildSafetyReport,
   formatPct,
   formatUsd,
+  formatUsdCompact,
   volumeSplit,
   type Candle,
   type TokenResponse,
@@ -48,6 +49,8 @@ export function FeelLive({
   const heat = engine.heat
   const symbol = token.symbol ?? token.name ?? 'Token'
   const liquidity = engine.liquidityUsd ?? token.mainPool?.reserveUsd ?? null
+  // No trades in the 10 s window: silent, and the ring says so.
+  const idle = !heat || heat.clickRate <= 0
 
   return (
     <View className="gap-5">
@@ -84,9 +87,9 @@ export function FeelLive({
         buyShare={heat?.buyShare ?? 0.5}
         clickRate={heat?.clickRate ?? 1}
         heat={heat?.heat ?? 0}
-        label={engine.status === 'loading' ? '…' : engine.quiet ? 'Quiet' : heatWord(heat?.heat ?? 0)}
-        quiet={engine.quiet || engine.status !== 'live'}
-        sublabel={engine.quiet || !heat ? undefined : `${heat.clickRate.toFixed(1)} clicks/s`}
+        label={engine.status === 'loading' ? '…' : engine.quiet || idle ? 'Quiet' : heatWord(heat.heat)}
+        quiet={engine.quiet || idle || engine.status !== 'live'}
+        sublabel={engine.quiet || idle ? undefined : `${heat.clickRate.toFixed(1)} clicks/s`}
       />
 
       {engine.status === 'error' ? (
@@ -97,14 +100,19 @@ export function FeelLive({
       {muted ? <Text className="text-center text-sm text-amber-400">Muted: no sound or vibration.</Text> : null}
 
       <View className="flex-row gap-3">
-        <Stat label="Buys, 10 s" value={`${heat?.buyCount ?? 0}`} detail={formatUsd(heat?.buyUsd ?? 0)} tone="buy" />
+        <Stat
+          label="Buys, 10 s"
+          value={`${heat?.buyCount ?? 0}`}
+          detail={formatUsdCompact(heat?.buyUsd ?? 0)}
+          tone="buy"
+        />
         <Stat
           label="Sells, 10 s"
           value={`${heat?.sellCount ?? 0}`}
-          detail={formatUsd(heat?.sellUsd ?? 0)}
+          detail={formatUsdCompact(heat?.sellUsd ?? 0)}
           tone="sell"
         />
-        <Stat label="Liquidity" value={liquidity != null ? formatUsd(liquidity) : '—'} />
+        <Stat label="Liquidity" value={liquidity != null ? formatUsdCompact(liquidity) : '—'} />
       </View>
 
       <View className="flex-row gap-3">
@@ -182,9 +190,17 @@ function Stat({
   const color = tone === 'buy' ? 'text-green-500' : tone === 'sell' ? 'text-red-500' : 'text-white'
   return (
     <View className="flex-1 rounded-2xl bg-neutral-900 p-3">
-      <Text className="text-xs text-neutral-400">{label}</Text>
-      <Text className={`text-xl font-bold ${color}`}>{value}</Text>
-      {detail ? <Text className="text-xs text-neutral-400">{detail}</Text> : null}
+      <Text className="text-xs text-neutral-400" numberOfLines={1}>
+        {label}
+      </Text>
+      <Text adjustsFontSizeToFit className={`text-xl font-bold ${color}`} numberOfLines={1}>
+        {value}
+      </Text>
+      {detail ? (
+        <Text className="text-xs text-neutral-400" numberOfLines={1}>
+          {detail}
+        </Text>
+      ) : null}
     </View>
   )
 }
@@ -198,7 +214,7 @@ function RecentTrades({ trades }: { trades: Trade[] }) {
           <Text className={t.kind === 'buy' ? 'text-green-500' : 'text-red-500'}>
             {t.kind === 'buy' ? 'Buy' : 'Sell'}
           </Text>
-          <Text className="text-white">{formatUsd(t.volumeUsd)}</Text>
+          <Text className="text-white">{formatUsdCompact(t.volumeUsd)}</Text>
           <Text className="text-neutral-400">{new Date(t.timestamp).toLocaleTimeString()}</Text>
         </View>
       ))}

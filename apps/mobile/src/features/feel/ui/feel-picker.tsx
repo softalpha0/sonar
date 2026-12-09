@@ -1,4 +1,4 @@
-import { formatPct, formatUsd, isSolanaAddress } from '@sonar/shared'
+import { formatPct, formatUsd, formatUsdCompact, isSolanaAddress } from '@sonar/shared'
 import { useQuery } from '@tanstack/react-query'
 import type { Address } from '@solana/kit'
 import { Button } from 'heroui-native/button'
@@ -52,7 +52,7 @@ export function FeelPicker({ owner, onPick }: { owner: Address | undefined; onPi
               <TokenRow
                 key={p.address}
                 title={p.name ?? p.mint}
-                subtitle={`Liquidity ${p.reserveUsd != null ? formatUsd(p.reserveUsd) : 'unknown'}`}
+                subtitle={`Liquidity ${p.reserveUsd != null ? formatUsdCompact(p.reserveUsd) : 'unknown'}`}
                 right={p.priceUsd != null ? formatUsd(p.priceUsd) : undefined}
                 onPress={() => onPick(p.mint!)}
               />
@@ -74,7 +74,7 @@ export function FeelPicker({ owner, onPick }: { owner: Address | undefined; onPi
             imageUrl={h.imageUrl}
             title={h.symbol ?? h.name ?? h.mint}
             subtitle={`${h.amount.toLocaleString('en-US', { maximumFractionDigits: 4 })} ${h.symbol ?? ''}`.trim()}
-            right={h.valueUsd != null ? formatUsd(h.valueUsd) : undefined}
+            right={h.valueUsd != null ? formatUsdCompact(h.valueUsd) : undefined}
             onPress={() => onPick(h.mint)}
           />
         ))}
@@ -89,7 +89,7 @@ export function FeelPicker({ owner, onPick }: { owner: Address | undefined; onPi
             <TokenRow
               key={p.address}
               title={p.name ?? p.mint}
-              subtitle={`1 h volume ${p.volumeH1Usd != null ? formatUsd(p.volumeH1Usd) : 'unknown'}`}
+              subtitle={`1 h volume ${p.volumeH1Usd != null ? formatUsdCompact(p.volumeH1Usd) : 'unknown'}`}
               right={p.priceChangeH1Pct != null ? formatPct(p.priceChangeH1Pct, 1) : undefined}
               rightColor={(p.priceChangeH1Pct ?? 0) >= 0 ? 'text-green-500' : 'text-red-500'}
               onPress={() => onPick(p.mint!)}

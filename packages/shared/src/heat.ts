@@ -27,7 +27,7 @@ export interface HeatState {
   sellCount: number;
   /** 0..1 */
   heat: number;
-  /** Clicks per second, 1..12 */
+  /** Clicks per second: 0 when the window has no trades (silence), otherwise 1..12. */
   clickRate: number;
   /** Share of window volume that was buying, 0..1. 0.5 when there were no trades. */
   buyShare: number;
@@ -69,8 +69,11 @@ export function computeHeat(
   const refUsd = Math.max(10, liquidityUsd * config.refLiquidityShare);
   const heat = clamp(Math.log10(1 + buyUsd) / Math.log10(1 + refUsd), 0, 1);
 
+  // Nothing traded in the window: no clicks at all, so silence really means "nobody is trading".
   const clickRate =
-    config.minClicksPerSecond + heat * (config.maxClicksPerSecond - config.minClicksPerSecond);
+    buyCount + sellCount === 0
+      ? 0
+      : config.minClicksPerSecond + heat * (config.maxClicksPerSecond - config.minClicksPerSecond);
 
   const total = buyUsd + sellUsd;
   const buyShare = total > 0 ? buyUsd / total : 0.5;

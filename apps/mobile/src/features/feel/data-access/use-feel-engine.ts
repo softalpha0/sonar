@@ -185,7 +185,7 @@ export function useFeelEngine({
     }
 
     const clickLoop = () => {
-      if (first || quiet || !heat) {
+      if (first || quiet || !heat || heat.clickRate <= 0) {
         later(clickLoop, QUIET_RECHECK_MS)
         return
       }
