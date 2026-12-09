@@ -62,7 +62,8 @@ export async function ensureChannels() {
     bypassDnd: true,
     sound: 'sonar_alarm',
     vibration: true,
-    vibrationPattern: [0, 600, 300, 600, 300, 600],
+    // Notifee wants pairs of positive numbers (wait ms, buzz ms); a leading 0 is rejected.
+    vibrationPattern: [300, 600, 300, 600],
   })
   await notifee.createChannel({
     id: SERVICE_CHANNEL,
