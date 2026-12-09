@@ -281,7 +281,9 @@ sonar/
 
 - **9 Dec 2026** — Push setup: EAS project linked, Firebase added to the build (its file stays out of git), FCM key uploaded to Expo by the owner. New app icon and splash (a ping: dot and three fading rings). OCR amount chips skip numbers over 8 digits (barcodes, phone and order numbers) unless ₦, N or NGN is next to them. Seeker perk on the proxy (SKR or Seeker Genesis Token → 30 alerts instead of 10, badge in Wake), checked live on mainnet. Tokenized stocks: a Stocks list in Feel and an issuer panel on the report, from CoinGecko's RWA endpoints, checked live (20 stocks, mostly xStocks). Local Gradle builds capped at 2 workers and a 2 GB heap after the PC overheated. Phone test, all passed: a threshold alert push arrived with the app closed and its Swap button opened the token's report; the new icon and splash show; the Stocks list loads and the report shows the issuer panel for TSLAx; the Seeker line shows the alert count (the Fake Wallet holds no SKR or Genesis Token, so no badge; the badge itself is untested on a real Seeker wallet).
 
-**Next:** a real small mainnet swap for `evidence/`, then the release APK.
+- **9 Dec 2026** — Signed release APK (version 1.0.0, arm64, 77 MB), built locally and signed with Sonar's own key, which lives outside the repo. The first release build crashed on launch: Expo's template turns on R8 code shrinking, which removed a WorkManager class Notifee loads by name. Shrinking is now off for release builds. On the phone, from a fresh install with no dev server: Fake Wallet connect and sign, Feel on $WIF, and the Wake Replay alarm over the lock screen all work.
+
+**Next:** publish the APK as a GitHub Release, then a real small mainnet swap for `evidence/`.
 
 ### Overnight session, 8 Dec 2026 (unattended)
 
