@@ -21,6 +21,7 @@ import { useAppCluster } from '@/features/cluster/data-access/cluster-provider'
 import { useHoldings } from '@/features/feel/data-access/use-holdings'
 import { executeSwap, SwapError, type SwapStep } from '@/features/swap/data-access/execute-swap'
 import { proxy } from '@/features/sonar/proxy'
+import { walletErrorMessage } from '@/features/wallet/util/wallet-error'
 
 const MAINNET = 'solana:mainnet' as SolanaClusterId
 
@@ -150,7 +151,7 @@ export function SwapSheet({
       queryClient.invalidateQueries({ queryKey: ['holdings'] })
       queryClient.invalidateQueries({ queryKey: ['sol-balance'] })
     } catch (e) {
-      const message = e instanceof Error ? friendlyWalletError(e.message) : 'Something went wrong.'
+      const message = walletErrorMessage(e, 'You cancelled in the wallet. Nothing was swapped.')
       setPhase({ kind: 'error', message, signature: e instanceof SwapError ? e.signature : undefined })
     }
   }
@@ -367,12 +368,6 @@ function toUnits(text: string, decimals: number | null): string | null {
   } catch {
     return null
   }
-}
-
-function friendlyWalletError(message: string): string {
-  if (/declin|reject|cancel/i.test(message)) return 'You cancelled in the wallet. Nothing was swapped.'
-  if (/no.*wallet|not found|activity/i.test(message)) return 'No wallet app answered. Is one installed?'
-  return message
 }
 
 function useDebounced<T>(value: T, ms: number): T {

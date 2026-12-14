@@ -10,6 +10,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { $onboarded, setOnboarded } from '@/features/sonar/settings'
 import { ensureSession } from '@/features/wake/data-access/sonar-session'
 import { ellipsify } from '@/features/wallet/util/ellipsify'
+import { walletErrorMessage } from '@/features/wallet/util/wallet-error'
 
 const CARDS: { icon: keyof typeof Ionicons.glyphMap; color: string; title: string; text: string }[] = [
   {
@@ -56,7 +57,7 @@ export function OnboardingGate() {
     try {
       await connect()
     } catch (e) {
-      setProblem(friendly(e))
+      setProblem(walletErrorMessage(e))
     } finally {
       setBusy(false)
     }
@@ -71,7 +72,7 @@ export function OnboardingGate() {
       queryClient.setQueryData(['sonar-session', account.address], session)
       setSignedIn(true)
     } catch (e) {
-      setProblem(friendly(e))
+      setProblem(walletErrorMessage(e))
     } finally {
       setBusy(false)
     }
@@ -132,11 +133,11 @@ export function OnboardingGate() {
             </Button>
           ) : !account ? (
             <Button isDisabled={busy} size="lg" onPress={() => void connectWallet()}>
-              <Button.Label>{busy ? 'Waiting for wallet…' : 'Connect wallet'}</Button.Label>
+              <Button.Label>{busy ? 'Waiting for wallet…' : problem ? 'Try again' : 'Connect wallet'}</Button.Label>
             </Button>
           ) : !signedIn ? (
             <Button isDisabled={busy} size="lg" onPress={() => void signIn()}>
-              <Button.Label>{busy ? 'Waiting for wallet…' : 'Sign in'}</Button.Label>
+              <Button.Label>{busy ? 'Waiting for wallet…' : problem ? 'Try again' : 'Sign in'}</Button.Label>
             </Button>
           ) : (
             <Button size="lg" onPress={finish}>
@@ -169,11 +170,3 @@ function Step({ number, label, done }: { number: number; label: string; done: bo
   )
 }
 
-function friendly(e: unknown): string {
-  const message = e instanceof Error ? e.message : String(e)
-  if (/declin|reject|cancel/i.test(message)) return 'You cancelled in the wallet. Try again when ready.'
-  if (/no.*wallet|not found|activity/i.test(message)) {
-    return 'No wallet app answered. Install a Solana wallet (or the Fake Wallet for testing) and try again.'
-  }
-  return message
-}

@@ -11,6 +11,7 @@ import { useWatchlist } from '@/features/sonar/watchlist'
 import { getAlertPushToken } from '@/features/wake/data-access/alert-push'
 import { alertsApi, type SeekerStatus } from '@/features/wake/data-access/alerts-api'
 import { ensureSession, loadSession, type SonarSession } from '@/features/wake/data-access/sonar-session'
+import { walletErrorMessage } from '@/features/wallet/util/wallet-error'
 
 const TYPES: { id: AlertType; label: string; unit: string; placeholder: string }[] = [
   { id: 'priceAbove', label: 'Price above', unit: 'USD', placeholder: '0.0025' },
@@ -74,7 +75,7 @@ export function WakeAlerts() {
 
   const signIn = useMutation({
     mutationFn: signedIn,
-    onError: (e) => setNote(e instanceof Error ? e.message : 'Sign-in failed.'),
+    onError: (e) => setNote(walletErrorMessage(e)),
   })
 
   const create = useMutation({
