@@ -2,12 +2,15 @@
 
 Your phone pings back what the market is doing.
 
+**[Watch the 3-min demo](https://youtu.be/DCrrVK4pYoA)**
+
 [![CI](https://github.com/softalpha0/sonar/actions/workflows/ci.yml/badge.svg)](https://github.com/softalpha0/sonar/actions/workflows/ci.yml)
 
 - **Status:** Submitted to the Solana dApp Store, in review.
-- **Demo video:** _coming soon_
+- **Seeker perk:** SKR or Seeker Genesis Token holders get 30 alerts instead of 10, checked on mainnet.
+- **Demo video:** [Watch the 3-min demo](https://youtu.be/DCrrVK4pYoA)
 - **APK download:** [sonar-1.0.3.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.3/sonar-1.0.3.apk) (77 MB, Android arm64; [release notes](https://github.com/softalpha0/sonar/releases/tag/v1.0.3))
-- **Proxy URL:** https://sonar-proxy.softalpha.workers.dev (try [`/health`](https://sonar-proxy.softalpha.workers.dev/health) or [`/hot`](https://sonar-proxy.softalpha.workers.dev/hot))
+- **Proxy URL:** `https://sonar-proxy.softalpha.workers.dev` (try [`/health`](https://sonar-proxy.softalpha.workers.dev/health) or [`/hot`](https://sonar-proxy.softalpha.workers.dev/hot))
 
 | Feel                                                                                                                                             | Token page                                                                                                                                                            | Wake (Replay)                                                                                                                                                                          | Report + swap                                                                                                                                      |
 | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -320,7 +323,7 @@ sonar/
 - **8 Dec 2026** — `apps/proxy`: every route from AGENTS.md section 5.3, alerts in KV, cron, Expo push. 33 passing tests. `wrangler deploy --dry-run` bundles it (87 KB); not deployed.
 - **8 Dec 2026** — Proxy tested live with `wrangler dev` and a real key: `/health`, `/token/:mint`, `/token/:mint/report`, `/pool/:address/trades`, `/pool/:address/liquidity` and `/fx/sol-ngn` all return live CoinGecko data.
 - **8 Dec 2026** — Fixed `/hot` returning no pools. Megafilter's `no_honeypot` check dropped every token whose honeypot status is "unknown" (most Solana tokens); now sends `include_unknown_honeypot_tokens=true`. `/hot` also drops pools under $50k reserve or $5k volume in the last hour (reserve filtered by CoinGecko, 1-hour volume in the Worker), keeps one pool per token (the deepest), and reads page 2 if fewer than 10 are left. Verified live.
-- **8 Dec 2026** — Proxy deployed to Cloudflare at https://sonar-proxy.softalpha.workers.dev with the `ALERTS` KV namespace, the CoinGecko key as a Worker secret, and the every-minute alerts cron. Verified live: `/health`, `/token/:mint` ($WIF), and `/hot` (10 distinct tokens, all above the reserve and 1-hour volume floors).
+- **8 Dec 2026** — Proxy deployed to Cloudflare at `https://sonar-proxy.softalpha.workers.dev` with the `ALERTS` KV namespace, the CoinGecko key as a Worker secret, and the every-minute alerts cron. Verified live: `/health`, `/token/:mint` ($WIF), and `/hot` (10 distinct tokens, all above the reserve and 1-hour volume floors).
 - **8 Dec 2026** — Proxy: added `/search` (find a token by name for Feel) and `/tokens` (names and prices for a wallet's holdings in one call). Verified live.
 - **8 Dec 2026** — Feel (Phase 2) written: token picker (search, paste, wallet holdings from Solana RPC for Token and Token-2022, Hot list), trade polling every 4 s with dedupe, playback at the measured feed delay, heat from the shared engine, clicks at 1–12 per second with pitch following the buy share, ping on big buys, thud on big sells, matching vibration, pulsing ring, buy/sell counters, liquidity, safety chip, sparkline, global mute. `npm run check` passes and the Android bundle builds; **not yet tested on a phone**.
 - **8 Dec 2026** — Swap sheet (Phase 3) written: Buy/Sell on Feel open a Jupiter quote (amount, minimum received, price impact, route, 0.5/1/3% slippage), Confirm builds the transaction on the proxy, the wallet signs and sends it through Mobile Wallet Adapter, then the app waits for confirmation and links to Solscan. Price impact over 1% warns, over 5% asks twice. Proxy quote verified live (0.01 SOL to $WIF via Raydium); **no swap sent yet**, that needs the phone and a funded wallet.
@@ -350,8 +353,7 @@ sonar/
 - **14 Dec 2026** — Research a token from Feel: tapping the token name or the Safety chip opens the full report (back returns to Feel, and Feel pauses meanwhile); the report links to GeckoTerminal and Solscan and copies the address; press and hold a token in any list to open its report. Published [v1.0.2 on GitHub Releases](https://github.com/softalpha0/sonar/releases/tag/v1.0.2) (versionCode 3, same key); installed on the test phone and it starts cleanly. The README links to it.
 - **14 Dec 2026** — Token page: one screen per token, opened by tapping a token anywhere. New proxy route `/token/:mint/page` (CoinGecko onchain token data + token info, plus the report) and chart ranges on `/pool/:address/ohlcv`, with tests; fields checked against CoinGecko's API docs and verified on the live proxy for $WIF and TSLAx. Published [v1.0.3 on GitHub Releases](https://github.com/softalpha0/sonar/releases/tag/v1.0.3) (versionCode 4, same key). Phone test passed: chart tabs, stats, socials, your position, full report and back, Feel it, Buy, Watch, the stock panel, long-press and Home.
 - **14 Dec 2026** — Four screenshots from the phone added to `docs/` and the top of this README (Feel, Token page, Wake Replay, report with a confirmed swap).
-
-**Next:** the demo video.
+- **14 Dec 2026** — Website, privacy policy and terms on GitHub Pages. v1.0.3 submitted to the Solana dApp Store (in review). [Demo video](https://youtu.be/DCrrVK4pYoA) published.
 
 ### Overnight session, 8 Dec 2026 (unattended)
 
