@@ -1,78 +1,198 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sonar privacy policy</title>
-<link rel="stylesheet" href="site.css">
-</head>
-<body>
-<main>
-  <nav><a href="./">Sonar</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://github.com/softalpha0/sonar">GitHub</a></nav>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sonar privacy policy</title>
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <main>
+      <nav>
+        <a href="./">Sonar</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a
+        ><a href="https://github.com/softalpha0/sonar">GitHub</a>
+      </nav>
 
-  <h1>Privacy policy</h1>
-  <p class="muted">Effective 14 December 2026. Applies to the Sonar Android app (com.softalpha.sonar) and the Sonar proxy server it talks to.</p>
+      <h1>Privacy policy</h1>
+      <p class="muted">
+        Effective 14 December 2026. Applies to the Sonar Android app (com.softalpha.sonar) and the
+        Sonar proxy server it talks to.
+      </p>
 
-  <p>Short version: Sonar has no accounts, no analytics, no ads and no tracking. It never sees your private keys. The only things kept on our server are the price alerts you choose to create, tied to your public wallet address. The source code is public at <a href="https://github.com/softalpha0/sonar">github.com/softalpha0/sonar</a>, so you can check everything below.</p>
+      <p>
+        Short version: Sonar has no accounts, no analytics, no ads and no tracking. It never sees
+        your private keys. The only things kept on our server are the price alerts you choose to
+        create, tied to your public wallet address. The source code is public at
+        <a href="https://github.com/softalpha0/sonar">github.com/softalpha0/sonar</a>, so you can
+        check everything below.
+      </p>
 
-  <h2>Your wallet and keys</h2>
-  <p>Sonar connects to a wallet app on your phone (such as Solflare) through Solana Mobile Wallet Adapter. Your private keys and seed phrase stay inside that wallet app. Sonar never sees, stores or sends them. Every transaction and message is shown and signed in your wallet app, and only after you approve it.</p>
-  <p>When you connect, Sonar learns your <strong>public</strong> wallet address. When you sign in, your wallet signs a plain-text message ("Sign in to Sonar · date · random number"). Sonar keeps that signature on your phone for up to 29 days and sends it with alert requests so the server knows the alerts are yours.</p>
+      <h2>Your wallet and keys</h2>
+      <p>
+        Sonar connects to a wallet app on your phone (such as Solflare) through Solana Mobile Wallet
+        Adapter. Your private keys and seed phrase stay inside that wallet app. Sonar never sees,
+        stores or sends them. Every transaction and message is shown and signed in your wallet app,
+        and only after you approve it.
+      </p>
+      <p>
+        When you connect, Sonar learns your <strong>public</strong> wallet address. When you sign
+        in, your wallet signs a plain-text message ("Sign in to Sonar · date · random number").
+        Sonar keeps that signature on your phone for up to 29 days and sends it with alert requests
+        so the server knows the alerts are yours.
+      </p>
 
-  <h2>What stays on your phone</h2>
-  <ul>
-    <li>Your settings (sound, vibration, sensitivity), your watched tokens and alarm settings.</li>
-    <li>The sign-in signature described above, in the phone's secure storage.</li>
-  </ul>
-  <p>All of this is deleted when you uninstall the app.</p>
+      <h2>What stays on your phone</h2>
+      <ul>
+        <li>
+          Your settings (sound, vibration, sensitivity), your watched tokens and alarm settings.
+        </li>
+        <li>The sign-in signature described above, in the phone's secure storage.</li>
+      </ul>
+      <p>All of this is deleted when you uninstall the app.</p>
 
-  <h2>What we store on our server</h2>
-  <p>Only if you create a threshold alert (Wake → Alerts), the Sonar proxy stores it in Cloudflare Workers KV:</p>
-  <table>
-    <tr><th>Data</th><th>Why</th><th>How long</th></tr>
-    <tr><td>Your public wallet address</td><td>To know whose alerts they are</td><td>Until you delete the alert</td></tr>
-    <tr><td>The alert: token address, token symbol, alert type, threshold, when it was created and last fired</td><td>To check it every minute and notify you</td><td>Until you delete the alert</td></tr>
-    <tr><td>An Expo push token for your phone, if your build can get one</td><td>To deliver alert notifications</td><td>Until you ask us to delete it</td></tr>
-    <tr><td>Whether your wallet holds the Seeker Genesis Token or SKR (read from the public blockchain)</td><td>Seeker holders can keep more alerts</td><td>1 hour</td></tr>
-  </table>
-  <p>We don't store your name, email, phone number, contacts, location or device identifiers. To have everything tied to your wallet deleted, delete your alerts in the app, or email us (address below) from any address with your public wallet address.</p>
+      <h2>What we store on our server</h2>
+      <p>
+        Only if you create a threshold alert (Wake → Alerts), the Sonar proxy stores it in
+        Cloudflare Workers KV:
+      </p>
+      <table>
+        <tr>
+          <th>Data</th>
+          <th>Why</th>
+          <th>How long</th>
+        </tr>
+        <tr>
+          <td>Your public wallet address</td>
+          <td>To know whose alerts they are</td>
+          <td>Until you delete the alert</td>
+        </tr>
+        <tr>
+          <td>
+            The alert: token address, token symbol, alert type, threshold, when it was created and
+            last fired
+          </td>
+          <td>To check it every minute and notify you</td>
+          <td>Until you delete the alert</td>
+        </tr>
+        <tr>
+          <td>An Expo push token for your phone, if your build can get one</td>
+          <td>To deliver alert notifications</td>
+          <td>Until you ask us to delete it</td>
+        </tr>
+        <tr>
+          <td>
+            Whether your wallet holds the Seeker Genesis Token or SKR (read from the public
+            blockchain)
+          </td>
+          <td>Seeker holders can keep more alerts</td>
+          <td>1 hour</td>
+        </tr>
+      </table>
+      <p>
+        We don't store your name, email, phone number, contacts, location or device identifiers. To
+        have everything tied to your wallet deleted, delete your alerts in the app, or email us
+        (address below) from any address with your public wallet address.
+      </p>
 
-  <h2>Camera</h2>
-  <p>Sonar asks for the camera only when you open See.</p>
-  <ul>
-    <li><strong>Token mode</strong> reads QR codes on the phone. Only the token address found in the code is used, to look up its report.</li>
-    <li><strong>Price mode</strong> takes a photo when you tap, and reads the price on the phone with Google ML Kit's on-device text recognition. The photo is never uploaded. It sits in the app's temporary cache, which Android clears.</li>
-  </ul>
+      <h2>Camera</h2>
+      <p>Sonar asks for the camera only when you open See.</p>
+      <ul>
+        <li>
+          <strong>Token mode</strong> reads QR codes on the phone. Only the token address found in
+          the code is used, to look up its report.
+        </li>
+        <li>
+          <strong>Price mode</strong> takes a photo when you tap, and reads the price on the phone
+          with Google ML Kit's on-device text recognition. The photo is never uploaded. It sits in
+          the app's temporary cache, which Android clears.
+        </li>
+      </ul>
 
-  <h2>Notifications</h2>
-  <p>Sonar asks for notification permission in Wake, to show dump alarms and alerts. The full-screen alarm is generated on the phone from live market data.</p>
+      <h2>Notifications</h2>
+      <p>
+        Sonar asks for notification permission in Wake, to show dump alarms and alerts. The
+        full-screen alarm is generated on the phone from live market data.
+      </p>
 
-  <h2>Network requests and third parties</h2>
-  <p>To work, Sonar sends some data to these services. Each has its own privacy policy.</p>
-  <table>
-    <tr><th>Service</th><th>What it receives</th></tr>
-    <tr><td>Sonar proxy, hosted on <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> Workers</td><td>The token and pool addresses you look up, your public wallet address for swaps and alerts, and, like any web server, your IP address. Cloudflare keeps request logs for a short time; we use them only to fix errors. Your IP is also used in memory to limit requests per minute.</td></tr>
-    <tr><td><a href="https://www.coingecko.com/en/privacy">CoinGecko API</a></td><td>Token and pool addresses, sent by our proxy. CoinGecko doesn't receive your IP address or wallet address.</td></tr>
-    <tr><td><a href="https://jup.ag">Jupiter</a></td><td>For swaps: the tokens, amount and your public wallet address, sent by our proxy, so Jupiter can build the transaction.</td></tr>
-    <tr><td>Solana RPC (api.mainnet-beta.solana.com)</td><td>Your public wallet address, sent from your phone, to read your token balances. Our proxy also uses Solana RPC for the Seeker check.</td></tr>
-    <tr><td><a href="https://expo.dev/privacy">Expo push service</a></td><td>Your push token and the alert text, when an alert fires.</td></tr>
-    <tr><td>Token logo image hosts</td><td>Your phone loads token logos straight from their image URLs, so those hosts see your IP address.</td></tr>
-  </table>
-  <p>We don't sell or share data with anyone else, and Sonar contains no analytics, advertising or crash-reporting SDKs.</p>
+      <h2>Network requests and third parties</h2>
+      <p>To work, Sonar sends some data to these services. Each has its own privacy policy.</p>
+      <table>
+        <tr>
+          <th>Service</th>
+          <th>What it receives</th>
+        </tr>
+        <tr>
+          <td>
+            Sonar proxy, hosted on
+            <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> Workers
+          </td>
+          <td>
+            The token and pool addresses you look up, your public wallet address for swaps and
+            alerts, and, like any web server, your IP address. Cloudflare keeps request logs for a
+            short time; we use them only to fix errors. Your IP is also used in memory to limit
+            requests per minute.
+          </td>
+        </tr>
+        <tr>
+          <td><a href="https://www.coingecko.com/en/privacy">CoinGecko API</a></td>
+          <td>
+            Token and pool addresses, sent by our proxy. CoinGecko doesn't receive your IP address
+            or wallet address.
+          </td>
+        </tr>
+        <tr>
+          <td><a href="https://jup.ag">Jupiter</a></td>
+          <td>
+            For swaps: the tokens, amount and your public wallet address, sent by our proxy, so
+            Jupiter can build the transaction.
+          </td>
+        </tr>
+        <tr>
+          <td>Solana RPC (api.mainnet-beta.solana.com)</td>
+          <td>
+            Your public wallet address, sent from your phone, to read your token balances. Our proxy
+            also uses Solana RPC for the Seeker check.
+          </td>
+        </tr>
+        <tr>
+          <td><a href="https://expo.dev/privacy">Expo push service</a></td>
+          <td>Your push token and the alert text, when an alert fires.</td>
+        </tr>
+        <tr>
+          <td>Token logo image hosts</td>
+          <td>
+            Your phone loads token logos straight from their image URLs, so those hosts see your IP
+            address.
+          </td>
+        </tr>
+      </table>
+      <p>
+        We don't sell or share data with anyone else, and Sonar contains no analytics, advertising
+        or crash-reporting SDKs.
+      </p>
 
-  <h2>The blockchain is public</h2>
-  <p>Swaps you sign are Solana transactions. They are public and permanent, and anyone can see them with your wallet address. That is how Solana works, not something Sonar controls.</p>
+      <h2>The blockchain is public</h2>
+      <p>
+        Swaps you sign are Solana transactions. They are public and permanent, and anyone can see
+        them with your wallet address. That is how Solana works, not something Sonar controls.
+      </p>
 
-  <h2>Children</h2>
-  <p>Sonar is not meant for people under 18.</p>
+      <h2>Children</h2>
+      <p>Sonar is not meant for people under 18.</p>
 
-  <h2>Changes</h2>
-  <p>If this policy changes, the new version is posted on this page with a new date. The full history is in the <a href="https://github.com/softalpha0/sonar/commits/main/docs/privacy.html">GitHub repository</a>.</p>
+      <h2>Changes</h2>
+      <p>
+        If this policy changes, the new version is posted on this page with a new date. The full
+        history is in the
+        <a href="https://github.com/softalpha0/sonar/commits/main/docs/privacy.html"
+          >GitHub repository</a
+        >.
+      </p>
 
-  <h2>Contact</h2>
-  <p><a href="mailto:softonchain@gmail.com">softonchain@gmail.com</a></p>
+      <h2>Contact</h2>
+      <p><a href="mailto:softonchain@gmail.com">softonchain@gmail.com</a></p>
 
-  <footer><a href="./">Sonar</a> · <a href="terms.html">Terms of use</a></footer>
-</main>
-</body>
+      <footer><a href="./">Sonar</a> · <a href="terms.html">Terms of use</a></footer>
+    </main>
+  </body>
 </html>
