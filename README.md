@@ -57,6 +57,13 @@ Tested on a real phone (Samsung Galaxy A04s, Android 14) unless marked otherwise
 
 ## Try it
 
+> **For judges**
+>
+> - Use the **Fake Wallet** or **Solflare**. Phantom does not connect on some phones (see Known limitations).
+> - Connect + Sign in works with the Fake Wallet at no cost.
+> - Swaps run on mainnet, so they need a real wallet with a little SOL. The Fake Wallet can sign but has no funds, so the swap won't land.
+> - To test Wake without waiting for a real dump: **Wake → Replay a real dump**.
+
 1. On an Android phone, install the **Fake Wallet** test wallet from Solana Mobile (or a real wallet such as Solflare; Phantom did not connect on our test phone, see Known limitations).
 2. Download [sonar-1.0.3.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.3/sonar-1.0.3.apk) and open it. Allow installs from your browser if Android asks.
 3. On first open, swipe through the three cards, then tap **Connect wallet** (pick your wallet and approve) and **Sign in** (your wallet signs a short message; it costs nothing). You land on **Home**.
@@ -125,7 +132,7 @@ flowchart LR
 | `GET /tokens?mints=<a,b,...>`                       | Name, symbol, logo and price for up to 50 mints in one call (wallet holdings)                                                                                                               | 30 s        |
 | `GET /fx/sol?vs=usd&date=YYYY-MM-DD`                | SOL in one of 20 currencies today and on a past date                                                                                                                                        | 60 s / 24 h |
 | `GET /fx/sol-ngn?date=DD-MM-YYYY`                   | SOL in naira (kept for the 1.0.0 app)                                                                                                                                                       | 60 s / 24 h |
-| `GET /fx/usdc-ngn`                                  | USDC in naira (for Pay)                                                                                                                                                                     | 60 s        |
+| `GET /fx/usdc-ngn`                                  | USDC in naira (used by the unfinished Pay feature on the `pay-wip` branch, not in this build)                                                                                               | 60 s        |
 | `GET /swap/quote`                                   | Jupiter quote, fixed allowed params (`ExactIn` or `ExactOut`)                                                                                                                               | none        |
 | `POST /swap/tx`                                     | Jupiter swap transaction for the user to sign (optional `destinationTokenAccount`)                                                                                                          | none        |
 | `GET/POST /alerts`, `DELETE /alerts/:id`            | The signed-in wallet's threshold alerts                                                                                                                                                     | none        |
@@ -140,27 +147,27 @@ Alert routes need a wallet sign-in: the app signs `Sign in to Sonar · {ISO date
 
 Every number Sonar shows comes from the CoinGecko Pro API, through the proxy. Endpoint names and response shapes were checked against the CoinGecko docs.
 
-| Sonar feature                                                    | CoinGecko endpoint                                                                                                                            | Proxy route                           |
-| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| Token header (price, 24 h change)                                | `/onchain/simple/networks/solana/token_price/{addresses}`                                                                                     | `/token/:mint`                        |
-| Safety (mint/freeze authority, honeypot, GT score, top-10 share) | `/onchain/networks/solana/tokens/{address}/info`                                                                                              | `/token/:mint`, `/token/:mint/report` |
-| Top holders                                                      | `/onchain/networks/solana/tokens/{address}/top_holders`                                                                                       | `/token/:mint/holders`                |
-| Main pool (highest `reserve_in_usd`)                             | `/onchain/networks/solana/tokens/{address}/pools`                                                                                             | `/token/:mint`, `/token/:mint/report` |
-| Live trades for Feel, sell pressure for the report               | `/onchain/networks/solana/pools/{pool}/trades`                                                                                                | `/pool/:address/trades`               |
-| Liquidity for dump detection                                     | `/onchain/networks/solana/pools/{pool}`                                                                                                       | `/pool/:address/liquidity`            |
-| Sparkline                                                        | `/onchain/networks/solana/pools/{pool}/ohlcv/{minute\|second}`                                                                                | `/pool/:address/ohlcv`                |
-| Token page: market cap, FDV, 24 h volume, liquidity              | `/onchain/networks/solana/tokens/{address}`                                                                                                   |
-| Token page: holders, website, X, Telegram, Discord               | `/onchain/networks/solana/tokens/{address}/info`                                                                                              |
-| Token page chart (1H / 24H / 7D)                                 | `/onchain/networks/solana/pools/{pool}/ohlcv/{minute\|hour}` with `aggregate` 1 / 15 / 1 and `include_empty_intervals=true`                   |
-| "Hot now" list                                                   | `/onchain/pools/megafilter?networks=solana&checks=no_honeypot&include_unknown_honeypot_tokens=true&reserve_in_usd_min=50000&sort=h1_trending` | `/hot`                                |
-| Token search on Feel                                             | `/onchain/search/pools?network=solana`                                                                                                        | `/search`                             |
-| Names and prices of wallet holdings                              | `/onchain/networks/solana/tokens/multi/{addresses}`                                                                                           | `/tokens`                             |
-| SOL in the price's currency today                                | `/simple/price?ids=solana&vs_currencies={currency},usd`                                                                                       | `/fx/sol`                             |
-| SOL in that currency on a past date                              | `/coins/solana/history?date=YYYY-MM-DD`                                                                                                       | `/fx/sol?date=`                       |
-| USDC in naira                                                    | `/simple/price?ids=usd-coin&vs_currencies=ngn`                                                                                                | `/fx/usdc-ngn`                        |
-| Threshold alerts (cron)                                          | `token_price` (batched, with `total_reserve_in_usd`) + `tokens/{address}/info`                                                                | scheduled                             |
-| Stocks list on Feel                                              | `/rwas/markets?asset_type=stock` + `/rwas/{id}?tokens=true` (Solana address and issuer of each stock token)                                   | `/stocks`                             |
-| Issuer panel on the report for a stock token                     | same RWA data, looked up by mint                                                                                                              | `/token/:mint/report`                 |
+| Sonar feature                                                                     | CoinGecko endpoint                                                                                                                            | Proxy route                           |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| Token header (price, 24 h change)                                                 | `/onchain/simple/networks/solana/token_price/{addresses}`                                                                                     | `/token/:mint`                        |
+| Safety (mint/freeze authority, honeypot, GT score, top-10 share)                  | `/onchain/networks/solana/tokens/{address}/info`                                                                                              | `/token/:mint`, `/token/:mint/report` |
+| Top holders                                                                       | `/onchain/networks/solana/tokens/{address}/top_holders`                                                                                       | `/token/:mint/holders`                |
+| Main pool (highest `reserve_in_usd`)                                              | `/onchain/networks/solana/tokens/{address}/pools`                                                                                             | `/token/:mint`, `/token/:mint/report` |
+| Live trades for Feel, sell pressure for the report                                | `/onchain/networks/solana/pools/{pool}/trades`                                                                                                | `/pool/:address/trades`               |
+| Liquidity for dump detection                                                      | `/onchain/networks/solana/pools/{pool}`                                                                                                       | `/pool/:address/liquidity`            |
+| Sparkline                                                                         | `/onchain/networks/solana/pools/{pool}/ohlcv/{minute\|second}`                                                                                | `/pool/:address/ohlcv`                |
+| Token page: market cap, FDV, 24 h volume, liquidity                               | `/onchain/networks/solana/tokens/{address}`                                                                                                   |
+| Token page: holders, website, X, Telegram, Discord                                | `/onchain/networks/solana/tokens/{address}/info`                                                                                              |
+| Token page chart (1H / 24H / 7D)                                                  | `/onchain/networks/solana/pools/{pool}/ohlcv/{minute\|hour}` with `aggregate` 1 / 15 / 1 and `include_empty_intervals=true`                   |
+| "Hot now" list                                                                    | `/onchain/pools/megafilter?networks=solana&checks=no_honeypot&include_unknown_honeypot_tokens=true&reserve_in_usd_min=50000&sort=h1_trending` | `/hot`                                |
+| Token search on Feel                                                              | `/onchain/search/pools?network=solana`                                                                                                        | `/search`                             |
+| Names and prices of wallet holdings                                               | `/onchain/networks/solana/tokens/multi/{addresses}`                                                                                           | `/tokens`                             |
+| SOL in the price's currency today                                                 | `/simple/price?ids=solana&vs_currencies={currency},usd`                                                                                       | `/fx/sol`                             |
+| SOL in that currency on a past date                                               | `/coins/solana/history?date=YYYY-MM-DD`                                                                                                       | `/fx/sol?date=`                       |
+| USDC in naira (unfinished Pay feature on the `pay-wip` branch, not in this build) | `/simple/price?ids=usd-coin&vs_currencies=ngn`                                                                                                | `/fx/usdc-ngn`                        |
+| Threshold alerts (cron)                                                           | `token_price` (batched, with `total_reserve_in_usd`) + `tokens/{address}/info`                                                                | scheduled                             |
+| Stocks list on Feel                                                               | `/rwas/markets?asset_type=stock` + `/rwas/{id}?tokens=true` (Solana address and issuer of each stock token)                                   | `/stocks`                             |
+| Issuer panel on the report for a stock token                                      | same RWA data, looked up by mint                                                                                                              | `/token/:mint/report`                 |
 
 Status: the proxy is deployed and every route above has been called against the live CoinGecko API, besides the tests with mocked responses.
 
@@ -186,9 +193,10 @@ Every screen that shows CoinGecko data carries the line "Data by CoinGecko API",
 
 Real swaps sent from the Sonar release APK on a phone, checked on chain with `getTransaction`. Details in [`evidence/`](evidence/).
 
-| Date (UTC)         | Swap                                             | Wallet                                                    | Result                  | Transaction                                                                                                                       |
-| ------------------ | ------------------------------------------------ | --------------------------------------------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| 14 Dec 2026, 10:20 | 0.01 SOL → 5.077 WIF via Jupiter v6 (Feel → Buy) | Solflare 2.34.0 on Android, through Mobile Wallet Adapter | Success, slot 481373773 | [4ouCZU…9GJpZPfC](https://solscan.io/tx/4ouCZUknz2LUGLYDLUg3W7a5wuaLsD1b5JUkGPSdRGxU3riV17R3LqWd2mH9QHoLYgubh3oUC82HkogS9GJpZPfC) |
+| Date (UTC)         | Swap                                                                 | Wallet                                                    | Result                  | Transaction                                                                                                                       |
+| ------------------ | -------------------------------------------------------------------- | --------------------------------------------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 14 Dec 2026, 10:20 | 0.01 SOL → 5.077 WIF via Jupiter v6 (Feel → Buy)                     | Solflare 2.34.0 on Android, through Mobile Wallet Adapter | Success, slot 481373773 | [4ouCZU…9GJpZPfC](https://solscan.io/tx/4ouCZUknz2LUGLYDLUg3W7a5wuaLsD1b5JUkGPSdRGxU3riV17R3LqWd2mH9QHoLYgubh3oUC82HkogS9GJpZPfC) |
+| 14 Dec 2026, 14:06 | 0.01 SOL → 308.34 Punch via Jupiter v6 (safety report → Buy, v1.0.3) | Solflare on Android, through Mobile Wallet Adapter        | Success, slot 481436715 | [5EBhuQ…L37a49ag](https://solscan.io/tx/5EBhuQYbEUyv5jRxmaYtPhb6s6NEx1PL3UByuLZysCJ5K3DVZYaLPtosgiZk9nr2jSxhmuUoayMP6PP6L37a49ag) |
 
 ## Solana dApp Store
 
@@ -302,7 +310,7 @@ sonar/
 
 ## Known limitations
 
-- Tested on one phone so far (Samsung Galaxy A04s, Android 14), with the Fake Wallet and Solflare. One real mainnet swap so far (see Verified on-chain evidence).
+- Tested on one phone so far (Samsung Galaxy A04s, Android 14), with the Fake Wallet and Solflare. Two real mainnet swaps so far, SOL → WIF and SOL → Punch (see Verified on-chain evidence).
 - Phantom 26.46.0 does not connect on our test phone (Samsung Galaxy A04s). Phone logs show Phantom receives Sonar's request but only reaches it after its own start-up (up to 20 seconds on this phone), and then does not complete the local connection before the Mobile Wallet Adapter library's fixed 30-second limit. That limit is inside Solana Mobile's Android library, not in Sonar. The Fake Wallet connects every time; Sonar now shows a plain message with Try again instead of the raw Java error.
 - The alarm turning the screen on over the lock screen depends on Android allowing full-screen notifications for Sonar; on Android 14 some phones turn this off by default (Wake has a button to open the setting).
 - Threshold alert pushes need Firebase in the build (`google-services.json`, not in the repo). Our build has it; a fresh clone builds without pushes until you add your own (see Run it yourself).
@@ -354,6 +362,7 @@ sonar/
 - **14 Dec 2026** — Token page: one screen per token, opened by tapping a token anywhere. New proxy route `/token/:mint/page` (CoinGecko onchain token data + token info, plus the report) and chart ranges on `/pool/:address/ohlcv`, with tests; fields checked against CoinGecko's API docs and verified on the live proxy for $WIF and TSLAx. Published [v1.0.3 on GitHub Releases](https://github.com/softalpha0/sonar/releases/tag/v1.0.3) (versionCode 4, same key). Phone test passed: chart tabs, stats, socials, your position, full report and back, Feel it, Buy, Watch, the stock panel, long-press and Home.
 - **14 Dec 2026** — Four screenshots from the phone added to `docs/` and the top of this README (Feel, Token page, Wake Replay, report with a confirmed swap).
 - **14 Dec 2026** — Website, privacy policy and terms on GitHub Pages. v1.0.3 submitted to the Solana dApp Store (in review). [Demo video](https://youtu.be/DCrrVK4pYoA) published.
+- **14 Dec 2026** — Second real mainnet swap recorded: 0.01 SOL → 308.34 Punch from the v1.0.3 safety report, signed in Solflare. Checked on chain; in `evidence/` and Verified on-chain evidence.
 
 ### Overnight session, 8 Dec 2026 (unattended)
 
@@ -372,7 +381,7 @@ sonar/
 7. The token info endpoint already returns the top-10 holder share, so `/token/:mint` and the report use it and only fall back to `top_holders` when it is missing.
 8. CoinGecko has a WebSocket `OnchainTrade` channel (Basic plan and up). Feel will poll `/pool/:address/trades` every 3–5 s for now; the WebSocket stays as a later upgrade (needs a Durable Object).
 9. Trades are de-duplicated by CoinGecko's trade id (which includes the log index) instead of the tx hash, so two swaps in one transaction are both counted.
-10. Jupiter: Swap API v1 at `https://api.jup.ag/swap/v1` (quote → swap). `lite-api.jup.ag` is deprecated. The key is optional: keyless works but is limited to about 0.5 requests per second. Jupiter now recommends v2 (`/order` + `/build`); v1 is kept because it supports `ExactOut` + `destinationTokenAccount` for Pay. The base URL is a variable in `wrangler.toml`.
+10. Jupiter: Swap API v1 at `https://api.jup.ag/swap/v1` (quote → swap). `lite-api.jup.ag` is deprecated. The key is optional: keyless works but is limited to about 0.5 requests per second. Jupiter now recommends v2 (`/order` + `/build`); v1 is kept because it supports `ExactOut` + `destinationTokenAccount`, which the unfinished Pay feature on the `pay-wip` branch needs (Pay is not in this build). The base URL is a variable in `wrangler.toml`.
 11. Alerts are tied to a wallet by a signed sign-in message (ed25519, checked in the Worker), not by a session store. Added `GET /alerts` (the app needs to list them) and `PUT /push-token` (where the app sends its Expo push token) to the routes in AGENTS.md.
 12. In-memory cache instead of the Cache API (which does not work on `workers.dev`).
 13. Dump sensitivity: Medium = the brief's numbers (3% sell, 30% liquidity, 25% price in 5 min). Low = 5% / 40% / 35%. High = 2% / 20% / 15%.

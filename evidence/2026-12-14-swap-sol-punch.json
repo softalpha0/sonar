@@ -1,0 +1,21 @@
+{
+  "what": "Sonar 1.0.3 (release APK): safety report for Punch -> Buy 0.01 SOL, Jupiter quote, signed and sent through Mobile Wallet Adapter (the docs/report-swap.png screenshot)",
+  "wallet_app": "Solflare (Android)",
+  "phone": "Samsung Galaxy A04s, Android 14",
+  "network": "mainnet-beta",
+  "signature": "5EBhuQYbEUyv5jRxmaYtPhb6s6NEx1PL3UByuLZysCJ5K3DVZYaLPtosgiZk9nr2jSxhmuUoayMP6PP6L37a49ag",
+  "solscan": "https://solscan.io/tx/5EBhuQYbEUyv5jRxmaYtPhb6s6NEx1PL3UByuLZysCJ5K3DVZYaLPtosgiZk9nr2jSxhmuUoayMP6PP6L37a49ag",
+  "signer": "8YkCjZep3N4AnP8M59uBnJgXkxwVjPYREehT4YBvDMhX",
+  "slot": 481436715,
+  "block_time_utc": "2026-12-14T14:06:52Z",
+  "status": "success (meta.err = null)",
+  "router_program": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 (Jupiter v6)",
+  "sol_spent_incl_fees_and_account_rent": 0.01078604,
+  "network_fee_lamports": 18690,
+  "received": {
+    "mint": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+    "symbol": "Punch",
+    "amount": 308.339424
+  },
+  "checked_with": "getTransaction (jsonParsed) on https://api.mainnet-beta.solana.com"
+}
