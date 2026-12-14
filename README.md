@@ -5,7 +5,7 @@ Your phone pings back what the market is doing.
 [![CI](https://github.com/softalpha0/sonar/actions/workflows/ci.yml/badge.svg)](https://github.com/softalpha0/sonar/actions/workflows/ci.yml)
 
 - **Demo video:** _coming soon_
-- **APK download:** [sonar-1.0.1.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.1/sonar-1.0.1.apk) (77 MB, Android arm64; [release notes](https://github.com/softalpha0/sonar/releases/tag/v1.0.1))
+- **APK download:** [sonar-1.0.2.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.2/sonar-1.0.2.apk) (77 MB, Android arm64; [release notes](https://github.com/softalpha0/sonar/releases/tag/v1.0.2))
 - **Proxy URL:** https://sonar-proxy.softalpha.workers.dev (try [`/health`](https://sonar-proxy.softalpha.workers.dev/health) or [`/hot`](https://sonar-proxy.softalpha.workers.dev/hot))
 
 ## Contents
@@ -36,8 +36,8 @@ Sonar turns live market data into things your phone can do: buzz, click, ring, a
 
 Tested on a real phone (Samsung Galaxy A04s, Android 14) unless marked otherwise.
 
-- **Feel.** Pick a Solana token (search, your wallet's tokens, the Hot list, or tokenized stocks like TSLAx and NVDAx). The phone clicks faster as buying heats up, pings on big buys and thuds on big sells. When nobody is trading, it goes quiet. It plays a few seconds behind the chain, at the trades' real spacing. Buy and Sell buttons open the swap sheet.
-- **See → Token.** Scan a token QR code (a mint, a Solana Pay link, or a Solscan, GeckoTerminal or Birdeye link) or paste an address. You get a verdict (Looks OK, Careful, Risky) and seven checks in plain sentences: liquidity, pool age, mint and freeze authority, top-10 holders, last-hour sell pressure, and CoinGecko's own score. Tokenized stocks also show who issues them.
+- **Feel.** Pick a Solana token (search, your wallet's tokens, the Hot list, or tokenized stocks like TSLAx and NVDAx). The phone clicks faster as buying heats up, pings on big buys and thuds on big sells. When nobody is trading, it goes quiet. It plays a few seconds behind the chain, at the trades' real spacing. Buy and Sell buttons open the swap sheet. Tap the token's name or the Safety chip for its full safety report; press and hold any token in a list to open the report without starting Feel.
+- **See → Token.** Scan a token QR code (a mint, a Solana Pay link, or a Solscan, GeckoTerminal or Birdeye link) or paste an address. You get a verdict (Looks OK, Careful, Risky) and seven checks in plain sentences: liquidity, pool age, mint and freeze authority, top-10 holders, last-hour sell pressure, and CoinGecko's own score. Tokenized stocks also show who issues them. From the report you can open the token's main pool on GeckoTerminal, open it on Solscan, or copy its address.
 - **See → Price.** Photograph a price in any of 20 currencies ($, €, £, ₦, ₹, ¥ and more). Sonar reads it on the phone, shows it in SOL today, and shows what that money would be worth now if it had gone into SOL 1 month to 3 years ago. One tap buys that much SOL. (Tested on the phone with naira and US dollar prices; the other currencies use the same code path.)
 - **Wake → Alarms.** Watch tokens in a background service. A big sell, a liquidity pull or a fast crash fires a full-screen alarm over the lock screen, with Exit now and Snooze. "Replay a real dump" plays a recorded CoinGecko trade sequence and is labelled Replay.
 - **Wake → Alerts.** Set price above/below, liquidity below or top-10 holders above. The proxy checks every minute and sends a push with a Swap button, even with the app closed. Holders of SKR or a Seeker Genesis Token can keep 30 alerts instead of 10 (checked in tests and on mainnet data, not yet with a real Seeker wallet in the app).
@@ -46,7 +46,7 @@ Tested on a real phone (Samsung Galaxy A04s, Android 14) unless marked otherwise
 ## Try it
 
 1. On an Android phone, install the **Fake Wallet** test wallet from Solana Mobile (or a real wallet such as Solflare; Phantom did not connect on our test phone, see Known limitations).
-2. Download [sonar-1.0.1.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.1/sonar-1.0.1.apk) and open it. Allow installs from your browser if Android asks.
+2. Download [sonar-1.0.2.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.2/sonar-1.0.2.apk) and open it. Allow installs from your browser if Android asks.
 3. On first open, swipe through the three cards, then tap **Connect wallet** (pick your wallet and approve) and **Sign in** (your wallet signs a short message; it costs nothing). You land on **Home**.
 4. **Feel** → search `WIF` → tap dogwifhat. Turn the volume up: the phone clicks faster as buying heats up and thuds on big sells. Try a tokenized stock from the **Stocks** list too.
 5. **See** → point the camera at a token QR code, or paste an address, for the safety report. Switch to **Price** and photograph a price in any currency ($, €, £, ₦ …).
@@ -316,6 +316,7 @@ sonar/
 
 - **14 Dec 2026** — Published [v1.0.1 on GitHub Releases](https://github.com/softalpha0/sonar/releases/tag/v1.0.1) (versionCode 2, arm64, signed with the same key as 1.0.0); the README links to it.
 - **14 Dec 2026** — First real mainnet swap from the 1.0.1 release APK: 0.01 SOL → 5.077 WIF through the swap sheet, signed in Solflare over Mobile Wallet Adapter. Checked on chain; signature in `evidence/` and in Verified on-chain evidence.
+- **14 Dec 2026** — Research a token from Feel: tapping the token name or the Safety chip opens the full report (back returns to Feel, and Feel pauses meanwhile); the report links to GeckoTerminal and Solscan and copies the address; press and hold a token in any list to open its report. Published [v1.0.2 on GitHub Releases](https://github.com/softalpha0/sonar/releases/tag/v1.0.2) (versionCode 3, same key); installed on the test phone and it starts cleanly. The README links to it.
 
 **Next:** screenshots and the demo video.
 
