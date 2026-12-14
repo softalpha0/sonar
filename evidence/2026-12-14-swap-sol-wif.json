@@ -1,0 +1,21 @@
+{
+  "what": "Sonar 1.0.1 (release APK) swap sheet: Feel -> dogwifhat -> Buy 0.01 SOL, Jupiter quote, signed and sent through Mobile Wallet Adapter",
+  "wallet_app": "Solflare 2.34.0 (Android)",
+  "phone": "Samsung Galaxy A04s, Android 14",
+  "network": "mainnet-beta",
+  "signature": "4ouCZUknz2LUGLYDLUg3W7a5wuaLsD1b5JUkGPSdRGxU3riV17R3LqWd2mH9QHoLYgubh3oUC82HkogS9GJpZPfC",
+  "solscan": "https://solscan.io/tx/4ouCZUknz2LUGLYDLUg3W7a5wuaLsD1b5JUkGPSdRGxU3riV17R3LqWd2mH9QHoLYgubh3oUC82HkogS9GJpZPfC",
+  "signer": "8YkCjZep3N4AnP8M59uBnJgXkxwVjPYREehT4YBvDMhX",
+  "slot": 481373773,
+  "block_time_utc": "2026-12-14T10:20:31Z",
+  "status": "success (meta.err = null)",
+  "router_program": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4 (Jupiter v6)",
+  "sol_spent_incl_fees_and_account_rent": 0.010773326,
+  "network_fee_lamports": 18851,
+  "received": {
+    "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+    "symbol": "WIF",
+    "amount": 5.077365
+  },
+  "checked_with": "getTransaction (jsonParsed) on https://api.mainnet-beta.solana.com"
+}

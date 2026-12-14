@@ -167,7 +167,11 @@ Every screen that shows CoinGecko data carries the line "Data by CoinGecko API",
 
 ## Verified on-chain evidence
 
-_Mainnet swap signatures land here (see `evidence/`)._
+Real swaps sent from the Sonar release APK on a phone, checked on chain with `getTransaction`. Details in [`evidence/`](evidence/).
+
+| Date (UTC)         | Swap                                             | Wallet                                                    | Result                  | Transaction                                                                                                                       |
+| ------------------ | ------------------------------------------------ | --------------------------------------------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 14 Dec 2026, 10:20 | 0.01 SOL → 5.077 WIF via Jupiter v6 (Feel → Buy) | Solflare 2.34.0 on Android, through Mobile Wallet Adapter | Success, slot 481373773 | [4ouCZU…9GJpZPfC](https://solscan.io/tx/4ouCZUknz2LUGLYDLUg3W7a5wuaLsD1b5JUkGPSdRGxU3riV17R3LqWd2mH9QHoLYgubh3oUC82HkogS9GJpZPfC) |
 
 ## Tech stack
 
@@ -264,7 +268,7 @@ sonar/
 
 ## Known limitations
 
-- Tested on one phone so far (Samsung Galaxy A04s, Android 14), with the Fake Wallet, which holds no mainnet funds. No real swap has been sent yet.
+- Tested on one phone so far (Samsung Galaxy A04s, Android 14), with the Fake Wallet and Solflare. One real mainnet swap so far (see Verified on-chain evidence).
 - Phantom 26.46.0 does not connect on our test phone (Samsung Galaxy A04s). Phone logs show Phantom receives Sonar's request but only reaches it after its own start-up (up to 20 seconds on this phone), and then does not complete the local connection before the Mobile Wallet Adapter library's fixed 30-second limit. That limit is inside Solana Mobile's Android library, not in Sonar. The Fake Wallet connects every time; Sonar now shows a plain message with Try again instead of the raw Java error.
 - The alarm turning the screen on over the lock screen depends on Android allowing full-screen notifications for Sonar; on Android 14 some phones turn this off by default (Wake has a button to open the setting).
 - Threshold alert pushes need Firebase in the build (`google-services.json`, not in the repo). Our build has it; a fresh clone builds without pushes until you add your own (see Run it yourself).
@@ -310,7 +314,9 @@ sonar/
 
 - **14 Dec 2026** — Phantom connection failure traced with `adb logcat` over three attempts: Phantom gets the request (`MWA session started, callingPackage=com.softalpha.sonar`), starts its local server 5 to 36 seconds later, and Sonar's attempts go from "refused" to "no answer in 200 ms" until the library's 30-second limit runs out. Both limits are constants in `mobile-wallet-adapter-clientlib` 2.1.1, so there is no safe fix in Sonar. Wallet errors (connect, sign-in, swap, alerts) now go through one helper that shows a plain sentence and Try again. The unfinished Pay feature moved to the `pay-wip` branch and is not in this build.
 
-**Next:** a real small mainnet swap for `evidence/`, then the demo video and screenshots.
+- **14 Dec 2026** — First real mainnet swap from the 1.0.1 release APK: 0.01 SOL → 5.077 WIF through the swap sheet, signed in Solflare over Mobile Wallet Adapter. Checked on chain; signature in `evidence/` and in Verified on-chain evidence.
+
+**Next:** screenshots and the demo video.
 
 ### Overnight session, 8 Dec 2026 (unattended)
 
