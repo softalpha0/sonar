@@ -4,6 +4,7 @@ Your phone pings back what the market is doing.
 
 [![CI](https://github.com/softalpha0/sonar/actions/workflows/ci.yml/badge.svg)](https://github.com/softalpha0/sonar/actions/workflows/ci.yml)
 
+- **Status:** Submitted to the Solana dApp Store, in review.
 - **Demo video:** _coming soon_
 - **APK download:** [sonar-1.0.3.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.3/sonar-1.0.3.apk) (77 MB, Android arm64; [release notes](https://github.com/softalpha0/sonar/releases/tag/v1.0.3))
 - **Proxy URL:** https://sonar-proxy.softalpha.workers.dev (try [`/health`](https://sonar-proxy.softalpha.workers.dev/health) or [`/hot`](https://sonar-proxy.softalpha.workers.dev/hot))
@@ -24,13 +25,14 @@ Screenshots from the release build on a Samsung Galaxy A04s, 14 Dec 2026.
 6. [How Solana Mobile is used](#how-solana-mobile-is-used)
 7. [Guarantees](#guarantees)
 8. [Verified on-chain evidence](#verified-on-chain-evidence)
-9. [Tech stack](#tech-stack)
-10. [Run it yourself](#run-it-yourself)
-11. [Testing](#testing)
-12. [Project layout](#project-layout)
-13. [Known limitations](#known-limitations)
-14. [Build log](#build-log)
-15. [Credits](#credits)
+9. [Solana dApp Store](#solana-dapp-store)
+10. [Tech stack](#tech-stack)
+11. [Run it yourself](#run-it-yourself)
+12. [Testing](#testing)
+13. [Project layout](#project-layout)
+14. [Known limitations](#known-limitations)
+15. [Build log](#build-log)
+16. [Credits](#credits)
 
 ## Problem
 
@@ -184,6 +186,23 @@ Real swaps sent from the Sonar release APK on a phone, checked on chain with `ge
 | Date (UTC)         | Swap                                             | Wallet                                                    | Result                  | Transaction                                                                                                                       |
 | ------------------ | ------------------------------------------------ | --------------------------------------------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | 14 Dec 2026, 10:20 | 0.01 SOL → 5.077 WIF via Jupiter v6 (Feel → Buy) | Solflare 2.34.0 on Android, through Mobile Wallet Adapter | Success, slot 481373773 | [4ouCZU…9GJpZPfC](https://solscan.io/tx/4ouCZUknz2LUGLYDLUg3W7a5wuaLsD1b5JUkGPSdRGxU3riV17R3LqWd2mH9QHoLYgubh3oUC82HkogS9GJpZPfC) |
+
+## Solana dApp Store
+
+Sonar v1.0.3 is submitted to the Solana dApp Store and is in review.
+
+|           |                       |
+| --------- | --------------------- |
+| Version   | 1.0.3 (versionCode 4) |
+| Package   | `com.softalpha.sonar` |
+| Submitted | 14 Dec 2026           |
+| Status    | In Review             |
+
+The App NFT was minted on mainnet from the publisher wallet. The APK is the same file as the [v1.0.3 GitHub release](https://github.com/softalpha0/sonar/releases/tag/v1.0.3), signed with the release key.
+
+![Sonar v1.0.3 in review on the Solana dApp Store](docs/dapp-store-in-review.png)
+
+Store pages: [website](https://softalpha0.github.io/sonar/) · [privacy policy](https://softalpha0.github.io/sonar/privacy.html) · [terms of use](https://softalpha0.github.io/sonar/terms.html)
 
 ## Tech stack
 
