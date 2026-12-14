@@ -81,6 +81,20 @@ export interface CgTokenInfoAttributes {
   mint_authority?: string | null;
   freeze_authority?: string | null;
   is_honeypot?: string | boolean | null;
+  websites?: string[] | null;
+  twitter_handle?: string | null;
+  telegram_handle?: string | null;
+  discord_url?: string | null;
+}
+
+/** /onchain/networks/{network}/tokens/{address} — market data for one token. */
+export interface CgTokenDataAttributes {
+  address: string;
+  price_usd?: string | null;
+  fdv_usd?: string | null;
+  market_cap_usd?: string | null;
+  total_reserve_in_usd?: string | null;
+  volume_usd?: { h24?: string | null } | null;
 }
 
 export interface CgSimpleTokenPrice {

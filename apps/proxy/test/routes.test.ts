@@ -133,6 +133,42 @@ describe('GET /token/:mint/report', () => {
   });
 });
 
+describe('GET /token/:mint/page', () => {
+  it('combines market data, 24 h change, socials, the safety verdict and the main pool', async () => {
+    const { calls } = mockFetch();
+    const { status, body } = await get(`/token/${fx.MINT}/page`);
+    expect(status).toBe(200);
+    expect(body).toMatchObject({
+      source: 'coingecko',
+      mint: fx.MINT,
+      name: 'dogwifhat',
+      symbol: '$WIF',
+      priceUsd: 0.9121,
+      priceChange24hPct: -3.412,
+      marketCapUsd: 910870000.5,
+      fdvUsd: 911033456.12,
+      volume24hUsd: 48211907.33,
+      liquidityUsd: 7421337.91,
+      holdersCount: 221904,
+      links: {
+        websites: ['https://dogwifcoin.org/'],
+        twitter: 'https://x.com/dogwifcoin',
+        telegram: null,
+        discord: null,
+      },
+      rwa: null,
+    });
+    expect(body.mainPool.address).toBe(fx.MAIN_POOL);
+    expect(body.report.verdict).toBe('looksOk');
+    expect(calls.some((c) => c.url.pathname.endsWith(`/tokens/${fx.MINT}`))).toBe(true);
+  });
+
+  it('rejects a bad address', async () => {
+    mockFetch();
+    expect((await get('/token/not-a-mint/page')).status).toBe(400);
+  });
+});
+
 describe('GET /pool/:address/trades', () => {
   it('returns normalised trades oldest → newest, filtered by after', async () => {
     const { calls } = mockFetch();
@@ -169,7 +205,31 @@ describe('GET /pool/:address/liquidity and /ohlcv', () => {
     expect(body.timeframe).toBe('minute');
     expect(body.candles[0][0]).toBeLessThan(body.candles[1][0]);
     expect(calls[0]!.url.searchParams.get('limit')).toBe('60');
+    expect(calls[0]!.url.searchParams.get('include_empty_intervals')).toBeNull();
     expect((await get(`/pool/${fx.MAIN_POOL}/ohlcv?timeframe=hour`)).status).toBe(400);
+  });
+
+  it('maps chart ranges to documented timeframes and aggregates', async () => {
+    const { calls } = mockFetch();
+    const cases = [
+      ['1h', 'minute', '1', '60'],
+      ['24h', 'minute', '15', '96'],
+      ['7d', 'hour', '1', '168'],
+    ] as const;
+    for (const [range, timeframe, aggregate, limit] of cases) {
+      cache.clear();
+      const { status, body } = await get(
+        `/pool/${fx.MAIN_POOL}/ohlcv?range=${range}&token=${fx.MINT}`,
+      );
+      expect(status).toBe(200);
+      expect(body).toMatchObject({ range, timeframe });
+      const call = calls.at(-1)!;
+      expect(call.url.pathname.endsWith(`/ohlcv/${timeframe}`)).toBe(true);
+      expect(call.url.searchParams.get('aggregate')).toBe(aggregate);
+      expect(call.url.searchParams.get('limit')).toBe(limit);
+      expect(call.url.searchParams.get('include_empty_intervals')).toBe('true');
+    }
+    expect((await get(`/pool/${fx.MAIN_POOL}/ohlcv?range=30d`)).status).toBe(400);
   });
 });
 

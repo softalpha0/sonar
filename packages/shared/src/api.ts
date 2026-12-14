@@ -3,6 +3,7 @@
  * Every response that carries CoinGecko data has `source: "coingecko"` and `asOf` (ISO time).
  */
 import type { AuthorityState, HoneypotState, SafetyReport } from './safety';
+import type { TokenLinks } from './links';
 import type { Trade } from './types';
 
 export interface CoinGeckoStamp {
@@ -73,8 +74,33 @@ export type Candle = [number, number, number, number, number, number];
 
 export interface OhlcvResponse extends CoinGeckoStamp {
   pool: string;
-  timeframe: 'minute' | 'second';
+  timeframe: 'minute' | 'second' | 'hour';
+  /** Set when the chart was asked for by range (token page tabs). */
+  range?: ChartRange;
   candles: Candle[];
+}
+
+/** Token page chart tabs: 1H = 60 one-minute candles, 24H = 96 fifteen-minute, 7D = 168 hourly. */
+export type ChartRange = '1h' | '24h' | '7d';
+
+/** /token/:mint/page: everything the token page shows, in one call. */
+export interface TokenPageResponse extends CoinGeckoStamp {
+  mint: string;
+  name: string | null;
+  symbol: string | null;
+  imageUrl: string | null;
+  decimals: number | null;
+  priceUsd: number | null;
+  priceChange24hPct: number | null;
+  marketCapUsd: number | null;
+  fdvUsd: number | null;
+  volume24hUsd: number | null;
+  liquidityUsd: number | null;
+  holdersCount: number | null;
+  mainPool: PoolSummary | null;
+  links: TokenLinks;
+  report: SafetyReport;
+  rwa: RwaInfo | null;
 }
 
 export interface HotPool {

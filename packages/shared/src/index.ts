@@ -11,4 +11,5 @@ export * from './pay';
 export * from './swap';
 export * from './signin';
 export * from './scan';
+export * from './links';
 export type * from './api';

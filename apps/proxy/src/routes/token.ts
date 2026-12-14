@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import { cache } from '../cache';
-import { loadHolders, loadReport, loadToken, TTL } from '../data';
+import { loadHolders, loadReport, loadToken, loadTokenPage, TTL } from '../data';
 import type { Env } from '../env';
 import { requireAddress } from '../validate';
 
@@ -20,5 +20,11 @@ tokenRoutes.get('/:mint/holders', async (c) => {
 tokenRoutes.get('/:mint/report', async (c) => {
   const mint = requireAddress(c.req.param('mint'), 'mint');
   const body = await cache.getOrLoad(`report:${mint}`, TTL.report, () => loadReport(c.env, mint));
+  return c.json(body);
+});
+
+tokenRoutes.get('/:mint/page', async (c) => {
+  const mint = requireAddress(c.req.param('mint'), 'mint');
+  const body = await cache.getOrLoad(`page:${mint}`, TTL.report, () => loadTokenPage(c.env, mint));
   return c.json(body);
 });

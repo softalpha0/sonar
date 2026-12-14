@@ -37,6 +37,29 @@ export const tokenInfo = {
       mint_authority: 'no',
       freeze_authority: 'no',
       is_honeypot: 'no',
+      websites: ['https://dogwifcoin.org', 'javascript:alert(1)'],
+      twitter_handle: 'dogwifcoin',
+      telegram_handle: null,
+      discord_url: null,
+    },
+  },
+};
+
+/** /onchain/networks/solana/tokens/{address} */
+export const tokenData = {
+  data: {
+    id: `solana_${MINT}`,
+    type: 'token',
+    attributes: {
+      address: MINT,
+      name: 'dogwifhat',
+      symbol: '$WIF',
+      decimals: 6,
+      price_usd: '0.9121',
+      fdv_usd: '911033456.12',
+      market_cap_usd: '910870000.5',
+      total_reserve_in_usd: '7421337.91',
+      volume_usd: { h24: '48211907.33' },
     },
   },
 };

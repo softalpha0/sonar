@@ -2,10 +2,12 @@ import {
   buildSafetyReport,
   parseAuthority,
   parseHoneypot,
+  tokenLinks,
   toNumber,
   volumeSplit,
   type HoldersResponse,
   type ReportResponse,
+  type TokenPageResponse,
   type TokenResponse,
   type Trade,
 } from '@sonar/shared';
@@ -18,6 +20,7 @@ import {
   type CgPoolAttributes,
   type CgResource,
   type CgSimpleTokenPrice,
+  type CgTokenDataAttributes,
   type CgTokenInfoAttributes,
   type CgTopHolders,
   type CgTradeAttributes,
@@ -79,6 +82,17 @@ export function getSimpleTokenPrice(env: Env, mints: string[]) {
       env,
       `/onchain/simple/networks/${NETWORK}/token_price/${mints.join(',')}`,
       { include_24hr_price_change: true, include_total_reserve_in_usd: true },
+      TTL.token,
+    ),
+  );
+}
+
+export function getTokenData(env: Env, mint: string) {
+  return optional(
+    cg<{ data: CgResource<CgTokenDataAttributes> }>(
+      env,
+      `/onchain/networks/${NETWORK}/tokens/${mint}`,
+      {},
       TTL.token,
     ),
   );
@@ -206,5 +220,46 @@ export async function loadReport(
     lastHour,
     report,
     rwa,
+  };
+}
+
+/**
+ * /token/:mint/page — the token page in one call: the safety report (info, pools, trades,
+ * stock issuer) plus market data (market cap, FDV, 24 h volume, liquidity), 24 h change and
+ * socials. Info and pools come from the same cached CoinGecko calls the report uses.
+ */
+export async function loadTokenPage(
+  env: Env,
+  mint: string,
+  nowMs = Date.now(),
+): Promise<TokenPageResponse> {
+  const [report, market, price, info] = await Promise.all([
+    loadReport(env, mint, nowMs),
+    getTokenData(env, mint),
+    getSimpleTokenPrice(env, [mint]),
+    getTokenInfo(env, mint),
+  ]);
+  const m = market?.data.attributes;
+  const a = info?.data.attributes;
+  const p = price?.data.attributes;
+  return {
+    source: 'coingecko',
+    asOf: asOf(),
+    mint,
+    name: report.name,
+    symbol: report.symbol,
+    imageUrl: report.imageUrl,
+    decimals: report.decimals,
+    priceUsd: toNumber(m?.price_usd) ?? toNumber(p?.token_prices?.[mint]) ?? report.priceUsd,
+    priceChange24hPct: toNumber(p?.h24_price_change_percentage?.[mint]),
+    marketCapUsd: toNumber(m?.market_cap_usd),
+    fdvUsd: toNumber(m?.fdv_usd),
+    volume24hUsd: toNumber(m?.volume_usd?.h24),
+    liquidityUsd: toNumber(m?.total_reserve_in_usd) ?? report.mainPool?.reserveUsd ?? null,
+    holdersCount: toNumber(a?.holders?.count),
+    mainPool: report.mainPool,
+    links: tokenLinks(a),
+    report: report.report,
+    rwa: report.rwa,
   };
 }

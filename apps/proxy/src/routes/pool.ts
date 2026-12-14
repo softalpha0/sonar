@@ -1,10 +1,25 @@
-import { toNumber, type Candle, type LiquidityResponse, type OhlcvResponse } from '@sonar/shared';
+import {
+  toNumber,
+  type Candle,
+  type ChartRange,
+  type LiquidityResponse,
+  type OhlcvResponse,
+} from '@sonar/shared';
 import { Hono } from 'hono';
 import { cg, NETWORK, type CgPoolAttributes, type CgResource } from '../coingecko';
 import { getPoolTrades, TTL } from '../data';
 import type { Env } from '../env';
 import { badRequest } from '../errors';
 import { optionalAddress, requireAddress } from '../validate';
+
+const RANGES: Record<
+  ChartRange,
+  { timeframe: 'minute' | 'hour'; aggregate: number; limit: number }
+> = {
+  '1h': { timeframe: 'minute', aggregate: 1, limit: 60 },
+  '24h': { timeframe: 'minute', aggregate: 15, limit: 96 },
+  '7d': { timeframe: 'hour', aggregate: 1, limit: 168 },
+};
 
 export const poolRoutes = new Hono<{ Bindings: Env }>();
 
@@ -40,14 +55,34 @@ poolRoutes.get('/:address/liquidity', async (c) => {
 poolRoutes.get('/:address/ohlcv', async (c) => {
   const pool = requireAddress(c.req.param('address'));
   const token = optionalAddress(c.req.query('token'), 'token');
-  const timeframe = c.req.query('timeframe') ?? 'minute';
-  if (timeframe !== 'minute' && timeframe !== 'second') {
-    throw badRequest('timeframe must be minute or second');
+  const rangeParam = c.req.query('range');
+  let timeframe: OhlcvResponse['timeframe'];
+  let aggregate: number;
+  let limit = 60;
+  let range: ChartRange | undefined;
+  if (rangeParam !== undefined) {
+    // Token page tabs. Aggregates are the values CoinGecko documents for each timeframe.
+    const r = RANGES[rangeParam as ChartRange];
+    if (!r) throw badRequest('range must be 1h, 24h or 7d');
+    range = rangeParam as ChartRange;
+    ({ timeframe, aggregate, limit } = r);
+  } else {
+    const tf = c.req.query('timeframe') ?? 'minute';
+    if (tf !== 'minute' && tf !== 'second') throw badRequest('timeframe must be minute or second');
+    timeframe = tf;
+    aggregate = tf === 'minute' ? 1 : 15;
   }
   const res = await cg<{ data: { attributes: { ohlcv_list: number[][] } } }>(
     c.env,
     `/onchain/networks/${NETWORK}/pools/${pool}/ohlcv/${timeframe}`,
-    { aggregate: timeframe === 'minute' ? 1 : 15, limit: 60, token, currency: 'usd' },
+    // Ranges pad quiet intervals (previous close, zero volume) so 60 one-minute candles span one hour.
+    {
+      aggregate,
+      limit,
+      token,
+      currency: 'usd',
+      ...(range ? { include_empty_intervals: true } : {}),
+    },
     TTL.ohlcv,
   );
   const candles = res.data.attributes.ohlcv_list
@@ -59,6 +94,7 @@ poolRoutes.get('/:address/ohlcv', async (c) => {
     asOf: new Date().toISOString(),
     pool,
     timeframe,
+    ...(range ? { range } : {}),
     candles,
   };
   return c.json(body);
