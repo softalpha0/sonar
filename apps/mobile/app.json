@@ -16,7 +16,7 @@
       "package": "com.softalpha.sonar",
       "predictiveBackGestureEnabled": false,
       "permissions": ["android.permission.VIBRATE"],
-      "versionCode": 3
+      "versionCode": 4
     },
     "experiments": {
       "reactCompiler": true,
@@ -88,6 +88,6 @@
       }
     },
     "owner": "softalpha",
-    "version": "1.0.2"
+    "version": "1.0.3"
   }
 }

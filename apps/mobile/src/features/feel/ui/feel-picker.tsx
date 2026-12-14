@@ -27,6 +27,7 @@ export function FeelPicker({ owner, onPick }: { owner: Address | undefined; onPi
   const holdings = useHoldings(owner)
   const router = useRouter()
   const openReport = (mint: string) => router.push({ pathname: '/feel/report', params: { mint } })
+  const openToken = (mint: string) => router.push({ pathname: '/feel/token', params: { mint } })
 
   return (
     <View className="gap-6">
@@ -57,7 +58,7 @@ export function FeelPicker({ owner, onPick }: { owner: Address | undefined; onPi
                 title={p.name ?? p.mint}
                 subtitle={`Liquidity ${p.reserveUsd != null ? formatUsdCompact(p.reserveUsd) : 'unknown'}`}
                 right={p.priceUsd != null ? formatUsd(p.priceUsd) : undefined}
-                onPress={() => onPick(p.mint!)}
+                onPress={() => openToken(p.mint!)}
                 onLongPress={() => openReport(p.mint!)}
               />
             ) : null,
@@ -66,7 +67,7 @@ export function FeelPicker({ owner, onPick }: { owner: Address | undefined; onPi
       ) : null}
 
       <Text className="-mb-3 text-xs text-neutral-400">
-        Tap a token to feel it. Press and hold for its safety report.
+        Tap a token for its page. Press and hold for its safety report.
       </Text>
       <Section title="Your tokens">
         {!owner ? <Note text="Connect your wallet on the Wallet tab to see the tokens you hold." /> : null}
@@ -82,7 +83,7 @@ export function FeelPicker({ owner, onPick }: { owner: Address | undefined; onPi
             title={h.symbol ?? h.name ?? h.mint}
             subtitle={`${h.amount.toLocaleString('en-US', { maximumFractionDigits: 4 })} ${h.symbol ?? ''}`.trim()}
             right={h.valueUsd != null ? formatUsdCompact(h.valueUsd) : undefined}
-            onPress={() => onPick(h.mint)}
+            onPress={() => openToken(h.mint)}
             onLongPress={() => openReport(h.mint)}
           />
         ))}
@@ -100,7 +101,7 @@ export function FeelPicker({ owner, onPick }: { owner: Address | undefined; onPi
               subtitle={`1 h volume ${p.volumeH1Usd != null ? formatUsdCompact(p.volumeH1Usd) : 'unknown'}`}
               right={p.priceChangeH1Pct != null ? formatPct(p.priceChangeH1Pct, 1) : undefined}
               rightColor={(p.priceChangeH1Pct ?? 0) >= 0 ? 'text-green-500' : 'text-red-500'}
-              onPress={() => onPick(p.mint!)}
+              onPress={() => openToken(p.mint!)}
               onLongPress={() => openReport(p.mint!)}
             />
           ) : null,
@@ -126,7 +127,7 @@ export function FeelPicker({ owner, onPick }: { owner: Address | undefined; onPi
                   : undefined
             }
             rightColor={(s.change24hPct ?? 0) >= 0 ? 'text-green-500' : 'text-red-500'}
-            onPress={() => onPick(s.mint)}
+            onPress={() => openToken(s.mint)}
             onLongPress={() => openReport(s.mint)}
           />
         ))}

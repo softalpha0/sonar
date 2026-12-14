@@ -27,6 +27,7 @@ export default function SeeLayout() {
         }}
       />
       <Stack.Screen name="report" options={{ title: 'Safety report' }} />
+      <Stack.Screen name="token" options={{ title: 'Token' }} />
     </Stack>
   )
 }

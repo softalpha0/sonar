@@ -2,10 +2,10 @@ import Ionicons from '@expo/vector-icons/Ionicons'
 import { formatDuration, formatUsd, formatUsdCompact, type CheckStatus, type ReportResponse } from '@sonar/shared'
 import { useQuery } from '@tanstack/react-query'
 import * as Clipboard from 'expo-clipboard'
-import { useRouter } from 'expo-router'
+import { usePathname, useRouter } from 'expo-router'
 import { Button } from 'heroui-native/button'
 import { useState } from 'react'
-import { ActivityIndicator, Image, Linking, Text, View } from 'react-native'
+import { ActivityIndicator, Image, Linking, Pressable, Text, View } from 'react-native'
 
 import { ShellUiPage } from '@/features/shell/ui/shell-ui-page'
 import { proxy } from '@/features/sonar/proxy'
@@ -63,6 +63,7 @@ export function ReportFeature({ mint, alert }: { mint: string; alert?: string })
 
 function ReportBody({ data, alert }: { data: ReportResponse; alert?: string }) {
   const router = useRouter()
+  const stack = usePathname().startsWith('/see') ? '/see' : '/feel'
   useWatchlist() // re-render when the watchlist changes
   const watched = isWatched(data.mint)
   const [swapSide, setSwapSide] = useState<'buy' | 'sell' | null>(null)
@@ -94,20 +95,28 @@ function ReportBody({ data, alert }: { data: ReportResponse; alert?: string }) {
           <Text className="text-base text-white">{alert}</Text>
         </View>
       ) : null}
-      <View className="flex-row items-center gap-3">
+      <Pressable
+        accessibilityHint="Opens the token page"
+        accessibilityRole="button"
+        className="flex-row items-center gap-3 rounded-xl active:bg-neutral-900"
+        onPress={() => router.push({ pathname: `${stack}/token`, params: { mint: data.mint } })}
+      >
         {data.imageUrl && data.imageUrl !== 'missing.png' ? (
           <Image source={{ uri: data.imageUrl }} className="h-12 w-12 rounded-full" />
         ) : null}
         <View className="flex-1">
-          <Text className="text-2xl font-bold text-white" numberOfLines={1}>
-            {symbol}
-          </Text>
+          <View className="flex-row items-center gap-1">
+            <Text className="shrink text-2xl font-bold text-white" numberOfLines={1}>
+              {symbol}
+            </Text>
+            <Ionicons color="#A3A3A3" name="chevron-forward" size={20} />
+          </View>
           <Text className="text-sm text-neutral-400" numberOfLines={1}>
             {data.name ?? data.mint}
             {data.priceUsd != null ? ` · ${formatUsd(data.priceUsd)}` : ''}
           </Text>
         </View>
-      </View>
+      </Pressable>
 
       <View className={`flex-row items-center gap-3 rounded-2xl p-4 ${style.bg}`}>
         <Ionicons color="#FFFFFF" name={style.icon} size={32} />
@@ -202,7 +211,7 @@ function ReportBody({ data, alert }: { data: ReportResponse; alert?: string }) {
 }
 
 /** Look the token up elsewhere, or copy its address. */
-function ResearchLinks({ mint, pool }: { mint: string; pool: string | null }) {
+export function ResearchLinks({ mint, pool }: { mint: string; pool: string | null }) {
   const [copied, setCopied] = useState(false)
   async function copy() {
     await Clipboard.setStringAsync(mint)

@@ -3,7 +3,9 @@ import type {
   JupiterQuote,
   JupiterSwapTx,
   LiquidityResponse,
+  ChartRange,
   OhlcvResponse,
+  TokenPageResponse,
   ReportResponse,
   SearchResponse,
   StocksResponse,
@@ -86,6 +88,7 @@ export const proxy = {
   search: (query: string) => proxyFetch<SearchResponse>(`/search${q({ q: query })}`),
   token: (mint: string) => proxyFetch<TokenResponse>(`/token/${mint}`),
   report: (mint: string) => proxyFetch<ReportResponse>(`/token/${mint}/report`),
+  tokenPage: (mint: string) => proxyFetch<TokenPageResponse>(`/token/${mint}/page`),
   tokens: (mints: string[]) => proxyFetch<TokensResponse>(`/tokens${q({ mints: mints.join(',') })}`),
   trades: (pool: string, token: string, after?: number) =>
     proxyFetch<TradesResponse>(`/pool/${pool}/trades${q({ token, after })}`),
@@ -96,6 +99,8 @@ export const proxy = {
   fxSolNgn: (date?: string) => proxyFetch<SolNgnResponse>(`/fx/sol-ngn${q({ date })}`),
   ohlcv: (pool: string, token: string) =>
     proxyFetch<OhlcvResponse>(`/pool/${pool}/ohlcv${q({ token, timeframe: 'minute' })}`),
+  chart: (pool: string, token: string, range: ChartRange) =>
+    proxyFetch<OhlcvResponse>(`/pool/${pool}/ohlcv${q({ token, range })}`),
   swapQuote: (p: { inputMint: string; outputMint: string; amount: string; slippageBps: number }) =>
     proxyFetch<JupiterQuote>(`/swap/quote${q(p)}`),
   swapTx: (quoteResponse: JupiterQuote, userPublicKey: string) =>

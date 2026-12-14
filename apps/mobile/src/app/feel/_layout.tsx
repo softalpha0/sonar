@@ -26,6 +26,7 @@ export default function FeelLayout() {
         }}
       />
       <Stack.Screen name="report" options={{ title: 'Safety report' }} />
+      <Stack.Screen name="token" options={{ title: 'Token' }} />
     </Stack>
   )
 }

@@ -49,6 +49,7 @@ export function FeelLive({
   const router = useRouter()
   // Feel pauses while the report is on top (the engine only runs when this screen is focused).
   const openReport = () => router.push({ pathname: '/feel/report', params: { mint: token.mint } })
+  const openToken = () => router.push({ pathname: '/feel/token', params: { mint: token.mint } })
   const [swapSide, setSwapSide] = useState<'buy' | 'sell' | null>(null)
   const heat = engine.heat
   const symbol = token.symbol ?? token.name ?? 'Token'
@@ -60,10 +61,10 @@ export function FeelLive({
     <View className="gap-5">
       <View className="flex-row items-center gap-3">
         <Pressable
-          accessibilityHint="Opens the safety report"
+          accessibilityHint="Opens the token page"
           accessibilityRole="button"
           className="flex-1 flex-row items-center gap-3 rounded-xl active:bg-neutral-900"
-          onPress={openReport}
+          onPress={openToken}
         >
           {token.imageUrl ? <Image source={{ uri: token.imageUrl }} className="h-10 w-10 rounded-full" /> : null}
           <View className="flex-1">

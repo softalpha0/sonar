@@ -88,7 +88,9 @@ export function HomeFeature() {
 
         <View className="gap-2">
           <Text className="text-lg font-bold text-white">Hot now on Solana</Text>
-          <Text className="text-xs text-neutral-400">Tap to feel a token. Press and hold for its safety report.</Text>
+          <Text className="text-xs text-neutral-400">
+            Tap a token for its page. Press and hold for its safety report.
+          </Text>
           {hot.isLoading ? (
             <ActivityIndicator className="py-6" />
           ) : hot.error ? (
@@ -102,7 +104,7 @@ export function HomeFeature() {
                     className="flex-row items-center gap-3 border-b border-neutral-800 px-4 py-3 active:bg-neutral-800"
                     key={p.address}
                     onLongPress={() => router.navigate({ pathname: '/feel/report', params: { mint: p.mint! } })}
-                    onPress={() => router.navigate({ pathname: '/feel', params: { mint: p.mint! } })}
+                    onPress={() => router.navigate({ pathname: '/feel/token', params: { mint: p.mint! } })}
                   >
                     <View className="flex-1">
                       <Text className="font-semibold text-white" numberOfLines={1}>
