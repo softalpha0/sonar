@@ -8,6 +8,12 @@ Your phone pings back what the market is doing.
 - **APK download:** [sonar-1.0.3.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.3/sonar-1.0.3.apk) (77 MB, Android arm64; [release notes](https://github.com/softalpha0/sonar/releases/tag/v1.0.3))
 - **Proxy URL:** https://sonar-proxy.softalpha.workers.dev (try [`/health`](https://sonar-proxy.softalpha.workers.dev/health) or [`/hot`](https://sonar-proxy.softalpha.workers.dev/hot))
 
+| Feel                                                                                                                                             | Token page                                                                                                                                                            | Wake (Replay)                                                                                                                                                                          | Report + swap                                                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="docs/feel-warm.png" width="200" alt="Feel: the ring reads Warm at 7.1 clicks per second, with buys, sells, liquidity and live trades"> | <img src="docs/token-page.png" width="200" alt="Token page for Tesla xStock: price, 24H chart, market cap, volume, liquidity, holders and the tokenized stock panel"> | <img src="docs/wake-replay.png" width="200" alt="Full-screen Wake alarm labelled Replay, recorded data: jim is dumping, price down 26 percent in 2 minutes, with Exit now and Snooze"> | <img src="docs/report-swap.png" width="200" alt="Safety report checks all passing, with the swap sheet showing Swap confirmed and a Solscan link"> |
+
+Screenshots from the release build on a Samsung Galaxy A04s, 14 Dec 2026.
+
 ## Contents
 
 1. [Problem](#problem)
@@ -324,8 +330,9 @@ sonar/
 - **14 Dec 2026** — First real mainnet swap from the 1.0.1 release APK: 0.01 SOL → 5.077 WIF through the swap sheet, signed in Solflare over Mobile Wallet Adapter. Checked on chain; signature in `evidence/` and in Verified on-chain evidence.
 - **14 Dec 2026** — Research a token from Feel: tapping the token name or the Safety chip opens the full report (back returns to Feel, and Feel pauses meanwhile); the report links to GeckoTerminal and Solscan and copies the address; press and hold a token in any list to open its report. Published [v1.0.2 on GitHub Releases](https://github.com/softalpha0/sonar/releases/tag/v1.0.2) (versionCode 3, same key); installed on the test phone and it starts cleanly. The README links to it.
 - **14 Dec 2026** — Token page: one screen per token, opened by tapping a token anywhere. New proxy route `/token/:mint/page` (CoinGecko onchain token data + token info, plus the report) and chart ranges on `/pool/:address/ohlcv`, with tests; fields checked against CoinGecko's API docs and verified on the live proxy for $WIF and TSLAx. Published [v1.0.3 on GitHub Releases](https://github.com/softalpha0/sonar/releases/tag/v1.0.3) (versionCode 4, same key). Phone test passed: chart tabs, stats, socials, your position, full report and back, Feel it, Buy, Watch, the stock panel, long-press and Home.
+- **14 Dec 2026** — Four screenshots from the phone added to `docs/` and the top of this README (Feel, Token page, Wake Replay, report with a confirmed swap).
 
-**Next:** screenshots and the demo video.
+**Next:** the demo video.
 
 ### Overnight session, 8 Dec 2026 (unattended)
 
