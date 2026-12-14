@@ -1,10 +1,11 @@
 import Ionicons from '@expo/vector-icons/Ionicons'
 import { formatDuration, formatUsd, formatUsdCompact, type CheckStatus, type ReportResponse } from '@sonar/shared'
 import { useQuery } from '@tanstack/react-query'
+import * as Clipboard from 'expo-clipboard'
 import { useRouter } from 'expo-router'
 import { Button } from 'heroui-native/button'
 import { useState } from 'react'
-import { ActivityIndicator, Image, Text, View } from 'react-native'
+import { ActivityIndicator, Image, Linking, Text, View } from 'react-native'
 
 import { ShellUiPage } from '@/features/shell/ui/shell-ui-page'
 import { proxy } from '@/features/sonar/proxy'
@@ -187,6 +188,7 @@ function ReportBody({ data, alert }: { data: ReportResponse; alert?: string }) {
           </Button>
         </View>
         {watchNote ? <Text className="text-center text-sm text-neutral-400">{watchNote}</Text> : null}
+        <ResearchLinks mint={data.mint} pool={pool?.address ?? null} />
       </View>
 
       <SwapSheet
@@ -195,6 +197,43 @@ function ReportBody({ data, alert }: { data: ReportResponse; alert?: string }) {
         token={{ mint: data.mint, symbol, decimals: data.decimals }}
         visible={swapSide !== null}
       />
+    </View>
+  )
+}
+
+/** Look the token up elsewhere, or copy its address. */
+function ResearchLinks({ mint, pool }: { mint: string; pool: string | null }) {
+  const [copied, setCopied] = useState(false)
+  async function copy() {
+    await Clipboard.setStringAsync(mint)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+  return (
+    <View className="gap-2">
+      <View className="flex-row gap-3">
+        {pool ? (
+          <Button
+            className="flex-1"
+            size="sm"
+            variant="ghost"
+            onPress={() => void Linking.openURL(`https://www.geckoterminal.com/solana/pools/${pool}`)}
+          >
+            <Button.Label>View on GeckoTerminal</Button.Label>
+          </Button>
+        ) : null}
+        <Button
+          className="flex-1"
+          size="sm"
+          variant="ghost"
+          onPress={() => void Linking.openURL(`https://solscan.io/token/${mint}`)}
+        >
+          <Button.Label>View on Solscan</Button.Label>
+        </Button>
+      </View>
+      <Button size="sm" variant="ghost" onPress={() => void copy()}>
+        <Button.Label>{copied ? 'Address copied ✓' : 'Copy address'}</Button.Label>
+      </Button>
     </View>
   )
 }

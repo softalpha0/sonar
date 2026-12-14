@@ -1,5 +1,6 @@
 import { formatPct, formatUsd, formatUsdCompact, isSolanaAddress } from '@sonar/shared'
 import { useQuery } from '@tanstack/react-query'
+import { useRouter } from 'expo-router'
 import type { Address } from '@solana/kit'
 import { Button } from 'heroui-native/button'
 import { Input } from 'heroui-native/input'
@@ -24,6 +25,8 @@ export function FeelPicker({ owner, onPick }: { owner: Address | undefined; onPi
   const hot = useQuery({ queryKey: ['hot'], queryFn: proxy.hot, staleTime: 60_000 })
   const stocks = useQuery({ queryKey: ['stocks'], queryFn: proxy.stocks, staleTime: 30 * 60_000 })
   const holdings = useHoldings(owner)
+  const router = useRouter()
+  const openReport = (mint: string) => router.push({ pathname: '/feel/report', params: { mint } })
 
   return (
     <View className="gap-6">
@@ -55,12 +58,16 @@ export function FeelPicker({ owner, onPick }: { owner: Address | undefined; onPi
                 subtitle={`Liquidity ${p.reserveUsd != null ? formatUsdCompact(p.reserveUsd) : 'unknown'}`}
                 right={p.priceUsd != null ? formatUsd(p.priceUsd) : undefined}
                 onPress={() => onPick(p.mint!)}
+                onLongPress={() => openReport(p.mint!)}
               />
             ) : null,
           )}
         </Section>
       ) : null}
 
+      <Text className="-mb-3 text-xs text-neutral-400">
+        Tap a token to feel it. Press and hold for its safety report.
+      </Text>
       <Section title="Your tokens">
         {!owner ? <Note text="Connect your wallet on the Wallet tab to see the tokens you hold." /> : null}
         {holdings.isLoading ? <Loading /> : null}
@@ -76,6 +83,7 @@ export function FeelPicker({ owner, onPick }: { owner: Address | undefined; onPi
             subtitle={`${h.amount.toLocaleString('en-US', { maximumFractionDigits: 4 })} ${h.symbol ?? ''}`.trim()}
             right={h.valueUsd != null ? formatUsdCompact(h.valueUsd) : undefined}
             onPress={() => onPick(h.mint)}
+            onLongPress={() => openReport(h.mint)}
           />
         ))}
       </Section>
@@ -93,6 +101,7 @@ export function FeelPicker({ owner, onPick }: { owner: Address | undefined; onPi
               right={p.priceChangeH1Pct != null ? formatPct(p.priceChangeH1Pct, 1) : undefined}
               rightColor={(p.priceChangeH1Pct ?? 0) >= 0 ? 'text-green-500' : 'text-red-500'}
               onPress={() => onPick(p.mint!)}
+              onLongPress={() => openReport(p.mint!)}
             />
           ) : null,
         )}
@@ -118,6 +127,7 @@ export function FeelPicker({ owner, onPick }: { owner: Address | undefined; onPi
             }
             rightColor={(s.change24hPct ?? 0) >= 0 ? 'text-green-500' : 'text-red-500'}
             onPress={() => onPick(s.mint)}
+            onLongPress={() => openReport(s.mint)}
           />
         ))}
       </Section>
@@ -150,6 +160,7 @@ function TokenRow({
   rightColor = 'text-white',
   imageUrl,
   onPress,
+  onLongPress,
 }: {
   title: string
   subtitle?: string
@@ -157,11 +168,13 @@ function TokenRow({
   rightColor?: string
   imageUrl?: string | null
   onPress: () => void
+  onLongPress?: () => void
 }) {
   return (
     <Pressable
       accessibilityRole="button"
       className="min-h-14 flex-row items-center gap-3 border-b border-neutral-800 px-4 py-3 active:bg-neutral-800"
+      onLongPress={onLongPress}
       onPress={onPress}
     >
       {imageUrl ? <Image source={{ uri: imageUrl }} className="h-8 w-8 rounded-full" /> : null}

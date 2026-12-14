@@ -11,6 +11,7 @@ import {
 } from '@sonar/shared'
 import { Button } from 'heroui-native/button'
 import { Chip } from 'heroui-native/chip'
+import { useRouter } from 'expo-router'
 import { useState, type ComponentProps } from 'react'
 import { Image, Pressable, Text, View } from 'react-native'
 
@@ -45,6 +46,9 @@ export function FeelLive({
   onChange: () => void
 }) {
   const muted = useMuted()
+  const router = useRouter()
+  // Feel pauses while the report is on top (the engine only runs when this screen is focused).
+  const openReport = () => router.push({ pathname: '/feel/report', params: { mint: token.mint } })
   const [swapSide, setSwapSide] = useState<'buy' | 'sell' | null>(null)
   const heat = engine.heat
   const symbol = token.symbol ?? token.name ?? 'Token'
@@ -55,16 +59,26 @@ export function FeelLive({
   return (
     <View className="gap-5">
       <View className="flex-row items-center gap-3">
-        {token.imageUrl ? <Image source={{ uri: token.imageUrl }} className="h-10 w-10 rounded-full" /> : null}
-        <View className="flex-1">
-          <Text className="text-xl font-bold text-white" numberOfLines={1}>
-            {symbol}
-          </Text>
-          <Text className="text-sm text-neutral-400" numberOfLines={1}>
-            {token.priceUsd != null ? formatUsd(token.priceUsd) : 'No price'}
-            {token.priceChange24hPct != null ? `  ${formatPct(token.priceChange24hPct, 1)} 24h` : ''}
-          </Text>
-        </View>
+        <Pressable
+          accessibilityHint="Opens the safety report"
+          accessibilityRole="button"
+          className="flex-1 flex-row items-center gap-3 rounded-xl active:bg-neutral-900"
+          onPress={openReport}
+        >
+          {token.imageUrl ? <Image source={{ uri: token.imageUrl }} className="h-10 w-10 rounded-full" /> : null}
+          <View className="flex-1">
+            <View className="flex-row items-center gap-1">
+              <Text className="shrink text-xl font-bold text-white" numberOfLines={1}>
+                {symbol}
+              </Text>
+              <Ionicons color="#A3A3A3" name="chevron-forward" size={18} />
+            </View>
+            <Text className="text-sm text-neutral-400" numberOfLines={1}>
+              {token.priceUsd != null ? formatUsd(token.priceUsd) : 'No price'}
+              {token.priceChange24hPct != null ? `  ${formatPct(token.priceChange24hPct, 1)} 24h` : ''}
+            </Text>
+          </View>
+        </Pressable>
         <IconButton
           icon={muted ? 'volume-mute' : 'volume-high'}
           label={muted ? 'Sound and vibration off' : 'Sound and vibration on'}
@@ -81,7 +95,7 @@ export function FeelLive({
         <Text className="text-sm font-medium text-neutral-200">Change token</Text>
       </Pressable>
 
-      <SafetyChip token={token} trades={engine.trades} />
+      <SafetyChip onPress={openReport} token={token} trades={engine.trades} />
 
       <FeelRing
         buyShare={heat?.buyShare ?? 0.5}
@@ -145,7 +159,7 @@ export function FeelLive({
   )
 }
 
-function SafetyChip({ token, trades }: { token: TokenResponse; trades: Trade[] }) {
+function SafetyChip({ token, trades, onPress }: { token: TokenResponse; trades: Trade[]; onPress: () => void }) {
   // Measured at the token data's own time (refreshed every 30 s): render stays pure.
   const nowMs = Date.parse(token.asOf)
   const split = trades.length ? volumeSplit(trades, nowMs) : null
@@ -164,7 +178,12 @@ function SafetyChip({ token, trades }: { token: TokenResponse; trades: Trade[] }
   const color = report.verdict === 'risky' ? 'danger' : report.verdict === 'careful' ? 'warning' : 'success'
   const flagged = report.checks.filter((c) => c.status !== 'pass').length
   return (
-    <View className="flex-row items-center gap-2">
+    <Pressable
+      accessibilityHint="Opens the full safety report"
+      accessibilityRole="button"
+      className="flex-row items-center gap-2 rounded-xl py-1 active:bg-neutral-900"
+      onPress={onPress}
+    >
       <Chip color={color} size="sm" variant="soft">
         {`Safety: ${report.verdictLabel}`}
       </Chip>
@@ -172,7 +191,8 @@ function SafetyChip({ token, trades }: { token: TokenResponse; trades: Trade[] }
         {flagged ? `${flagged} of ${report.checks.length} checks need a look. ` : 'All checks pass. '}
         {report.disclaimer}
       </Text>
-    </View>
+      <Text className="text-xs font-medium text-sky-400">Full report ›</Text>
+    </Pressable>
   )
 }
 

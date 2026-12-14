@@ -3,6 +3,9 @@ import { Stack } from 'expo-router/stack'
 import { useTheme } from '@/features/shell/data-access/use-theme'
 import { ShellUiHeaderTitle } from '@/features/shell/ui/shell-ui-page-header'
 
+// Keeps the Feel screen under a report opened from a list on Home, so back lands on Feel.
+export const unstable_settings = { initialRouteName: 'index' }
+
 export default function FeelLayout() {
   const { foregroundColor, navigationHeaderOptions, tintColor } = useTheme()
 
@@ -22,6 +25,7 @@ export default function FeelLayout() {
           title: 'Feel',
         }}
       />
+      <Stack.Screen name="report" options={{ title: 'Safety report' }} />
     </Stack>
   )
 }

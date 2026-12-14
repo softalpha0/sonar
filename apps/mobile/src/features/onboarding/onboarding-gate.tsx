@@ -169,4 +169,3 @@ function Step({ number, label, done }: { number: number; label: string; done: bo
     </View>
   )
 }
-

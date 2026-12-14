@@ -3,7 +3,10 @@
  * The raw errors are Java exception names ("LocalAssociationScenario$ConnectionFailedException:
  * Unable to connect to websocket server"), which mean nothing to a user.
  */
-export function walletErrorMessage(error: unknown, cancelled = 'You cancelled in the wallet. Try again when ready.'): string {
+export function walletErrorMessage(
+  error: unknown,
+  cancelled = 'You cancelled in the wallet. Try again when ready.',
+): string {
   const message = rawMessage(error)
   const code = error !== null && typeof error === 'object' && 'code' in error ? String(error.code) : ''
   const text = `${code} ${message}`
