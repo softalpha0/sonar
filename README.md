@@ -5,7 +5,7 @@ Your phone pings back what the market is doing.
 [![CI](https://github.com/softalpha0/sonar/actions/workflows/ci.yml/badge.svg)](https://github.com/softalpha0/sonar/actions/workflows/ci.yml)
 
 - **Demo video:** _coming soon_
-- **APK download:** [sonar-1.0.0.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.0/sonar-1.0.0.apk) (77 MB, Android arm64; [release notes](https://github.com/softalpha0/sonar/releases/tag/v1.0.0))
+- **APK download:** [sonar-1.0.1.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.1/sonar-1.0.1.apk) (77 MB, Android arm64; [release notes](https://github.com/softalpha0/sonar/releases/tag/v1.0.1))
 - **Proxy URL:** https://sonar-proxy.softalpha.workers.dev (try [`/health`](https://sonar-proxy.softalpha.workers.dev/health) or [`/hot`](https://sonar-proxy.softalpha.workers.dev/hot))
 
 ## Contents
@@ -45,8 +45,8 @@ Tested on a real phone (Samsung Galaxy A04s, Android 14) unless marked otherwise
 
 ## Try it
 
-1. On an Android phone, install the **Fake Wallet** test wallet from Solana Mobile (or use a real wallet such as Phantom or Solflare).
-2. Download [sonar-1.0.0.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.0/sonar-1.0.0.apk) and open it. Allow installs from your browser if Android asks.
+1. On an Android phone, install the **Fake Wallet** test wallet from Solana Mobile (or a real wallet such as Solflare; Phantom did not connect on our test phone, see Known limitations).
+2. Download [sonar-1.0.1.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.1/sonar-1.0.1.apk) and open it. Allow installs from your browser if Android asks.
 3. On first open, swipe through the three cards, then tap **Connect wallet** (pick your wallet and approve) and **Sign in** (your wallet signs a short message; it costs nothing). You land on **Home**.
 4. **Feel** → search `WIF` → tap dogwifhat. Turn the volume up: the phone clicks faster as buying heats up and thuds on big sells. Try a tokenized stock from the **Stocks** list too.
 5. **See** → point the camera at a token QR code, or paste an address, for the safety report. Switch to **Price** and photograph a price in any currency ($, €, £, ₦ …).
@@ -314,6 +314,7 @@ sonar/
 
 - **14 Dec 2026** — Phantom connection failure traced with `adb logcat` over three attempts: Phantom gets the request (`MWA session started, callingPackage=com.softalpha.sonar`), starts its local server 5 to 36 seconds later, and Sonar's attempts go from "refused" to "no answer in 200 ms" until the library's 30-second limit runs out. Both limits are constants in `mobile-wallet-adapter-clientlib` 2.1.1, so there is no safe fix in Sonar. Wallet errors (connect, sign-in, swap, alerts) now go through one helper that shows a plain sentence and Try again. The unfinished Pay feature moved to the `pay-wip` branch and is not in this build.
 
+- **14 Dec 2026** — Published [v1.0.1 on GitHub Releases](https://github.com/softalpha0/sonar/releases/tag/v1.0.1) (versionCode 2, arm64, signed with the same key as 1.0.0); the README links to it.
 - **14 Dec 2026** — First real mainnet swap from the 1.0.1 release APK: 0.01 SOL → 5.077 WIF through the swap sheet, signed in Solflare over Mobile Wallet Adapter. Checked on chain; signature in `evidence/` and in Verified on-chain evidence.
 
 **Next:** screenshots and the demo video.
