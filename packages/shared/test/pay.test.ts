@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { buildNairaPayUrl, buildSolanaPayUrl, ngnToUsdc, parseSolanaPayUrl } from '../src/pay';
-import { fromBaseUnits, isSolanaAddress, toBaseUnits, USDC_MINT } from '../src/solana';
+import {
+  buildFiatPayUrl,
+  buildNairaPayUrl,
+  buildSolanaPayUrl,
+  fiatToUsdc,
+  ngnToUsdc,
+  parseSolanaPayUrl,
+  payableRequest,
+} from '../src/pay';
+import { fromBaseUnits, isSolanaAddress, toBaseUnits, USDC_MINT, WSOL_MINT } from '../src/solana';
 
 const MERCHANT = '7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU';
 
@@ -67,5 +75,53 @@ describe('base units', () => {
   it('checks address shape', () => {
     expect(isSolanaAddress(USDC_MINT)).toBe(true);
     expect(isSolanaAddress('0xdac17f958d2ee523a2206206994597c13d831ec7')).toBe(false);
+  });
+});
+
+describe('Pay in any currency', () => {
+  const merchant = 'EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm';
+
+  it('rounds the USDC up to the cent so the shop is never short', () => {
+    expect(fiatToUsdc(4.99, 1)).toBe(4.99);
+    expect(fiatToUsdc(20, 0.92)).toBe(21.74); // €20 at €0.92 per USDC = 21.739… → 21.74
+    expect(fiatToUsdc(3500, 1471.3)).toBe(2.38);
+    expect(() => fiatToUsdc(0, 1)).toThrow();
+  });
+
+  it('builds a Solana Pay QR for a euro price that reads back the same', () => {
+    const { url, usdcAmount } = buildFiatPayUrl({
+      merchantWallet: merchant,
+      amount: 20,
+      currency: 'eur',
+      usdcPrice: 0.92,
+    });
+    expect(usdcAmount).toBe(21.74);
+    const back = parseSolanaPayUrl(url)!;
+    expect(back).toMatchObject({
+      recipient: merchant,
+      amount: '21.74',
+      splToken: USDC_MINT,
+      message: '€20.00',
+    });
+  });
+
+  it('says which requests Sonar can pay', () => {
+    expect(
+      payableRequest({ recipient: merchant, amount: '4.99', splToken: USDC_MINT }),
+    ).toMatchObject({
+      ok: true,
+      kind: 'usdc',
+      decimals: 6,
+    });
+    expect(payableRequest({ recipient: merchant, amount: '0.05' })).toMatchObject({
+      ok: true,
+      kind: 'sol',
+      mint: WSOL_MINT,
+      decimals: 9,
+    });
+    expect(payableRequest({ recipient: merchant })).toMatchObject({ ok: false });
+    expect(payableRequest({ recipient: merchant, amount: '5', splToken: merchant })).toMatchObject({
+      ok: false,
+    });
   });
 });

@@ -1,6 +1,5 @@
 import { useStore } from '@nanostores/react'
 import {
-  CURRENCIES,
   describeFiatInSol,
   fiatInSol,
   formatFiat,
@@ -13,8 +12,9 @@ import { CameraView, useCameraPermissions } from 'expo-camera'
 import { Button } from 'heroui-native/button'
 import { Input } from 'heroui-native/input'
 import { useRef, useState } from 'react'
-import { ActivityIndicator, Linking, Pressable, ScrollView, Text, View } from 'react-native'
+import { ActivityIndicator, Linking, Pressable, Text, View } from 'react-native'
 
+import { CurrencyRow } from '@/features/see/ui/currency-row'
 import { proxy } from '@/features/sonar/proxy'
 import { $priceCurrency, setPriceCurrency } from '@/features/sonar/settings'
 import { SwapSheet } from '@/features/swap/swap-sheet'
@@ -177,21 +177,7 @@ export function SeePriceMode({ active }: { active: boolean }) {
 
       <View className="gap-2">
         <Text className="text-xs font-semibold uppercase tracking-wider text-neutral-400">Currency</Text>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="gap-2">
-          {CURRENCIES.map((c) => (
-            <Pressable
-              key={c.code}
-              accessibilityLabel={c.name}
-              accessibilityRole="button"
-              className={`rounded-full px-4 py-2 ${currency === c.code ? 'bg-sky-600' : 'bg-neutral-800'}`}
-              onPress={() => setPriceCurrency(c.code)}
-            >
-              <Text className="text-sm text-white">
-                {c.symbol} {c.code.toUpperCase()}
-              </Text>
-            </Pressable>
-          ))}
-        </ScrollView>
+        <CurrencyRow onChange={setPriceCurrency} value={currency} />
       </View>
 
       <View className="gap-2">

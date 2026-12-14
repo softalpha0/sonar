@@ -37,15 +37,18 @@ export async function executeSwap({
   client,
   signAndSendTransaction,
   onStep,
+  destinationTokenAccount,
 }: {
   quote: JupiterQuote
+  /** Pay: send the swap's output straight to this token account (the merchant's USDC account). */
+  destinationTokenAccount?: string
   owner: string
   client: SolanaClient
   signAndSendTransaction: (tx: Transaction, minContextSlot: bigint) => Promise<SignatureBytes>
   onStep?: (step: SwapStep) => void
 }): Promise<string> {
   onStep?.('building')
-  const built = await proxy.swapTx(quote, owner)
+  const built = await proxy.swapTx(quote, owner, destinationTokenAccount)
   if (!built?.swapTransaction) throw new SwapError('Jupiter did not return a transaction. Try again.')
   if (built.simulationError) {
     throw new SwapError('This swap would fail on-chain right now (simulation failed). Try a smaller amount.')
@@ -64,7 +67,7 @@ export async function executeSwap({
   return signature
 }
 
-async function waitForConfirmation(client: SolanaClient, signature: string, lastValidBlockHeight: number) {
+export async function waitForConfirmation(client: SolanaClient, signature: string, lastValidBlockHeight: number) {
   const sig = toSignature(signature)
   const deadline = Date.now() + CONFIRM_TIMEOUT_MS
   while (Date.now() < deadline) {

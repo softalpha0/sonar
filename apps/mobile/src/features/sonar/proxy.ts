@@ -9,6 +9,7 @@ import type {
   StocksResponse,
   SolFxResponse,
   SolNgnResponse,
+  UsdcFxResponse,
   TokenResponse,
   TokensResponse,
   TradesResponse,
@@ -96,11 +97,18 @@ export const proxy = {
   fxSolNgn: (date?: string) => proxyFetch<SolNgnResponse>(`/fx/sol-ngn${q({ date })}`),
   ohlcv: (pool: string, token: string) =>
     proxyFetch<OhlcvResponse>(`/pool/${pool}/ohlcv${q({ token, timeframe: 'minute' })}`),
-  swapQuote: (p: { inputMint: string; outputMint: string; amount: string; slippageBps: number }) =>
-    proxyFetch<JupiterQuote>(`/swap/quote${q(p)}`),
-  swapTx: (quoteResponse: JupiterQuote, userPublicKey: string) =>
+  swapQuote: (p: {
+    inputMint: string
+    outputMint: string
+    amount: string
+    slippageBps: number
+    swapMode?: 'ExactIn' | 'ExactOut'
+  }) => proxyFetch<JupiterQuote>(`/swap/quote${q(p)}`),
+  swapTx: (quoteResponse: JupiterQuote, userPublicKey: string, destinationTokenAccount?: string) =>
     proxyFetch<JupiterSwapTx>('/swap/tx', {
       method: 'POST',
-      body: JSON.stringify({ quoteResponse, userPublicKey }),
+      body: JSON.stringify({ quoteResponse, userPublicKey, destinationTokenAccount }),
     }),
+  /** Price of 1 USDC in a supported currency (Pay). */
+  fxUsdc: (vs: string) => proxyFetch<UsdcFxResponse>(`/fx/usdc${q({ vs })}`),
 }

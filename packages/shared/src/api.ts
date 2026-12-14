@@ -158,6 +158,12 @@ export interface SolFxResponse extends CoinGeckoStamp {
   onDate: { price: number; usd: number | null } | null;
 }
 
+/** Price of 1 USDC in a chosen currency (Pay: the merchant's price → USDC). */
+export interface UsdcFxResponse extends CoinGeckoStamp {
+  currency: string;
+  price: number;
+}
+
 export interface UsdcNgnResponse extends CoinGeckoStamp {
   ngn: number;
 }

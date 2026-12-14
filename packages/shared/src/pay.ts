@@ -1,13 +1,22 @@
-import { isSolanaAddress, USDC_MINT } from './solana';
+import { formatFiat } from './price';
+import { isSolanaAddress, USDC_MINT, WSOL_MINT } from './solana';
 
 /** AGENTS.md section 6.6 (stretch). */
 
-/** Naira → USDC, always rounded UP to the cent so the merchant is never short. */
-export function ngnToUsdc(ngn: number, usdcNgn: number): number {
-  if (!(ngn > 0) || !(usdcNgn > 0)) throw new Error('ngn and usdcNgn must be positive');
-  const cents = (ngn / usdcNgn) * 100;
+/**
+ * A local-currency price → USDC, always rounded UP to the cent so the merchant is never short.
+ * `usdcPrice` is the price of 1 USDC in that currency (₦1,471, €0.92, $1.00).
+ */
+export function fiatToUsdc(amount: number, usdcPrice: number): number {
+  if (!(amount > 0) || !(usdcPrice > 0)) throw new Error('amount and usdcPrice must be positive');
+  const cents = (amount / usdcPrice) * 100;
   // Subtract a tiny epsilon so exact values like 2.00 don't round up to 2.01 from float noise.
   return Math.ceil(cents - 1e-9) / 100;
+}
+
+/** Naira → USDC (kept for the original brief's wording). */
+export function ngnToUsdc(ngn: number, usdcNgn: number): number {
+  return fiatToUsdc(ngn, usdcNgn);
 }
 
 export interface SolanaPayRequest {
@@ -80,6 +89,74 @@ export function parseSolanaPayUrl(url: string): SolanaPayRequest | null {
     }
   }
   return out;
+}
+
+/** The QR a merchant shows for a price in any supported currency, paid in USDC. */
+export function buildFiatPayUrl(opts: {
+  merchantWallet: string;
+  amount: number;
+  currency: string;
+  usdcPrice: number;
+  label?: string;
+}): { url: string; usdcAmount: number } {
+  const usdcAmount = fiatToUsdc(opts.amount, opts.usdcPrice);
+  const url = buildSolanaPayUrl({
+    recipient: opts.merchantWallet,
+    amount: usdcAmount.toFixed(2),
+    splToken: USDC_MINT,
+    label: opts.label ?? 'Sonar Pay',
+    message: formatFiat(opts.amount, opts.currency),
+  });
+  return { url, usdcAmount };
+}
+
+/** What a scanned payment request asks for, or why Sonar can't pay it. */
+export type PayableRequest =
+  | {
+      ok: true;
+      kind: 'usdc' | 'sol';
+      recipient: string;
+      amount: string;
+      mint: string;
+      decimals: number;
+    }
+  | { ok: false; reason: string };
+
+/**
+ * Sonar pays two kinds of Solana Pay transfer requests: USDC (from any token, through a Jupiter
+ * ExactOut swap) and SOL (paid in SOL). Everything else gets a plain reason.
+ */
+export function payableRequest(req: SolanaPayRequest): PayableRequest {
+  if (!req.amount || Number(req.amount) <= 0) {
+    return {
+      ok: false,
+      reason: 'This payment code has no amount. Ask for a code with the price in it.',
+    };
+  }
+  if (!req.splToken) {
+    return {
+      ok: true,
+      kind: 'sol',
+      recipient: req.recipient,
+      amount: req.amount,
+      mint: WSOL_MINT,
+      decimals: 9,
+    };
+  }
+  if (req.splToken === USDC_MINT) {
+    return {
+      ok: true,
+      kind: 'usdc',
+      recipient: req.recipient,
+      amount: req.amount,
+      mint: USDC_MINT,
+      decimals: 6,
+    };
+  }
+  return {
+    ok: false,
+    reason: 'Sonar can pay requests in USDC or SOL. This one asks for a different token.',
+  };
 }
 
 /** The QR a merchant shows for a naira price, paid in USDC. */

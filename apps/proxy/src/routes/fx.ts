@@ -2,6 +2,7 @@ import {
   isSupportedCurrency,
   type SolFxResponse,
   type SolNgnResponse,
+  type UsdcFxResponse,
   type UsdcNgnResponse,
 } from '@sonar/shared';
 import { Hono } from 'hono';
@@ -71,6 +72,29 @@ fxRoutes.get('/sol-ngn', async (c) => {
     today: { ngn: r.today.price, usd: r.today.usd },
     date: r.date,
     onDate: r.onDate ? { ngn: r.onDate.price, usd: r.onDate.usd } : null,
+  };
+  return c.json(body);
+});
+
+/** USDC in any currency on the allow-list, for Pay: /fx/usdc?vs=eur */
+fxRoutes.get('/usdc', async (c) => {
+  const vs = (c.req.query('vs') ?? 'usd').toLowerCase();
+  if (!isSupportedCurrency(vs))
+    throw new HttpError(400, `Currency "${vs}" is not supported`, 'bad_request');
+  const res = await cg<SimplePrice>(
+    c.env,
+    '/simple/price',
+    { ids: 'usd-coin', vs_currencies: vs },
+    TTL.fxToday,
+  );
+  const price = res['usd-coin']?.[vs];
+  if (typeof price !== 'number')
+    throw new HttpError(502, `No USDC/${vs.toUpperCase()} price from CoinGecko`);
+  const body: UsdcFxResponse = {
+    source: 'coingecko',
+    asOf: new Date().toISOString(),
+    currency: vs,
+    price,
   };
   return c.json(body);
 });

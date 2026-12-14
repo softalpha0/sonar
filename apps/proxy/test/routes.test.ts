@@ -305,6 +305,12 @@ describe('GET /fx', () => {
     expect(calls).toHaveLength(0);
   });
 
+  it('returns USDC in any supported currency for Pay', async () => {
+    mockFetch();
+    expect((await get('/fx/usdc?vs=eur')).body).toMatchObject({ currency: 'eur', price: 0.92 });
+    expect((await get('/fx/usdc?vs=xyz')).status).toBe(400);
+  });
+
   it('returns USDC/NGN', async () => {
     mockFetch();
     expect((await get('/fx/usdc-ngn')).body.ngn).toBe(1471.3);

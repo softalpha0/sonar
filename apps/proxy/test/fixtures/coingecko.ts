@@ -221,7 +221,7 @@ export const megafilter = {
 };
 
 export const solSimplePrice = { solana: { ngn: 268_410.55, usd: 182.41, eur: 156.2 } };
-export const usdcSimplePrice = { 'usd-coin': { ngn: 1_471.3 } };
+export const usdcSimplePrice = { 'usd-coin': { ngn: 1_471.3, eur: 0.92, usd: 1 } };
 export const solHistory = {
   id: 'solana',
   symbol: 'sol',
