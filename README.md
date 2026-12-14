@@ -5,7 +5,7 @@ Your phone pings back what the market is doing.
 [![CI](https://github.com/softalpha0/sonar/actions/workflows/ci.yml/badge.svg)](https://github.com/softalpha0/sonar/actions/workflows/ci.yml)
 
 - **Demo video:** _coming soon_
-- **APK download:** [sonar-1.0.2.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.2/sonar-1.0.2.apk) (77 MB, Android arm64; [release notes](https://github.com/softalpha0/sonar/releases/tag/v1.0.2))
+- **APK download:** [sonar-1.0.3.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.3/sonar-1.0.3.apk) (77 MB, Android arm64; [release notes](https://github.com/softalpha0/sonar/releases/tag/v1.0.3))
 - **Proxy URL:** https://sonar-proxy.softalpha.workers.dev (try [`/health`](https://sonar-proxy.softalpha.workers.dev/health) or [`/hot`](https://sonar-proxy.softalpha.workers.dev/hot))
 
 ## Contents
@@ -37,6 +37,7 @@ Sonar turns live market data into things your phone can do: buzz, click, ring, a
 Tested on a real phone (Samsung Galaxy A04s, Android 14) unless marked otherwise.
 
 - **Feel.** Pick a Solana token (search, your wallet's tokens, the Hot list, or tokenized stocks like TSLAx and NVDAx). The phone clicks faster as buying heats up, pings on big buys and thuds on big sells. When nobody is trading, it goes quiet. It plays a few seconds behind the chain, at the trades' real spacing. Buy and Sell buttons open the swap sheet. Tap the token's name or the Safety chip for its full safety report; press and hold any token in a list to open the report without starting Feel.
+- **Token page.** Tap a token anywhere for one page with its price, a 1H / 24H / 7D chart, market cap and FDV, 24 h volume, liquidity, holders, its website and socials, the safety verdict, your position if your wallet holds it, and Feel it, Buy, Sell and Watch. Tokenized stocks show the company, ticker and issuer.
 - **See → Token.** Scan a token QR code (a mint, a Solana Pay link, or a Solscan, GeckoTerminal or Birdeye link) or paste an address. You get a verdict (Looks OK, Careful, Risky) and seven checks in plain sentences: liquidity, pool age, mint and freeze authority, top-10 holders, last-hour sell pressure, and CoinGecko's own score. Tokenized stocks also show who issues them. From the report you can open the token's main pool on GeckoTerminal, open it on Solscan, or copy its address.
 - **See → Price.** Photograph a price in any of 20 currencies ($, €, £, ₦, ₹, ¥ and more). Sonar reads it on the phone, shows it in SOL today, and shows what that money would be worth now if it had gone into SOL 1 month to 3 years ago. One tap buys that much SOL. (Tested on the phone with naira and US dollar prices; the other currencies use the same code path.)
 - **Wake → Alarms.** Watch tokens in a background service. A big sell, a liquidity pull or a fast crash fires a full-screen alarm over the lock screen, with Exit now and Snooze. "Replay a real dump" plays a recorded CoinGecko trade sequence and is labelled Replay.
@@ -46,7 +47,7 @@ Tested on a real phone (Samsung Galaxy A04s, Android 14) unless marked otherwise
 ## Try it
 
 1. On an Android phone, install the **Fake Wallet** test wallet from Solana Mobile (or a real wallet such as Solflare; Phantom did not connect on our test phone, see Known limitations).
-2. Download [sonar-1.0.2.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.2/sonar-1.0.2.apk) and open it. Allow installs from your browser if Android asks.
+2. Download [sonar-1.0.3.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.3/sonar-1.0.3.apk) and open it. Allow installs from your browser if Android asks.
 3. On first open, swipe through the three cards, then tap **Connect wallet** (pick your wallet and approve) and **Sign in** (your wallet signs a short message; it costs nothing). You land on **Home**.
 4. **Feel** → search `WIF` → tap dogwifhat. Turn the volume up: the phone clicks faster as buying heats up and thuds on big sells. Try a tokenized stock from the **Stocks** list too.
 5. **See** → point the camera at a token QR code, or paste an address, for the safety report. Switch to **Price** and photograph a price in any currency ($, €, £, ₦ …).
@@ -97,28 +98,30 @@ flowchart LR
 
 ### Proxy routes
 
-| Route                                               | What it returns                                                                                   | Cache       |
-| --------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ----------- |
-| `GET /health`                                       | Liveness, and whether the key and KV are configured (never the key itself)                        | none        |
-| `GET /token/:mint`                                  | Name, price, 24 h change, main pool, safety fields                                                | 30 s        |
-| `GET /token/:mint/holders`                          | Top 10 holders and their combined share                                                           | 5 min       |
-| `GET /token/:mint/report`                           | Scan-before-you-buy report: 7 checks in plain sentences + verdict                                 | 30 s        |
-| `GET /pool/:address/trades?after=<ms>&token=<mint>` | New trades since a time, oldest first                                                             | 3 s         |
-| `GET /pool/:address/liquidity`                      | `reserve_in_usd`                                                                                  | 15 s        |
-| `GET /pool/:address/ohlcv?timeframe=minute\|second` | Last 60 candles for the sparkline                                                                 | 60 s        |
-| `GET /hot`                                          | Top 10 trending Solana pools in the last hour: honeypots, dead pools and duplicate tokens removed | 60 s        |
-| `GET /search?q=<name, symbol or address>`           | Find Solana tokens, one pool per token                                                            | 60 s        |
-| `GET /tokens?mints=<a,b,...>`                       | Name, symbol, logo and price for up to 50 mints in one call (wallet holdings)                     | 30 s        |
-| `GET /fx/sol?vs=usd&date=YYYY-MM-DD`                | SOL in one of 20 currencies today and on a past date                                              | 60 s / 24 h |
-| `GET /fx/sol-ngn?date=DD-MM-YYYY`                   | SOL in naira (kept for the 1.0.0 app)                                                             | 60 s / 24 h |
-| `GET /fx/usdc-ngn`                                  | USDC in naira (for Pay)                                                                           | 60 s        |
-| `GET /swap/quote`                                   | Jupiter quote, fixed allowed params (`ExactIn` or `ExactOut`)                                     | none        |
-| `POST /swap/tx`                                     | Jupiter swap transaction for the user to sign (optional `destinationTokenAccount`)                | none        |
-| `GET/POST /alerts`, `DELETE /alerts/:id`            | The signed-in wallet's threshold alerts                                                           | none        |
-| `PUT /push-token`                                   | Stores the phone's Expo push token for that wallet                                                | none        |
-| `GET /seeker`                                       | Whether the signed-in wallet holds SKR or a Seeker Genesis Token, and its alert limit (10 or 30)  | 1 h         |
-| `GET /stocks`                                       | The largest tokenized stocks that have a Solana token, with issuer                                | 6 h         |
-| cron, every minute                                  | Checks every alert against CoinGecko, sends a push with a Swap action                             | —           |
+| Route                                               | What it returns                                                                                                                                                                             | Cache       |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `GET /health`                                       | Liveness, and whether the key and KV are configured (never the key itself)                                                                                                                  | none        |
+| `GET /token/:mint`                                  | Name, price, 24 h change, main pool, safety fields                                                                                                                                          | 30 s        |
+| `GET /token/:mint/holders`                          | Top 10 holders and their combined share                                                                                                                                                     | 5 min       |
+| `GET /token/:mint/report`                           | Scan-before-you-buy report: 7 checks in plain sentences + verdict                                                                                                                           | 30 s        |
+| `GET /token/:mint/page`                             | Token page in one call: price, 24 h change, market cap, FDV, 24 h volume, liquidity, holders, website and socials (http(s) links and handles only), safety verdict, main pool, stock issuer |
+| `GET /pool/:address/trades?after=<ms>&token=<mint>` | New trades since a time, oldest first                                                                                                                                                       | 3 s         |
+| `GET /pool/:address/liquidity`                      | `reserve_in_usd`                                                                                                                                                                            | 15 s        |
+| `GET /pool/:address/ohlcv?timeframe=minute\|second` | Last 60 candles for the sparkline                                                                                                                                                           | 60 s        |
+| `GET /pool/:address/ohlcv?range=1h\|24h\|7d`        | Token page chart: 60 one-minute, 96 fifteen-minute or 168 hourly candles, quiet intervals padded (`include_empty_intervals`) so each tab spans its full window                              |
+| `GET /hot`                                          | Top 10 trending Solana pools in the last hour: honeypots, dead pools and duplicate tokens removed                                                                                           | 60 s        |
+| `GET /search?q=<name, symbol or address>`           | Find Solana tokens, one pool per token                                                                                                                                                      | 60 s        |
+| `GET /tokens?mints=<a,b,...>`                       | Name, symbol, logo and price for up to 50 mints in one call (wallet holdings)                                                                                                               | 30 s        |
+| `GET /fx/sol?vs=usd&date=YYYY-MM-DD`                | SOL in one of 20 currencies today and on a past date                                                                                                                                        | 60 s / 24 h |
+| `GET /fx/sol-ngn?date=DD-MM-YYYY`                   | SOL in naira (kept for the 1.0.0 app)                                                                                                                                                       | 60 s / 24 h |
+| `GET /fx/usdc-ngn`                                  | USDC in naira (for Pay)                                                                                                                                                                     | 60 s        |
+| `GET /swap/quote`                                   | Jupiter quote, fixed allowed params (`ExactIn` or `ExactOut`)                                                                                                                               | none        |
+| `POST /swap/tx`                                     | Jupiter swap transaction for the user to sign (optional `destinationTokenAccount`)                                                                                                          | none        |
+| `GET/POST /alerts`, `DELETE /alerts/:id`            | The signed-in wallet's threshold alerts                                                                                                                                                     | none        |
+| `PUT /push-token`                                   | Stores the phone's Expo push token for that wallet                                                                                                                                          | none        |
+| `GET /seeker`                                       | Whether the signed-in wallet holds SKR or a Seeker Genesis Token, and its alert limit (10 or 30)                                                                                            | 1 h         |
+| `GET /stocks`                                       | The largest tokenized stocks that have a Solana token, with issuer                                                                                                                          | 6 h         |
+| cron, every minute                                  | Checks every alert against CoinGecko, sends a push with a Swap action                                                                                                                       | —           |
 
 Alert routes need a wallet sign-in: the app signs `Sign in to Sonar · {ISO date} · {nonce}` with Mobile Wallet Adapter and sends the wallet, the message and the signature as headers. The proxy checks the ed25519 signature and that the message is less than 30 days old. No passwords, no session database.
 
@@ -135,6 +138,9 @@ Every number Sonar shows comes from the CoinGecko Pro API, through the proxy. En
 | Live trades for Feel, sell pressure for the report               | `/onchain/networks/solana/pools/{pool}/trades`                                                                                                | `/pool/:address/trades`               |
 | Liquidity for dump detection                                     | `/onchain/networks/solana/pools/{pool}`                                                                                                       | `/pool/:address/liquidity`            |
 | Sparkline                                                        | `/onchain/networks/solana/pools/{pool}/ohlcv/{minute\|second}`                                                                                | `/pool/:address/ohlcv`                |
+| Token page: market cap, FDV, 24 h volume, liquidity              | `/onchain/networks/solana/tokens/{address}`                                                                                                   |
+| Token page: holders, website, X, Telegram, Discord               | `/onchain/networks/solana/tokens/{address}/info`                                                                                              |
+| Token page chart (1H / 24H / 7D)                                 | `/onchain/networks/solana/pools/{pool}/ohlcv/{minute\|hour}` with `aggregate` 1 / 15 / 1 and `include_empty_intervals=true`                   |
 | "Hot now" list                                                   | `/onchain/pools/megafilter?networks=solana&checks=no_honeypot&include_unknown_honeypot_tokens=true&reserve_in_usd_min=50000&sort=h1_trending` | `/hot`                                |
 | Token search on Feel                                             | `/onchain/search/pools?network=solana`                                                                                                        | `/search`                             |
 | Names and prices of wallet holdings                              | `/onchain/networks/solana/tokens/multi/{addresses}`                                                                                           | `/tokens`                             |
@@ -317,6 +323,7 @@ sonar/
 - **14 Dec 2026** — Published [v1.0.1 on GitHub Releases](https://github.com/softalpha0/sonar/releases/tag/v1.0.1) (versionCode 2, arm64, signed with the same key as 1.0.0); the README links to it.
 - **14 Dec 2026** — First real mainnet swap from the 1.0.1 release APK: 0.01 SOL → 5.077 WIF through the swap sheet, signed in Solflare over Mobile Wallet Adapter. Checked on chain; signature in `evidence/` and in Verified on-chain evidence.
 - **14 Dec 2026** — Research a token from Feel: tapping the token name or the Safety chip opens the full report (back returns to Feel, and Feel pauses meanwhile); the report links to GeckoTerminal and Solscan and copies the address; press and hold a token in any list to open its report. Published [v1.0.2 on GitHub Releases](https://github.com/softalpha0/sonar/releases/tag/v1.0.2) (versionCode 3, same key); installed on the test phone and it starts cleanly. The README links to it.
+- **14 Dec 2026** — Token page: one screen per token, opened by tapping a token anywhere. New proxy route `/token/:mint/page` (CoinGecko onchain token data + token info, plus the report) and chart ranges on `/pool/:address/ohlcv`, with tests; fields checked against CoinGecko's API docs and verified on the live proxy for $WIF and TSLAx. Published [v1.0.3 on GitHub Releases](https://github.com/softalpha0/sonar/releases/tag/v1.0.3) (versionCode 4, same key). Phone test passed: chart tabs, stats, socials, your position, full report and back, Feel it, Buy, Watch, the stock panel, long-press and Home.
 
 **Next:** screenshots and the demo video.
 
