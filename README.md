@@ -213,7 +213,7 @@ v1.0.3 was rejected because the wallet prompt showed github.com; fixed in v1.0.4
 
 The App NFT was minted on mainnet from the publisher wallet. The APK is the same file as the [v1.0.4 GitHub release](https://github.com/softalpha0/sonar/releases/tag/v1.0.4), signed with the release key.
 
-![Sonar v1.0.3 in review on the Solana dApp Store](docs/dapp-store-in-review.png)
+![Sonar v1.0.4 in review on the Solana dApp Store](docs/dapp-store-in-review.png)
 
 Store pages: [website](https://softalpha0.github.io/sonar/) · [privacy policy](https://softalpha0.github.io/sonar/privacy.html) · [terms of use](https://softalpha0.github.io/sonar/terms.html)
 
