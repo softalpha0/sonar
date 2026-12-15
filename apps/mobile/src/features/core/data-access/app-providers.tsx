@@ -11,7 +11,8 @@ import { createClusterProps } from '@/features/cluster/data-access/create-cluste
 import { ShellUiThemeStatusBar } from '@/features/shell/ui/shell-ui-theme-status-bar'
 
 // Shown by the wallet when Sonar asks to connect or sign.
-const identity: AppIdentity = { name: 'Sonar', uri: 'https://github.com/softalpha0/sonar' }
+// icon is resolved relative to uri: https://softalpha0.github.io/sonar/icon.png
+const identity: AppIdentity = { name: 'Sonar', uri: 'https://softalpha0.github.io/sonar', icon: 'icon.png' }
 const queryClient = new QueryClient()
 const clusterConfig = createClusterProps()
 

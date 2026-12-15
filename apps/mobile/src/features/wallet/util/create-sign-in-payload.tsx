@@ -3,7 +3,8 @@ import { Account, type SignInPayload, type SolanaClusterId } from '@wallet-ui/re
 import * as Linking from 'expo-linking'
 import { WalletSignInSession } from '@/features/wallet/util/create-sign-in-session'
 
-export const APP_DOMAIN = 'mobile'
+// Must match the host of the MWA identity uri, or wallets flag the sign-in request.
+export const APP_DOMAIN = 'softalpha0.github.io'
 export const APP_URI = Linking.createURL('/')
 export const EXPIRES_AT_SECONDS = 60
 
