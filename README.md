@@ -9,7 +9,7 @@ Your phone pings back what the market is doing.
 - **Status:** Submitted to the Solana dApp Store, in review.
 - **Seeker perk:** SKR or Seeker Genesis Token holders get 30 alerts instead of 10, checked on mainnet.
 - **Demo video:** [Watch the 3-min demo](https://youtu.be/DCrrVK4pYoA)
-- **APK download:** [sonar-1.0.3.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.3/sonar-1.0.3.apk) (77 MB, Android arm64; [release notes](https://github.com/softalpha0/sonar/releases/tag/v1.0.3))
+- **APK download:** [sonar-1.0.4.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.4/sonar-1.0.4.apk) (77 MB, Android arm64; [release notes](https://github.com/softalpha0/sonar/releases/tag/v1.0.4))
 - **Proxy URL:** `https://sonar-proxy.softalpha.workers.dev` (try [`/health`](https://sonar-proxy.softalpha.workers.dev/health) or [`/hot`](https://sonar-proxy.softalpha.workers.dev/hot))
 
 | Feel                                                                                                                                             | Token page                                                                                                                                                            | Wake (Replay)                                                                                                                                                                          | Report + swap                                                                                                                                      |
@@ -65,7 +65,7 @@ Tested on a real phone (Samsung Galaxy A04s, Android 14) unless marked otherwise
 > - To test Wake without waiting for a real dump: **Wake → Replay a real dump**.
 
 1. On an Android phone, install the **Fake Wallet** test wallet from Solana Mobile (or a real wallet such as Solflare; Phantom did not connect on our test phone, see Known limitations).
-2. Download [sonar-1.0.3.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.3/sonar-1.0.3.apk) and open it. Allow installs from your browser if Android asks.
+2. Download [sonar-1.0.4.apk](https://github.com/softalpha0/sonar/releases/download/v1.0.4/sonar-1.0.4.apk) and open it. Allow installs from your browser if Android asks.
 3. On first open, swipe through the three cards, then tap **Connect wallet** (pick your wallet and approve) and **Sign in** (your wallet signs a short message; it costs nothing). You land on **Home**.
 4. **Feel** → search `WIF` → tap dogwifhat. Turn the volume up: the phone clicks faster as buying heats up and thuds on big sells. Try a tokenized stock from the **Stocks** list too.
 5. **See** → point the camera at a token QR code, or paste an address, for the safety report. Switch to **Price** and photograph a price in any currency ($, €, £, ₦ …).
@@ -200,16 +200,18 @@ Real swaps sent from the Sonar release APK on a phone, checked on chain with `ge
 
 ## Solana dApp Store
 
-Sonar v1.0.3 is submitted to the Solana dApp Store and is in review.
+Sonar is submitted to the Solana dApp Store and is in review.
+
+v1.0.3 was rejected because the wallet prompt showed github.com; fixed in v1.0.4 and resubmitted.
 
 |           |                       |
 | --------- | --------------------- |
-| Version   | 1.0.3 (versionCode 4) |
+| Version   | 1.0.4 (versionCode 5) |
 | Package   | `com.softalpha.sonar` |
-| Submitted | 14 Dec 2026           |
+| Submitted | 15 Dec 2026           |
 | Status    | In Review             |
 
-The App NFT was minted on mainnet from the publisher wallet. The APK is the same file as the [v1.0.3 GitHub release](https://github.com/softalpha0/sonar/releases/tag/v1.0.3), signed with the release key.
+The App NFT was minted on mainnet from the publisher wallet. The APK is the same file as the [v1.0.4 GitHub release](https://github.com/softalpha0/sonar/releases/tag/v1.0.4), signed with the release key.
 
 ![Sonar v1.0.3 in review on the Solana dApp Store](docs/dapp-store-in-review.png)
 
@@ -363,6 +365,7 @@ sonar/
 - **14 Dec 2026** — Four screenshots from the phone added to `docs/` and the top of this README (Feel, Token page, Wake Replay, report with a confirmed swap).
 - **14 Dec 2026** — Website, privacy policy and terms on GitHub Pages. v1.0.3 submitted to the Solana dApp Store (in review). [Demo video](https://youtu.be/DCrrVK4pYoA) published.
 - **14 Dec 2026** — Second real mainnet swap recorded: 0.01 SOL → 308.34 Punch from the v1.0.3 safety report, signed in Solflare. Checked on chain; in `evidence/` and Verified on-chain evidence.
+- **15 Dec 2026** — v1.0.4: the wallet prompt showed github.com instead of Sonar, and the dApp Store rejected v1.0.3 for it. The Mobile Wallet Adapter identity is now Sonar at `https://softalpha0.github.io/sonar` with `icon.png` (added to the GitHub Pages site), and the sign-in domain matches it. Published [v1.0.4 on GitHub Releases](https://github.com/softalpha0/sonar/releases/tag/v1.0.4) (versionCode 5, same key, arm64). Phone test passed: Solflare and the Fake Wallet both show Sonar.
 
 ### Overnight session, 8 Dec 2026 (unattended)
 
